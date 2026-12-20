@@ -1,5 +1,23 @@
 # Sparrow TV 🐦📺
 
+## ⬇️ הורדת קבצי התקנה
+
+**לחצו על הקישור של המכשיר שלכם — הקובץ יורד מיד. גרסה 0.1.0:**
+
+| מכשיר | הורדה | איך מתקינים |
+|---|---|---|
+| 🤖 **אנדרואיד / Android TV** | **[⬇️ SparrowTV-android.apk](https://github.com/Technix-il/sparrow-tv/releases/download/v0.1.0/SparrowTV-android.apk)** | מורידים את ה־APK ופותחים אותו במכשיר, מאשרים התקנה. בטלוויזיה: דרך אפליקציית Downloader או דיסק און קי |
+| 🪟 **Windows** | **[⬇️ SparrowTV-0.1.0-win-x64.exe](https://github.com/Technix-il/sparrow-tv/releases/download/v0.1.0/SparrowTV-0.1.0-win-x64.exe)** | לוחצים פעמיים על הקובץ. אם מופיעה אזהרה: "מידע נוסף" ← "הפעל בכל זאת" |
+| 🍏 **Mac** | **[⬇️ SparrowTV-0.1.0-mac-arm64.dmg](https://github.com/Technix-il/sparrow-tv/releases/download/v0.1.0/SparrowTV-0.1.0-mac-arm64.dmg)** | פותחים את ה־DMG, גוררים את האפליקציה לתיקיית Applications. בפעם הראשונה: לחיצה ימנית על האפליקציה ← פתח |
+| 🐧 **Linux** | **[⬇️ AppImage](https://github.com/Technix-il/sparrow-tv/releases/download/v0.1.0/SparrowTV-0.1.0-linux-x86_64.AppImage)** · **[⬇️ deb](https://github.com/Technix-il/sparrow-tv/releases/download/v0.1.0/SparrowTV-0.1.0-linux-amd64.deb)** | AppImage: נותנים הרשאת הפעלה ולוחצים. deb: מתקינים כמו כל חבילה |
+| 📺 **LG webOS** | **[⬇️ tv.sparrow.app_0.1.0_all.ipk](https://github.com/Technix-il/sparrow-tv/releases/download/v0.1.0/tv.sparrow.app_0.1.0_all.ipk)** | מתקינים דרך Developer Mode בטלוויזיה (הסבר מלא למטה) |
+| 🔷 **Samsung Tizen** | **[⬇️ SparrowTV-tizen-project.zip](https://github.com/Technix-il/sparrow-tv/releases/download/v0.1.0/SparrowTV-tizen-project.zip)** | סמסונג דורשת חתימה אישית ב־Tizen Studio במחשב (הסבר ב־`tizen/README.md`) |
+| 🍎 **iPhone / iPad** | **[🌐 פתיחה בדפדפן](https://technix-il.github.io/sparrow-tv/)** | פותחים בספארי ← שיתוף ← **הוספה למסך הבית**. זה מתקין את האפליקציה ועובד גם בלי רשת |
+
+> 🔄 **עדכונים:** מתקינים פעם אחת בלבד. אחר כך לא צריך להתקין שוב — מתוך האפליקציה, בתפריט **עדכון**, היא מתחברת לריפו הזה ומתעדכנת לבד לגרסה החדשה. גרסה חדשה יוצאת פעם בחודש.
+>
+> כל הגרסאות: [Releases](https://github.com/Technix-il/sparrow-tv/releases)
+
 ![Sparrow TV](docs/banner.webp)
 
 **נגן מדיה חופשי ונקי, עם לוגו ציפור דרור — חופש וחברות.**
