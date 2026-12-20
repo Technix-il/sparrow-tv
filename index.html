@@ -155,6 +155,76 @@ label{font-weight:700;color:var(--ink2);font-size:15px}
 .bottom-nav button.on .ic{color:var(--pink);filter:drop-shadow(0 0 10px rgba(255,46,136,.9))}
 #radioBar{bottom:86px}.guide-row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== premium anti-boxy layer ===== */
+:root{--side:264px}
+body{background:#04040e}
+#app{display:block}
+main{padding:0 0 110px}
+#side{position:fixed;inset-inline-start:0;top:0;bottom:0;width:var(--side);z-index:40;height:auto;
+background:linear-gradient(270deg,rgba(4,5,18,.92),rgba(4,5,18,.55) 62%,transparent);
+border:0;backdrop-filter:blur(2px);padding:34px 26px 26px}
+.logo{padding-bottom:34px}.logo svg{width:64px;height:64px}
+.menu{gap:2px}.menu button{padding:12px 16px;border-radius:999px;font-size:17px}
+.menu button:hover{background:rgba(255,255,255,.09)}
+.menu button.on{background:linear-gradient(90deg,#ff2e88,#c026d3 60%,#7b2ff7);box-shadow:0 10px 34px rgba(255,46,136,.45)}
+.menu-sep{background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}
+.side-profile{border:0;background:rgba(255,255,255,.06);border-radius:20px;padding:14px;backdrop-filter:blur(16px)}
+.topbar{position:absolute;top:0;left:0;right:0;z-index:30;padding:30px 44px 0;padding-inline-start:calc(var(--side) + 44px)}
+.clock{text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.icon-btn{background:rgba(10,12,34,.42);border:0;backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.hero{border:0;border-radius:0;min-height:96svh;box-shadow:none}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero-scene{display:none}
+.hero-shade{background:linear-gradient(270deg,rgba(3,4,16,.94) 0%,rgba(3,4,16,.72) 26%,rgba(3,4,16,.18) 55%,transparent 78%),linear-gradient(0deg,#04040e 2%,rgba(4,4,14,.72) 22%,transparent 52%),linear-gradient(180deg,rgba(3,4,16,.55),transparent 30%)}
+.hero-body{padding:0 44px 150px;padding-inline-start:calc(var(--side) + 44px);max-width:1080px}
+.hero h2{font-size:clamp(46px,5.6vw,82px);letter-spacing:-.5px;line-height:1.04;max-width:760px}
+.hero-sub{font-size:19px;color:#e6e9ff}.hero-desc{font-size:16px;color:#b9c0ea;line-height:1.65}
+.btn-watch{padding:17px 48px;font-size:20px;transition:transform .2s}
+.btn-watch:hover{transform:scale(1.045)}
+.btn-add{background:rgba(255,255,255,.12);border:0;backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-add:hover{background:rgba(255,255,255,.2)}
+.hero-quality{bottom:170px;inset-inline-end:44px}
+.hero-quality span{border:0;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border-radius:8px}
+.shelf{margin-top:10px;padding:0 44px;padding-inline-start:calc(var(--side) + 44px);position:relative;z-index:5}
+#view-home .shelf:first-of-type{margin-top:-118px}
+.shelf-head{margin-bottom:6px}.shelf-head h3{font-size:25px;letter-spacing:-.2px;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.shelf-head h3::before{width:4px;height:24px}
+.row{display:flex;gap:16px;overflow-x:auto;padding:22px 6px 30px;margin:0 -6px}
+.row.wide{gap:18px}
+.tile{flex:0 0 248px;aspect-ratio:16/10.4;border:0;border-radius:18px;box-shadow:0 18px 42px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .28s cubic-bezier(.2,.8,.25,1),box-shadow .28s}
+.row.wide .tile{flex-basis:320px;aspect-ratio:16/9.4}
+.row .tile:nth-child(3n){flex-basis:282px}
+.row.wide .tile:nth-child(2n){flex-basis:356px}
+.tile:hover,.tile:focus-visible{transform:scale(1.09) translateY(-6px);z-index:6;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 2.5px rgba(255,255,255,.92),0 0 44px rgba(255,46,136,.55)}
+.tile .art{padding:0}.tile .art img{max-width:72%;max-height:64%}
+.tile .art img.cover{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+.tile .meta{padding:44px 18px 16px;background:linear-gradient(0deg,rgba(2,3,12,.94),rgba(2,3,12,.45) 55%,transparent)}
+.tile .meta b{font-size:18px}.tile .demo-tag{bottom:auto;top:42px}
+.panel{border:0;background:rgba(255,255,255,.045);backdrop-filter:blur(20px);border-radius:28px;margin:120px 44px 0;margin-inline-start:calc(var(--side) + 44px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.card{border:0;background:rgba(255,255,255,.055);border-radius:22px;transition:transform .25s,background .25s}
+.card:hover{transform:translateY(-4px) scale(1.02);background:rgba(255,255,255,.09);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.profile{border:0;border-radius:24px;box-shadow:0 22px 50px rgba(0,0,0,.5);transition:transform .25s}
+.profile:hover,.profile.sel{transform:scale(1.04)}
+.hints{padding:0 44px;padding-inline-start:calc(var(--side) + 44px)}
+#radioBar{border:0;background:rgba(14,12,42,.72);backdrop-filter:blur(24px) saturate(1.5);border-radius:28px}
+#shelfRow{flex-wrap:wrap}
+#intro{background:linear-gradient(rgba(3,4,16,.55),rgba(3,4,16,.82)),url(assets/hero-stadium.webp) center/cover}
+.chips button{border:0;background:rgba(255,255,255,.09);backdrop-filter:blur(12px)}
+@media (max-width:820px){
+#side{display:none}.topbar{display:none}
+main{padding:0 0 190px}
+.m-head,.m-greet{padding-inline:20px;position:relative;z-index:30}
+.hero{min-height:72svh;margin-top:-118px}
+.hero-body{padding:0 22px 96px}
+.hero h2{font-size:38px}
+.shelf{padding:0 20px}
+#view-home .shelf:first-of-type{margin-top:-72px}
+.tile{flex-basis:62vw}.row.wide .tile{flex-basis:76vw}
+.row .tile:nth-child(3n),.row.wide .tile:nth-child(2n){flex-basis:70vw}
+.panel{margin:26px 16px 0}
+.bottom-nav{background:rgba(6,6,22,.72);backdrop-filter:blur(24px) saturate(1.6);border:0}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="birdGrad" x1="0" y1="1" x2="1" y2="0">
@@ -234,7 +304,7 @@ label{font-weight:700;color:var(--ink2);font-size:15px}
   <!-- HOME -->
   <section class="view on" id="view-home">
    <div class="hero" id="hero">
-    <div class="hero-scene"></div>
+    <img class="hero-photo" src="assets/hero-stadium.webp" alt="" fetchpriority="high"><div class="hero-scene"></div>
     <video id="heroVideo" muted playsinline></video>
     <div class="hero-shade"></div>
     <div class="hero-body">
@@ -415,12 +485,12 @@ const DEMO=[
 {name:"קולנוע לילה",group:"סרטים",sub:"סרט הערב",demo:1},{name:"בית יהודי",group:"יהדות",sub:"מוזיקה ושיעורים",demo:1},
 {name:"דרמה עירונית",group:"סדרות",sub:"פרק חדש",demo:1},{name:"מוזיקה חיה",group:"מוזיקה",sub:"הופעות",demo:1}];
 const DEMO_CONT=[
-{name:"הנערים מהשכונה",sub:"עונה 2 · פרק 4 · נותרו 32 דק׳",p:64,demo:1},{name:"פאודה של הלב",sub:"עונה 4 · פרק 2 · נותרו 18 דק׳",p:78,demo:1},
+{name:"הנערים מהשכונה",sub:"עונה 2 · פרק 4 · נותרו 32 דק׳",p:64,demo:1,poster:"assets/poster-jerusalem.webp"},{name:"פאודה של הלב",sub:"עונה 4 · פרק 2 · נותרו 18 דק׳",p:78,demo:1},
 {name:"סהרה",sub:"עונה 1 · פרק 3 · נותרו 41 דק׳",p:35,demo:1},{name:"משפחת לוי",sub:"עונה 3 · פרק 5 · נותרו 26 דק׳",p:52,demo:1},
 {name:"בובספוג בעיר",sub:"פרק 12 · נותרו 11 דק׳",p:82,demo:1}];
 const DEMO_REC=[
-{name:"תל אביב בלילה",sub:"דרמה · ★ 8.7",demo:1},{name:"גלקסיה",sub:"מדע בדיוני · ★ 8.9",demo:1},
-{name:"טבע פראי",sub:"דוקו 4K · ★ 9.1",demo:1},{name:"המטבח של סבתא",sub:"אוכל · ★ 8.5",demo:1},
+{name:"ירושלים בשקיעה",sub:"דרמה · ★ 8.7",demo:1,poster:"assets/poster-jerusalem.webp"},{name:"גלקסיה",sub:"מדע בדיוני · ★ 8.9",demo:1},
+{name:"משחק העונה",sub:"ספורט · 4K · ★ 9.1",demo:1,poster:"assets/hero-stadium.webp"},{name:"המטבח של סבתא",sub:"אוכל · ★ 8.5",demo:1},
 {name:"מרוץ השחר",sub:"אקשן · ★ 8.3",demo:1}];
 const PROFILES=[
 {id:"toddlers",name:"קטנטנים",age:"3–6",icon:"🧸",wall:"linear-gradient(135deg,#f59e0b,#ff2e88)",max:6},
@@ -445,7 +515,7 @@ for(const p of e){if(p.start<=now&&p.stop>now)cur=p;else if(p.start>now&&!next)n
 return{cur,next}}
 function tile(c,i,wide){
 const nn=nowNext(c),p=nn&&nn.cur?Math.min(100,Math.max(0,(Date.now()-nn.cur.start)/(nn.cur.stop-nn.cur.start)*100)):(c.p||0);
-const art=c.logo?`<img src="${esc(c.logo)}" alt="" loading="lazy" onerror="this.remove()">`
+const art=c.poster?`<img class="cover" src="${esc(c.poster)}" alt="" loading="lazy" onerror="this.remove()">`:c.logo?`<img src="${esc(c.logo)}" alt="" loading="lazy" onerror="this.remove()">`
 :`<span class="glyph">${esc(c.name)}</span>`;
 return `<button class="tile" data-play="${i}" style="background:${grad(i)}" aria-label="${esc(c.name)}">
 <span class="art">${art}</span><span class="num">${i+1}</span><span class="live-badge">LIVE</span>
@@ -456,7 +526,7 @@ ${p?`<span class="prog"><i style="width:${p}%"></i></span>`:""}</button>`}
 function renderHome(){
 const v=visible();
 $("#liveRow").innerHTML=v.map((c,i)=>tile(c,list().indexOf(c))).join("");
-const cont=vod.length?vod.slice(0,8).map((s,i)=>({name:s.name||s.title,sub:s.desc||"הקטלוג שלי",p:20+i*9,logo:s.poster||s.image,vod:i}))
+const cont=vod.length?vod.slice(0,8).map((s,i)=>({name:s.name||s.title,sub:s.desc||"הקטלוג שלי",p:20+i*9,poster:s.poster||s.image,vod:i}))
 :DEMO_CONT;
 $("#continueRow").innerHTML=cont.map((c,i)=>tile(c,c.vod!==undefined?10000+c.vod:20000+i,true)).join("");
 $("#recRow").innerHTML=DEMO_REC.map((c,i)=>tile(c,30000+i,true)).join("");
