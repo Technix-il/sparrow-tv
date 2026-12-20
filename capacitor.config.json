@@ -1,0 +1,7 @@
+{
+  "appId": "tv.sparrow.app",
+  "appName": "Sparrow TV",
+  "webDir": ".",
+  "backgroundColor": "#07111f",
+  "server": { "androidScheme": "https" }
+}

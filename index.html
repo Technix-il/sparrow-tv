@@ -6,6 +6,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Sparrow TV — נגן ומרכז צפייה חופשי: טוענים רשימה משלכם, מתחברים לשרת המדיה שלכם, וקופצים לשירותי הסטרימינג מהמסך אחד.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='58' fill='%2307111f'/%3E%3Cpath d='M34 88C26 62 44 38 72 30c12-3 22 2 28 10l12 6-13 6c3 18-9 36-31 42-16 4-28 2-34-6Z' fill='%23ffb03d'/%3E%3Cpath d='M50 78c2-22 16-38 38-46-4 24-18 42-38 46Z' fill='%2307111f'/%3E%3Cpath d='M64 52v16l14-8Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="theme-color" content="#07111f">
 <title>Sparrow TV — חופש לצפות</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1597,6 +1600,11 @@ document.addEventListener("keydown",function(e){
   cards[next].classList.add("kfocus");cards[next].focus();
   cards[next].scrollIntoView({block:"center",behavior:"smooth"});
 });
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 </script>
 </body>
 </html>

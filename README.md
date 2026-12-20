@@ -28,25 +28,25 @@
 | 🎨 **עיצוב** | כהה, ספקטרום מג'נטה־סיאן וצהוב, עברית RTL מלאה, אנימציות |
 | 🔊 **סאונד** | אינטרו עם האוס מלודי מקורי, בלחיצת כפתור |
 
-## 📲 התקנה
+## 📲 התקנה — קבצים להורדה, לא רק אונליין
 
-### 🌐 דפדפן / PWA — זמין עכשיו
-פותחים https://technix-il.github.io/sparrow-tv/ בכל דפדפן. בטלפון: תפריט הדפדפן ← **הוספה למסך הבית**, והאפליקציה מתנהגת כמו אפליקציה מותקנת.
+כל קבצי ההתקנה נמצאים ב-[Releases](https://github.com/Technix-il/sparrow-tv/releases/latest). גרסה חדשה פעם בחודש.
 
-### 🤖 אנדרואיד / Android TV / Google TV — גרסה 0.2
-APK להתקנה ישירה ודרך חנויות. בטלוויזיה: אפליקציית Downloader או USB.
+| מכשיר | קובץ להורדה | סטטוס |
+|---|---|---|
+| 🪟 **Windows** | `SparrowTV-*-win-*.exe` מתקין + גרסה ניידת (portable) | ✅ נבנה אוטומטית בכל גרסה. לא חתום עדיין — Windows עשוי להציג SmartScreen, לוחצים "מידע נוסף ← הפעל בכל זאת" |
+| 🍏 **Mac** | `SparrowTV-*-mac-*.dmg` | ✅ נבנה אוטומטית. לא חתום/מאושר Apple עדיין — פעם ראשונה: קליק ימני על האפליקציה ← פתיחה |
+| 🐧 **Linux** | `SparrowTV-*-linux-*.AppImage` / `.deb` | ✅ נבנה אוטומטית |
+| 🤖 **אנדרואיד / Android TV** | `SparrowTV-android.apk` | ✅ APK להתקנה ישירה (חתימת debug בגרסה 0.1; חתימת חנות בהמשך). בטלוויזיה: Downloader או USB |
+| 📺 **LG webOS** | `tv.sparrow.app_*_all.ipk` | ✅ נארז אוטומטית, התקנה ב-Developer Mode (הסבר למטה) |
+| 🔷 **Samsung Tizen** | `SparrowTV-tizen-project.zip` | ⚠️ סמסונג דורשת חתימה אישית — מורידים את הפרויקט וחותמים ב-Tizen Studio (הסבר ב-`tizen/README.md`) |
+| 🌐 **דפדפן / PWA** | https://technix-il.github.io/sparrow-tv/ | ✅ עובד גם אופליין אחרי טעינה ראשונה. בטלפון: תפריט הדפדפן ← **הוספה למסך הבית** |
 
-### 📺 LG webOS — גרסה 0.3
-התקנה ב-Developer Mode:
+### 📺 התקנה בטלוויזיית LG (Developer Mode)
 1. בטלוויזיה: LG Content Store ← **Developer Mode** ← התחברות עם חשבון LG Developer ← הפעלת Dev Mode Status + **Key Server**
-2. במחשב מתקינים את כלי webOS ומחברים את הטלוויזיה לפי כתובת ה-IP שלה
-3. מתקינים את קובץ ה-IPK של Sparrow TV
-
-### 🔷 Samsung Tizen — גרסה 0.3
-פרויקט להתקנה עם חתימה ב-Tizen Studio (תעודת סמסונג).
-
-### 🪟 Windows / 🍏 Mac / 🐧 Linux — גרסה 0.4
-מתקין וגרסה ניידת לכל מערכת.
+2. במחשב: `npm install -g @webos-tools/cli`, ואז `ares-setup-device` (כתובת ה-IP של הטלוויזיה, פורט 9922, משתמש `prisoner`) ו-`ares-novacom --device tv --getkey` (הסיסמה מוצגת באפליקציית Developer Mode)
+3. `ares-install --device tv tv.sparrow.app_0.1.0_all.ipk`
+מצב המפתח נגמר אחרי זמן מוגבל — מאריכים אותו באפליקציית Developer Mode.
 
 ## 🚀 התחלה מהירה
 
@@ -86,9 +86,15 @@ APK להתקנה ישירה ודרך חנויות. בטלוויזיה: אפלי�
 ## 🛠️ פיתוח
 
 ```
-index.html   האפליקציה (ווב/PWA, נגן, אינטרו, ממשק)
-docs/        תמונות ובאנר
-README.md    המסמך הזה
+index.html            האפליקציה (ווב/PWA, נגן, אינטרו, ממשק) — עובד גם כקובץ בודד
+electron/             מעטפת Windows/Mac/Linux (Electron)
+android/              פרויקט אנדרואיד + Android TV (WebView, Leanback)
+webos/                LG webOS (appinfo.json, נארז ל-.ipk)
+tizen/                Samsung Tizen (config.xml, חתימה ב-Tizen Studio)
+manifest.webmanifest  PWA — התקנה מהדפדפן
+sw.js                 Service Worker — עבודה אופליין
+.github/workflows/    בניית כל קבצי ההתקנה ושחרור ב-Releases בכל תג גרסה
+docs/                 תמונות ובאנר
 ```
 
 הפיתוח נעשה בגרסאות חודשיות: תיקוני באגים, שדרוג אחד גדול, ושיפורי ממשק בכל גרסה.
