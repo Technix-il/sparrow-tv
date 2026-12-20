@@ -225,6 +225,23 @@ main{padding:0 0 190px}
 .panel{margin:26px 16px 0}
 .bottom-nav{background:rgba(6,6,22,.72);backdrop-filter:blur(24px) saturate(1.6);border:0}
 }
+
+/* logo alignment + grouped channels + VOD */
+#side{padding-inline-start:16px}
+#side .logo{margin-inline-start:-8px;justify-content:flex-start}
+.m-head .logo{order:-1;margin-inline-start:0;margin-inline-end:auto}
+.tile .fav{position:absolute;top:38px;inset-inline-end:10px;z-index:4;font-size:19px;text-shadow:0 2px 10px #000;cursor:pointer}
+.tile .grp{position:absolute;bottom:64px;inset-inline-start:12px;z-index:3;font-size:11px;font-weight:800;background:rgba(0,0,0,.5);padding:3px 9px;border-radius:999px}
+.group-shelf{margin-top:26px}
+.chan-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.chan-tools input{flex:1;min-width:220px;margin:0}
+.chip-btn{border:1.5px solid var(--line);border-radius:999px;padding:10px 20px;font-weight:800;background:rgba(255,255,255,.06)}
+.chip-btn.on{background:var(--grad);border-color:transparent}
+.vod-official{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:18px}
+.ep-list{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 22px}
+.ep-btn{border:1.5px solid var(--line);border-radius:14px;padding:11px 18px;font-weight:700;background:rgba(255,255,255,.06)}
+.ep-btn:hover{border-color:var(--pink)}
+#srcStatus{font-weight:800;color:#7dffb2}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="birdGrad" x1="0" y1="1" x2="1" y2="0">
@@ -260,6 +277,7 @@ main{padding:0 0 190px}
    <button data-view="home" class="on"><span class="ic">⌂</span>בית</button>
    <button data-view="movies"><span class="ic">🎬</span>סרטים</button>
    <button data-view="series"><span class="ic">▦</span>סדרות</button>
+   <button data-view="vod"><span class="ic">▶</span>VOD חינם</button>
    <button data-view="live"><span class="ic">📡</span>ערוצים חיים<span class="dot"></span></button>
    <button data-view="sport"><span class="ic">🏆</span>ספורט</button>
    <button data-view="kids"><span class="ic">☺</span>ילדים</button>
@@ -336,6 +354,7 @@ main{padding:0 0 190px}
     <div class="shelf-head"><h3>ערוצים חיים</h3><button class="all" data-go="live">הצג הכל ‹</button></div>
     <div class="row" id="liveRow"></div>
    </div>
+   <div id="groupShelves"></div>
    <div class="shelf">
     <div class="shelf-head"><h3>המשך צפייה</h3><button class="all" data-go="series">הצג הכל ‹</button></div>
     <div class="row wide" id="continueRow"></div>
@@ -391,7 +410,7 @@ main{padding:0 0 190px}
    <div class="panel"><h3>＋ המקורות שלי</h3>
     <p>האפליקציה נקייה: שום ערוץ או תוכן לא מובנה. הכול נטען על ידכם ונשמר רק במכשיר.</p>
     <label>קובץ M3U / XMLTV / JSON מהמכשיר</label>
-    <input type="file" id="fileInput" accept=".m3u,.m3u8,.xml,.json,.txt">
+    <input type="file" id="fileInput" accept=".m3u,.m3u8,.xml,.xml.gz,.gz,.json,.txt">
     <label>קישור לרשימת M3U שלכם</label>
     <input type="url" id="m3uUrl" placeholder="https://…/playlist.m3u">
     <div class="form-row"><button class="btn-pink" id="loadUrlBtn">טען רשימה</button></div>
@@ -400,6 +419,8 @@ main{padding:0 0 190px}
     <input type="text" id="xtUser" placeholder="שם משתמש">
     <input type="password" id="xtPass" placeholder="סיסמה">
     <div class="form-row"><button class="btn-ghost" id="xtBtn">התחבר וטען ערוצים</button></div>
+    <label style="display:block;margin-top:22px">קובץ לוח שידורים EPG (XMLTV, גם .xml.gz)</label>
+    <input type="file" id="epgFile" accept=".xml,.xml.gz,.gz,.txt">
     <label style="display:block;margin-top:22px">לוח שידורים EPG (XMLTV) מקישור</label>
     <input type="url" id="epgUrl" placeholder="https://…/epg.xml">
     <div class="form-row"><button class="btn-ghost" id="epgBtn">טען EPG</button></div>
@@ -408,6 +429,17 @@ main{padding:0 0 190px}
     <div class="form-row"><button class="btn-ghost" id="vodBtn">טען קטלוג</button>
     <button class="btn-ghost" id="clearBtn">נקה הכול מהמכשיר</button></div>
     <p id="srcStatus"></p>
+   </div>
+  </section>
+
+  <section class="view" id="view-vod">
+   <div class="panel"><h3>▶ VOD חינם בישראל</h3>
+    <p>כל המקורות החינמיים הרשמיים במקום אחד. לחיצה פותחת את האתר הרשמי, שם בוחרים עונה ופרק וצופים. אנחנו לא מעתיקים קטלוגים של הערוצים.</p>
+    <div class="vod-official" id="vodOfficial"></div>
+    <h3 style="margin-top:34px">הקטלוג האישי שלי</h3>
+    <p id="vodMineNote">טענו קובץ JSON משלכם במקורות שלי, וכאן יופיעו סדרות עם עונות ופרקים.</p>
+    <div class="grid" id="vodMine"></div>
+    <div id="vodDetail"></div>
    </div>
   </section>
 
@@ -509,7 +541,16 @@ function ageOk(c){const p=PROFILES.find(x=>x.id===profileId);if(!p||p.max>=99)re
 const g=(c.group||"")+" "+(c.name||"");if(/ילדים|קטנטנים|אנימציה|חינוכית/.test(g))return true;
 if(p.max<=12&&/חדשות|ספורט|אקשן|אימה|מבוגרים/.test(g))return false;return true}
 function visible(){return list().filter(ageOk)}
-function nowNext(c){const e=epg[c.tvgId]||epg[c.name];if(!e||!e.length)return null;
+const normName=s=>String(s||"").toLowerCase().replace(/\b(hd|fhd|uhd|4k|sd)\b/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+function epgFor(c){
+if(epg[c.tvgId])return epg[c.tvgId];
+if(epg[c.name])return epg[c.name];
+const n=normName(c.name),id=normName(c.tvgId);
+for(const k of Object.keys(epg)){if(normName(k)===n||(id&&normName(k)===id))return epg[k];
+const aliases=epg._aliases&&epg._aliases[k]||[];
+if(aliases.some(a=>normName(a)===n))return epg[k]}
+return null}
+function nowNext(c){const e=epgFor(c);if(!e||!e.length)return null;
 const now=Date.now();let cur=null,next=null;
 for(const p of e){if(p.start<=now&&p.stop>now)cur=p;else if(p.start>now&&!next)next=p}
 return{cur,next}}
@@ -520,6 +561,8 @@ const art=c.poster?`<img class="cover" src="${esc(c.poster)}" alt="" loading="la
 return `<button class="tile" data-play="${i}" style="background:${grad(i)}" aria-label="${esc(c.name)}">
 <span class="art">${art}</span><span class="num">${i+1}</span><span class="live-badge">LIVE</span>
 ${c.demo?'<span class="demo-tag">DEMO</span>':""}
+<span class="fav" data-fav="${esc(c.name)}" title="מועדף">${favs.has(c.name)?"⭐":"☆"}</span>
+${c.group?`<span class="grp">${esc(c.group)}</span>`:""}
 <span class="meta"><b>${esc(nn&&nn.cur?nn.cur.title:c.name)}</b>
 <span>${esc(nn&&nn.cur?c.name+" · הבא: "+(nn.next?nn.next.title:"—"):(c.sub||c.group||""))}</span></span>
 ${p?`<span class="prog"><i style="width:${p}%"></i></span>`:""}</button>`}
@@ -533,7 +576,17 @@ $("#recRow").innerHTML=DEMO_REC.map((c,i)=>tile(c,30000+i,true)).join("");
 const f=list().filter(c=>favs.has(c.name));
 $("#favShelf").hidden=!f.length;
 $("#favRow").innerHTML=f.map(c=>tile(c,list().indexOf(c))).join("");
+renderGroups(v);
 bindTiles();setHero(Math.min(heroIdx,Math.max(0,v.length-1)))}
+function renderGroups(v){
+const box=$("#groupShelves");if(!box)return;
+if(isDemo()){box.innerHTML="";return}
+const groups={};
+v.forEach(c=>{const g=(c.group||"כללי").trim()||"כללי";(groups[g]=groups[g]||[]).push(c)});
+const names=Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length).slice(0,12);
+box.innerHTML=names.map(g=>`<div class="shelf group-shelf">
+<div class="shelf-head"><h3>${esc(g)}</h3><span style="color:var(--ink3)">${groups[g].length} ערוצים</span></div>
+<div class="row">${groups[g].slice(0,30).map(c=>tile(c,list().indexOf(c))).join("")}</div></div>`).join("")}
 function setHero(i){
 const v=visible();if(!v.length)return;heroIdx=i;const c=v[i],nn=nowNext(c);
 $("#heroChan").textContent=c.name+(c.demo?" · DEMO":"");
@@ -555,6 +608,7 @@ heroHls=new Hls({capLevelToPlayerSize:true});heroHls.loadSource(c.url);heroHls.a
 heroHls.on(Hls.Events.MANIFEST_PARSED,go);heroHls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)hero.classList.remove("live")});
 }else{vid.src=c.url;vid.oncanplay=go;vid.onerror=()=>hero.classList.remove("live")}}
 function bindTiles(){
+$$("[data-fav]").forEach(el=>el.onclick=e=>{e.stopPropagation();toggleFav(el.dataset.fav)});
 $$("[data-play]").forEach(el=>{
 el.onclick=()=>openItem(+el.dataset.play);
 el.onmouseenter=el.onfocus=()=>{const i=+el.dataset.play;
@@ -606,11 +660,28 @@ const key={live:"",sport:"ספורט",kids:"ילדים",news:"חדשות"}[view]
 items=visible().filter(c=>!key||(c.group||"").includes(key)||c.name.includes(key))
 .map(c=>({...c,idx:list().indexOf(c)}));
 if(!items.length)items=visible().map(c=>({...c,idx:list().indexOf(c)}))}
-$("#shelfRow").innerHTML=items.map((c,i)=>tile(c,c.idx,true)).join("")||"<p>אין תוכן עדיין — טענו מקור משלכם.</p>";
+if(view==="live"&&!isDemo()){
+const groups={};items.forEach(c=>{const g=(c.group||"כללי").trim()||"כללי";(groups[g]=groups[g]||[]).push(c)});
+$("#shelfRow").style.display="block";
+$("#shelfRow").innerHTML=`<div class="chan-tools"><input type="search" id="liveSearch" placeholder="חיפוש ערוץ או קבוצה…">
+<button class="chip-btn" id="liveFavOnly">⭐ מועדפים בלבד</button><span>${items.length} ערוצים · ${Object.keys(groups).length} קבוצות</span></div>`
++Object.entries(groups).map(([g,cs])=>`<div class="group-shelf" data-group="${esc(g)}">
+<div class="shelf-head"><h3>${esc(g)}</h3><span style="color:var(--ink3)">${cs.length}</span></div>
+<div class="row" style="flex-wrap:wrap">${cs.map(c=>tile(c,c.idx)).join("")}</div></div>`).join("");
+let favOnly=false;
+const applyLive=()=>{const q=normName($("#liveSearch").value);
+$$("#shelfRow [data-play]").forEach(el=>{const c=list()[+el.dataset.play];
+el.style.display=(!q||normName(c.name+" "+(c.group||"")).includes(q))&&(!favOnly||favs.has(c.name))?"":"none"});
+$$("#shelfRow .group-shelf").forEach(gr=>{gr.style.display=[...gr.querySelectorAll("[data-play]")].some(x=>x.style.display!=="none")?"":"none"})};
+$("#liveSearch").addEventListener("input",applyLive);
+$("#liveFavOnly").onclick=e=>{favOnly=!favOnly;e.target.classList.toggle("on",favOnly);applyLive()};
+}else{
+$("#shelfRow").style.display="";
+$("#shelfRow").innerHTML=items.map((c,i)=>tile(c,c.idx,true)).join("")||"<p>אין תוכן עדיין — טענו מקור משלכם.</p>"}
 $("#view-shelf").classList.add("on");bindTiles();
 }else{
 const el=$("#view-"+view);if(el)el.classList.add("on");
-if(view==="guide")renderGuide();if(view==="radio")renderRadio();
+if(view==="guide")renderGuide();if(view==="radio")renderRadio();if(view==="vod")renderVod();
 if(view==="profiles")renderProfiles();if(view==="home")renderHome()}
 window.scrollTo({top:0,behavior:"smooth"})}
 $$("#sideMenu button,#bottomNav button").forEach(b=>b.onclick=()=>show(b.dataset.view));
@@ -634,13 +705,16 @@ reminders.has(k)?reminders.delete(k):reminders.add(k);
 store.set("sparrow-reminders",[...reminders]);b.classList.toggle("on");
 if(window.Notification&&Notification.permission==="default")Notification.requestPermission();
 toast(reminders.has(k)?"תזכורת נקבעה 🔔":"התזכורת בוטלה")})}
-setInterval(()=>{const now=Date.now();
-Object.entries(epg).forEach(([ch,ps])=>ps.forEach(p=>{
-const key=ch+"|"+p.title;
-if(reminders.has(key)&&Math.abs(p.start-now)<40000){
-toast("🔔 מתחיל עכשיו: "+p.title);
-if(window.Notification&&Notification.permission==="granted")new Notification("Sparrow TV",{body:p.title});
-reminders.delete(key);store.set("sparrow-reminders",[...reminders])}}))},30000);
+setInterval(()=>{
+const now=Date.now();
+Object.entries(epg).forEach(([ch,ps])=>{
+if(!Array.isArray(ps))return;
+ps.forEach(pr=>{
+const key=ch+"|"+pr.title;
+if(reminders.has(key)&&Math.abs(pr.start-now)<40000){
+toast("🔔 מתחיל עכשיו: "+pr.title);
+if(window.Notification&&Notification.permission==="granted")new Notification("Sparrow TV",{body:pr.title});
+reminders.delete(key);store.set("sparrow-reminders",[...reminders])}})})},30000);
 /* radio */
 const DEMO_RADIO=[{name:"רדיו שחר",group:"מוזיקה",demo:1},{name:"גלי הים",group:"רגוע",demo:1},{name:"קול הבית",group:"יהדות",demo:1}];
 let radioAudio=new Audio(),radioCur=null;
@@ -697,29 +771,82 @@ if(audio.length){radio=audio;store.set("sparrow-radio",audio)}
 $("#srcStatus").textContent=`נטען מ${src}: ${tv.length} ערוצים, ${audio.length} תחנות רדיו. נשמר רק במכשיר.`;
 renderHome();toast("הרשימה נטענה ✓")}
 function parseEPG(xml){
-const doc=new DOMParser().parseFromString(xml,"text/xml"),out={};
+const clean=String(xml||"").replace(/^\uFEFF/,"").trim();
+if(!/<tv[\s>]/i.test(clean.slice(0,5000)))throw new Error("not-xmltv");
+const doc=new DOMParser().parseFromString(clean,"text/xml");
+if(doc.querySelector("parsererror"))throw new Error("xml-parse");
+const out={},aliases={};
+doc.querySelectorAll("channel").forEach(ch=>{
+const id=ch.getAttribute("id")||"";
+aliases[id]=[...ch.querySelectorAll("display-name")].map(d=>d.textContent.trim()).filter(Boolean)});
+const parseDate=s=>{
+const m=String(s||"").match(/(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?\s*([+-]\d{4})?/);
+if(!m)return 0;
+let t=Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0));
+if(m[7]){const sign=m[7][0]==="+"?1:-1;t-=sign*(+m[7].slice(1,3)*60+ +m[7].slice(3))*60000}
+else t=new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)).getTime();
+return t};
+const from=Date.now()-12*3600e3,to=Date.now()+8*86400e3;let count=0;
 doc.querySelectorAll("programme").forEach(p=>{
 const ch=p.getAttribute("channel")||"";
-const parse=s=>{const m=(s||"").match(/(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})/);
-return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]).getTime():0};
-(out[ch]=out[ch]||[]).push({title:(p.querySelector("title")||{}).textContent||"",
-start:parse(p.getAttribute("start")),stop:parse(p.getAttribute("stop"))})});
+const start=parseDate(p.getAttribute("start")),stop=parseDate(p.getAttribute("stop"));
+if(!ch||!start||stop<from||start>to)return;
+const title=(p.querySelector("title")||{}).textContent||"";
+const desc=(p.querySelector("desc")||{}).textContent||"";
+(out[ch]=out[ch]||[]).push({title:title.trim(),desc:desc.trim(),start,stop});count++});
+Object.values(out).forEach(a=>a.sort((a,b)=>a.start-b.start));
+out._aliases=aliases;out._count=count;
+if(!count)throw new Error("epg-empty");
 return out}
+function loadEPG(text){
+epg=parseEPG(text);
+const matched=channels.filter(c=>epgFor(c)).length;
+try{store.set("sparrow-epg",epg)}catch(e){}
+const msg=`לוח שידורים נטען ✓ ${epg._count} תוכניות · ${Object.keys(epg).filter(k=>!k.startsWith("_")).length} ערוצים בלוח · הותאמו ${matched} מתוך ${channels.length} הערוצים שלכם`;
+$("#srcStatus").textContent=msg;renderHome();toast("לוח השידורים נטען ✓")}
+async function readMaybeGzip(buf){
+const bytes=new Uint8Array(buf);
+if(bytes[0]===0x1f&&bytes[1]===0x8b){
+if(!("DecompressionStream" in window))throw new Error("gzip-unsupported");
+const stream=new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
+return await new Response(stream).text()}
+return new TextDecoder("utf-8").decode(buf)}
+async function ingestFile(f){
+try{const text=await readMaybeGzip(await f.arrayBuffer());ingestText(text,f.name.toLowerCase())}
+catch(e){const m=e.message==="gzip-unsupported"?"הדפדפן לא תומך בפתיחת GZIP — חלצו את קובץ ה־XML ונסו שוב":
+"לא הצלחתי לקרוא את הקובץ. ודאו שזה XMLTV תקין או M3U/JSON שלכם.";
+$("#srcStatus").textContent="⚠ "+m;toast(m)}}
 function ingestText(text,name){
-if(/<tv[\s>]/.test(text.slice(0,2000))){epg=parseEPG(text);store.set("sparrow-epg",epg);
-$("#srcStatus").textContent="EPG נטען ✓";renderHome();toast("לוח השידורים נטען ✓");return}
-if(name.endsWith(".json")||text.trim().startsWith("[")||text.trim().startsWith("{")){
-try{const d=JSON.parse(text);vod=Array.isArray(d)?d:(d.series||d.items||[]);
+const head=String(text||"").replace(/^\uFEFF/,"").trimStart();
+try{
+if(/<tv[\s>]/i.test(head.slice(0,5000))||name.endsWith(".xml")||name.endsWith(".xml.gz")){loadEPG(head);return}
+if(name.endsWith(".json")||head.startsWith("[")||head.startsWith("{")){
+const d=JSON.parse(head);vod=Array.isArray(d)?d:(d.series||d.items||d.movies||[]);
+if(!vod.length)throw new Error("vod-empty");
 store.set("sparrow-vod-catalog",vod);$("#srcStatus").textContent=`קטלוג VOD נטען: ${vod.length} כותרים ✓`;
-renderHome();toast("הקטלוג נטען ✓");return}catch(e){}}
-ingest(parseM3U(text),name)}
-$("#fileInput").addEventListener("change",async e=>{
-const f=e.target.files[0];if(!f)return;ingestText(await f.text(),f.name.toLowerCase())});
-async function fetchText(url){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.text()}
+renderHome();toast("הקטלוג נטען ✓");return}
+const items=parseM3U(head);
+if(!items.length)throw new Error("m3u-empty");
+ingest(items,name);
+if(Object.keys(epg).length)loadEPGQuiet();
+}catch(e){
+const m=e.message==="epg-empty"?"קובץ ה־EPG נקרא אבל אין בו תוכניות לימים הקרובים.":
+e.message==="not-xmltv"||e.message==="xml-parse"?"זה לא קובץ XMLTV תקין. בדקו שהקובץ הוא epg.xml ולא דף אינטרנט.":
+e.message==="m3u-empty"?"לא נמצאו ערוצים בקובץ. ודאו שזה M3U תקין.":
+"הטעינה נכשלה. בדקו את הקובץ או הקישור ונסו שוב.";
+$("#srcStatus").textContent="⚠ "+m;toast(m)}}
+function loadEPGQuiet(){const matched=channels.filter(c=>epgFor(c)).length;
+if(matched)$("#srcStatus").textContent+=` · EPG מותאם ל־${matched} ערוצים ✓`}
+$("#fileInput").addEventListener("change",e=>{const f=e.target.files[0];if(f)ingestFile(f)});
+$("#epgFile").addEventListener("change",e=>{const f=e.target.files[0];if(f)ingestFile(f)});
+async function fetchText(url){
+if(!url)throw new Error("empty-url");
+const r=await fetch(url);if(!r.ok)throw new Error(r.status);
+return readMaybeGzip(await r.arrayBuffer())}
 $("#loadUrlBtn").onclick=async()=>{try{ingestText(await fetchText($("#m3uUrl").value.trim()),"קישור")}
 catch(e){toast("לא הצלחתי לטעון את הקישור")}};
 $("#epgBtn").onclick=async()=>{try{ingestText(await fetchText($("#epgUrl").value.trim()),"epg.xml")}
-catch(e){toast("לא הצלחתי לטעון EPG")}};
+catch(e){$("#srcStatus").textContent="⚠ לא הצלחתי לטעון EPG מהקישור. ייתכן שהשרת חוסם גישה מהדפדפן (CORS) — הורידו את הקובץ וטענו אותו מהמכשיר.";toast("טעינת EPG נכשלה")}};
 $("#vodBtn").onclick=async()=>{try{ingestText(await fetchText($("#vodUrl").value.trim()),"catalog.json")}
 catch(e){toast("לא הצלחתי לטעון קטלוג")}};
 $("#xtBtn").onclick=async()=>{
@@ -733,6 +860,37 @@ catch(e){toast("החיבור ל־Xtream נכשל")}};
 $("#clearBtn").onclick=()=>{channels=[];radio=[];vod=[];epg={};
 ["sparrow-channels","sparrow-radio","sparrow-vod-catalog","sparrow-epg"].forEach(k=>localStorage.removeItem(k));
 renderHome();toast("נוקה. חזרנו ל־DEMO")};
+
+/* VOD: official free Israel hub + personal catalog */
+const VOD_OFFICIAL=[
+["כאן 11","סדרות, דוקו וסרטים · חינם בלי הרשמה","https://www.kan.org.il/"],
+["כאן חינוכית","ילדים ונוער · חינם","https://www.kankids.org.il/"],
+["mako / 12+ קשת","סדרות ובידור · חינם עם פרסומות","https://www.mako.co.il/"],
+["רשת 13","סדרות ובידור · חינם עם פרסומות","https://13tv.co.il/"],
+["ערוץ 14","תוכניות ו־VOD רשמי","https://www.now14.co.il/"],
+["וואלה","קולנוע ותרבות","https://www.walla.co.il/"],
+["ערוץ הכנסת","דיונים ותוכניות רשמיות","https://www.knesset.tv/"],
+["Plex חינם","סרטים וסדרות חינם עם פרסומות","https://watch.plex.tv/"]];
+function renderVod(){
+$("#vodOfficial").innerHTML=VOD_OFFICIAL.map(([n,d,u])=>
+`<a class="card" href="${u}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>▶ ${n}</b><span>${d}</span><span style="color:#7dd7ff;margin-top:8px">פתיחה באתר הרשמי ‹</span></a>`).join("");
+$("#vodMineNote").textContent=vod.length?`${vod.length} כותרים בקטלוג שלכם. לחצו על כותר לעונות ופרקים.`:
+"טענו קובץ JSON משלכם במקורות שלי, וכאן יופיעו סדרות עם עונות ופרקים.";
+$("#vodMine").innerHTML=vod.map((s,i)=>`<button class="card" data-vod="${i}">
+${s.poster||s.image?`<img src="${esc(s.poster||s.image)}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:12px" onerror="this.remove()">`:""}
+<b>${esc(s.name||s.title||"ללא שם")}</b><span>${esc(s.desc||s.description||"")}</span></button>`).join("");
+$$("[data-vod]").forEach(b=>b.onclick=()=>showVodDetail(+b.dataset.vod))}
+function showVodDetail(i){
+const s=vod[i];if(!s)return;
+const seasons=s.seasons&&s.seasons.length?s.seasons:[{name:"פרקים",episodes:s.episodes||(s.url?[{title:s.name||s.title,url:s.url}]:[])}];
+$("#vodDetail").innerHTML=`<h3 style="margin-top:30px">${esc(s.name||s.title||"")}</h3><p>${esc(s.desc||s.description||"")}</p>`
++seasons.map((se,si)=>`<h4>${esc(se.name||se.title||("עונה "+(si+1)))}</h4><div class="ep-list">`
++(se.episodes||[]).map((e,ei)=>`<button class="ep-btn" data-ep="${si}:${ei}">▶ ${esc(e.title||e.name||("פרק "+(ei+1)))}</button>`).join("")
++"</div>").join("");
+$$("[data-ep]").forEach(b=>b.onclick=()=>{const[si,ei]=b.dataset.ep.split(":").map(Number);
+const e=seasons[si].episodes[ei];const url=e.url||e.stream||e.link;
+if(url)play((s.name||s.title)+" · "+(e.title||e.name||""),url);else toast("לפרק הזה אין קישור בקטלוג")});
+$("#vodDetail").scrollIntoView({behavior:"smooth"})}
 /* services — official links only */
 const SERVICES=[
 ["כאן 11 · LIVE + VOD","שידור חי וספריית סדרות חינם, בלי הרשמה","https://www.kan.org.il/"],
