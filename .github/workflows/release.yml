@@ -1,0 +1,110 @@
+name: Release installers
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.1.0)'
+        required: true
+        default: 'v0.1.0'
+
+permissions:
+  contents: write
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            args: --win nsis portable
+          - os: macos-latest
+            args: --mac dmg zip
+          - os: ubuntu-latest
+            args: --linux AppImage deb
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - name: Build installers (unsigned)
+        run: npx electron-builder ${{ matrix.args }} --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}
+          path: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.zip
+            dist/*.AppImage
+            dist/*.deb
+          if-no-files-found: error
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.7' }
+      - name: Prepare web assets
+        run: bash scripts/prepare-platforms.sh
+      - name: Build APK (debug-signed, installable)
+        working-directory: android
+        run: gradle assembleDebug assembleRelease --no-daemon
+      - name: Collect APKs
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/SparrowTV-android.apk
+          # Release APK is unsigned until a keystore is configured; ship it clearly named.
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk out/SparrowTV-android-release-unsigned.apk || true
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: out/*.apk, if-no-files-found: error }
+
+  webos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: bash scripts/prepare-platforms.sh
+      - name: Package LG webOS .ipk
+        run: |
+          npm install -g @webos-tools/cli
+          mkdir -p out
+          ares-package webos -o out
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: webos, path: out/*.ipk, if-no-files-found: error }
+
+  tizen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/prepare-platforms.sh
+      - name: Zip Samsung Tizen project (signing required on PC)
+        run: |
+          mkdir -p out
+          cd tizen && zip -r ../out/SparrowTV-tizen-project.zip . && cd ..
+      - uses: actions/upload-artifact@v4
+        with: { name: tizen, path: out/*.zip, if-no-files-found: error }
+
+  release:
+    needs: [desktop, android, webos, tizen]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts, merge-multiple: true }
+      - name: Publish GitHub Release with all installers
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: Sparrow TV ${{ github.event.inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          files: artifacts/*
