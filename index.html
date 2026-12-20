@@ -247,6 +247,21 @@ main{padding-bottom:120px}.preview{grid-template-columns:1fr}.pv-art{order:-1;pa
 .frow{grid-template-columns:1fr}.card{flex-basis:180px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* radio bottom player + reminders + user VOD */
+#radioBar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:none;align-items:center;gap:14px;padding:12px 18px;background:linear-gradient(90deg,rgba(11,26,46,.97),rgba(22,48,79,.97));border-top:1px solid var(--orange);box-shadow:0 -12px 40px rgba(0,0,0,.5)}
+#radioBar.on{display:flex}body.radio-on{padding-bottom:86px}
+#radioBar img{width:52px;height:52px;object-fit:contain;border-radius:12px;background:rgba(255,255,255,.08);padding:5px}
+#radioBar .rb-glyph{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:rgba(255,176,61,.18);font-size:26px}
+#radioBar b{display:block;font-size:17px}#radioBar small{color:var(--ink3)}
+#radioBar .rb-btn{width:50px;height:50px;border-radius:50%;border:0;background:var(--amber);color:#2a1602;font-size:20px;font-weight:800}
+#radioBar .rb-x{background:transparent;border:1px solid var(--line);color:var(--ink2)}
+#radioBar input[type=range]{accent-color:var(--amber)}
+.g-prog .rem{position:absolute;bottom:6px;inset-inline-end:8px;font-size:15px;opacity:.55}
+.g-prog .rem.set{opacity:1;filter:drop-shadow(0 0 6px var(--amber))}
+.card .tile img.posterimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;padding:0}
+.vod-poster img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.g-ch img{width:34px;height:34px;object-fit:contain}
 </style>
 </head>
 <body>
@@ -283,6 +298,7 @@ main{padding-bottom:120px}.preview{grid-template-columns:1fr}.pv-art{order:-1;pa
 <button data-view="home" class="on focusable"><span class="ic">🏠</span>בית וערוצים</button>
 <button data-view="guide" class="focusable"><span class="ic">🗓️</span>מדריך</button>
 <button data-view="vod" class="focusable"><span class="ic">🎬</span>VOD סדרות</button>
+<button data-view="radio" class="focusable"><span class="ic">📻</span>רדיו</button>
 <button data-view="profiles" class="focusable"><span class="ic">👨‍👩‍👧</span>פרופילים</button>
 <button data-view="sources" class="focusable"><span class="ic">📡</span>מקורות</button>
 <button data-view="services" class="focusable"><span class="ic">✨</span>שירותים</button>
@@ -349,6 +365,13 @@ main{padding-bottom:120px}.preview{grid-template-columns:1fr}.pv-art{order:-1;pa
 <div id="vodDetail" hidden></div>
 </section>
 
+<!-- RADIO -->
+<section class="view" id="view-radio">
+<div class="topbar"><h2>רדיו</h2><span class="sub">תחנות מהקובץ שלך · נגן תחתון</span></div>
+<div id="radioHome"><p class="note">אין עדיין תחנות. טען קובץ M3U של תחנות אודיו (Icecast / MP3 / AAC) במסך המקורות — הלוגואים נקראים מ־tvg-logo, והנגן התחתון ממשיך לנגן גם כשעוברים מסך.</p>
+<div class="row" style="margin-top:16px"><button class="btn-main focusable" data-goto="sources">טען קובץ רדיו</button></div></div>
+</section>
+
 <!-- PROFILES -->
 <section class="view" id="view-profiles">
 <div class="topbar"><h2>מי צופה?</h2><span class="sub">פרופיל לפי גיל · טפט · PIN · סינון תוכן</span></div>
@@ -386,6 +409,22 @@ main{padding-bottom:120px}.preview{grid-template-columns:1fr}.pv-art{order:-1;pa
 <form id="epgUrlForm" style="margin-top:14px"><label class="field"><span>או קישור ללוח שידורים</span><input type="url" id="epgUrl" dir="ltr" placeholder="https://example.com/epg.xml"></label>
 <button class="btn-src focusable" type="submit">טען לוח שידורים</button></form>
 <p class="status" id="epgStatus" aria-live="polite"></p></article>
+
+<article class="src-card" style="--a:#a78bfa"><h4>רדיו <span dir="ltr">M3U</span></h4>
+<p>קובץ או קישור של תחנות אודיו (Icecast, MP3, AAC). נגן תחתון, לוגו מ־tvg-logo.</p>
+<button class="drop focusable" id="radioDrop"><b>גרור לכאן קובץ רדיו M3U</b>או לחץ לבחירה · ‎.m3u‎</button>
+<input type="file" id="radioFile" accept=".m3u,.m3u8,.txt" hidden>
+<form id="radioUrlForm" style="margin-top:14px"><label class="field"><span>או קישור לקובץ רדיו</span><input type="url" id="radioUrl" dir="ltr" placeholder="https://example.com/radio.m3u"></label>
+<button class="btn-src focusable" type="submit">טען תחנות</button></form>
+<p class="status" id="radioStatus" aria-live="polite"></p></article>
+
+<article class="src-card" style="--a:#f472b6"><h4>קטלוג <span dir="ltr">VOD</span> אישי <span dir="ltr">JSON</span></h4>
+<p>הקובץ שלך בלבד: סדרות עם פוסטר, תיאור ופרקים ב־HLS. נשמר במכשיר (localStorage), לא אצלנו.</p>
+<button class="drop focusable" id="vodDrop"><b>גרור לכאן קובץ קטלוג JSON</b>או לחץ לבחירה · ‎.json‎</button>
+<input type="file" id="vodFile" accept=".json,.txt" hidden>
+<form id="vodUrlForm" style="margin-top:14px"><label class="field"><span>או קישור לקטלוג שלך</span><input type="url" id="vodUrl" dir="ltr" placeholder="https://example.com/my-vod.json"></label>
+<button class="btn-src focusable" type="submit">טען קטלוג</button></form>
+<p class="status" id="vodStatus" aria-live="polite"></p></article>
 
 <article class="src-card" style="--a:#ff5b8f"><h4>שרת המדיה שלי</h4>
 <p>Jellyfin, Plex, Emby או Nextcloud מהבית — הסרטים והסדרות שלך לצד הערוצים.</p>
@@ -446,6 +485,13 @@ main{padding-bottom:120px}.preview{grid-template-columns:1fr}.pv-art{order:-1;pa
 </div></div>
 
 <!-- PLAYER -->
+<div id="radioBar" role="region" aria-label="נגן רדיו">
+<span class="rb-glyph" id="rbGlyph">📻</span>
+<div style="flex:1;min-width:0"><b id="rbName">רדיו</b><small id="rbSub">תחנה מהקובץ שלך</small></div>
+<button class="rb-btn focusable" id="rbPlay" aria-label="נגן / עצור">⏸</button>
+<input type="range" id="rbVol" min="0" max="100" value="90" aria-label="עוצמה" style="width:110px">
+<button class="rb-btn rb-x focusable" id="rbStop" aria-label="סגור רדיו">✕</button>
+<audio id="rbAudio" preload="none"></audio></div>
 <div id="player" role="dialog" aria-label="נגן"><div class="screen" id="pScreen">
 <div class="bg"></div><video id="pVideo" playsinline></video>
 <div class="zapnum" id="pZapNum">1</div>
@@ -616,7 +662,8 @@ return'<article class="card focusable'+(poster?" poster":"")+'" tabindex="0" rol
 +'<span class="num">'+c.num+'</span>'+(c.sample?'<span class="badge-demo">DEMO</span>':"")+'</div>'
 +'<button class="star'+(favs[chKey(c)]?" isfav":"")+'" data-fav="'+ci+'" aria-label="מועדף">'+starSvg+'</button>'
 +'<div class="info"><h4>'+esc(c.name)+'</h4><p>'+esc(c.group||"כללי")+'</p>'
-+(e&&e.now?'<p class="epgline"><b>עכשיו:</b> '+esc(e.now)+'</p>':"")+'</div></article>'}
++(e&&e.now?'<p class="epgline"><b>עכשיו:</b> '+esc(e.now)+'</p>':"")
++(e&&e.next?'<p class="epgline"><b>הבא:</b> '+esc(e.next)+'</p>':"")+'</div></article>'}
 function shelfHtml(title,cnt,inner){return'<section class="shelf"><div class="shelf-head"><h3>'+esc(title)+'</h3><span class="cnt">'+esc(cnt||"")+'</span><span class="line"></span></div><div class="rail">'+inner+'</div></section>'}
 function renderShelves(){
 var list=visible(),html="";
@@ -719,27 +766,39 @@ for(var h=0;h<=4;h++)html+='<span class="g-hour" style="inset-inline-start:'+(h*
 html+='</div></div>';
 rows.forEach(function(pr){var c=pr[0];
 var progs=(c.tvgId&&epg[c.tvgId])?epg[c.tvgId].filter(function(p){return p.stop>start&&p.start<start+span}):demoPrograms(c,start);
-html+='<div class="g-row"><div class="g-ch"><span class="n">'+c.num+'</span><b>'+esc(c.name)+'</b><small>'+esc(c.group||"")+(c.sample?" · DEMO":"")+'</small></div><div class="g-track">';
+var glogo=safeUrl(c.logo||"");
+html+='<div class="g-row"><div class="g-ch">'+(glogo?'<img src="'+esc(glogo)+'" alt="" loading="lazy" onerror="this.remove()">':"")+'<span class="n">'+c.num+'</span><b>'+esc(c.name)+'</b><small>'+esc(c.group||"")+(c.sample?" · DEMO":"")+'</small></div><div class="g-track">';
 progs.forEach(function(p){var l=Math.max(0,(p.start-start)/span*100),w=Math.min(100-l,(p.stop-Math.max(p.start,start))/span*100);
 if(w<2)return;var isNow=p.start<=now&&p.stop>now;
 var pct=isNow?Math.round((now-p.start)/(p.stop-p.start)*100):0;
-html+='<button class="g-prog focusable'+(isNow?" now":"")+'" data-ci="'+pr[1]+'" style="inset-inline-start:'+l+'%;width:calc('+w+'% - 6px)">'
+var remKey=c.name+"|"+p.title+"|"+p.start,remSet=reminders[remKey]?" set":"";
+html+='<button class="g-prog focusable'+(isNow?" now":"")+'" data-ci="'+pr[1]+'" data-rem="'+esc(remKey)+'" data-rem-title="'+esc(p.title)+'" data-rem-ch="'+esc(c.name)+'" data-rem-start="'+p.start+'" style="inset-inline-start:'+l+'%;width:calc('+w+'% - 6px)">'
 +'<b>'+esc(p.title)+'</b><small>'+fmtT(p.start)+" – "+fmtT(p.stop)+'</small>'
-+(isNow?'<span class="progress"><i style="width:'+pct+'%"></i></span>':"")+'</button>'});
++(isNow?'<span class="progress"><i style="width:'+pct+'%"></i></span>':"")
++(p.start>now&&!demo?'<span class="rem'+remSet+'" title="תזכורת">🔔</span>':"")+'</button>'});
 html+='</div></div>'});
 var nowPct=(now-start)/span*100;
 html+='<div class="nowline" style="inset-inline-start:calc(190px + (100% - 190px) * '+(nowPct/100)+')"></div>';
 $("#guideGrid").innerHTML=html;
-$$("#guideGrid .g-prog").forEach(function(b){b.addEventListener("click",function(){
-if(demo){toast("לוח DEMO — טען רשימה ו־EPG משלך לצפייה אמיתית.");return}openPlayer(+b.dataset.ci)})})}
+$$("#guideGrid .g-prog").forEach(function(b){b.addEventListener("click",function(ev){
+if(demo){toast("לוח DEMO — טען רשימה ו־EPG משלך לצפייה אמיתית.");return}
+if(ev.target.closest(".rem")){toggleReminder(b);return}openPlayer(+b.dataset.ci)})})}
 /* VOD */
 function renderVod(){$("#vodDetail").hidden=true;$("#vodHome").hidden=false;
+var userHtml="";
+if(userVod.length){userHtml=shelfHtml("הקטלוג שלי","נטען על ידך · נשמר במכשיר",userVod.map(function(s,i){
+var poster=safeUrl(s.poster||"");
+return'<article class="card poster focusable" tabindex="0" role="button" data-uvod="'+i+'">'
++'<div class="tile">'+(poster?'<img class="posterimg" src="'+esc(poster)+'" alt="" loading="lazy" onerror="this.remove()">':'<span class="glyph">'+esc(glyphOf(s.name))+'</span>')+'</div>'
++'<div class="info"><h4>'+esc(s.name)+'</h4><p>'+esc(s.genre||"VOD")+' · '+s.seasons.length+' עונות</p></div></article>'}).join(""))}
 var cards=VOD_SERIES.map(function(s,i){var p=PALETTE[i%PALETTE.length];
 return'<article class="card poster focusable" tabindex="0" role="button" data-vod="'+i+'">'
 +'<div class="tile" style="--h1:'+p[0]+'88;--h2:'+p[1]+'55"><span class="glyph">'+esc(glyphOf(s.name))+'</span><span class="badge-demo">DEMO</span></div>'
 +'<div class="info"><h4>'+esc(s.name)+'</h4><p>'+esc(s.genre)+' · '+s.seasons+' עונות</p></div></article>'}).join("");
-$("#vodHome").innerHTML=shelfHtml("סדרות לדוגמה","פוסטרים מומצאים · חבר Jellyfin/Plex לתוכן שלך",cards)
+$("#vodHome").innerHTML=userHtml+shelfHtml("סדרות לדוגמה","פוסטרים מומצאים · חבר Jellyfin/Plex לתוכן שלך",cards)
 +'<p class="note">הסדרות כאן הן <b>DEMO</b> להמחשת המסך בלבד. חבר שרת Jellyfin או Plex במסך המקורות והספרייה האמיתית שלך תופיע כאן.</p>';
+$$("[data-uvod]").forEach(function(el){function act(){openUserVod(+el.dataset.uvod,0)}
+el.addEventListener("click",act);el.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();act()}})});
 $$("[data-vod]").forEach(function(el){function act(){openVod(+el.dataset.vod)}
 el.addEventListener("click",act);el.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();act()}})})}
 function openVod(i,season){var s=VOD_SERIES[i];season=season||1;var p=PALETTE[i%PALETTE.length];
@@ -1004,7 +1063,8 @@ var zn=$("#pZapNum");zn.textContent=c.num;zn.classList.remove("show");void zn.of
 recent=[curIdx].concat(recent.filter(function(x){return x!==curIdx})).slice(0,8);
 playing=true;playIcon();if(!c.sample)startStream(c)}
 function openPlayer(ci){setChannel(ci);$("#player").classList.add("open");document.body.style.overflow="hidden";$("#pPlay").focus()}
-function closePlayer(){stopStream();$("#player").classList.remove("open");document.body.style.overflow="";
+function closePlayer(){stopStream();
+if(savedChannels){channels=savedChannels;savedChannels=null}$("#player").classList.remove("open");document.body.style.overflow="";
 if(document.fullscreenElement)document.exitFullscreen().catch(function(){});
 renderShelves();if(channels[curIdx])setPreview(curIdx)}
 $("#pBack").addEventListener("click",closePlayer);
@@ -1055,6 +1115,117 @@ if(!ok)return;var score=primary+secondary*2.2;
 if(score<bestScore){bestScore=score;best=el}});
 if(best){$$(".kfocus").forEach(function(el){el.classList.remove("kfocus")});
 best.classList.add("kfocus");best.focus();best.scrollIntoView({block:"center",inline:"center",behavior:"smooth"})}});
+
+/* reminders (EPG) */
+var reminders={};try{reminders=JSON.parse(localStorage.getItem("sparrow-reminders")||"{}")}catch(e){}
+function saveReminders(){try{localStorage.setItem("sparrow-reminders",JSON.stringify(reminders))}catch(e){}}
+function toggleReminder(b){var key=b.dataset.rem;
+if(reminders[key]){delete reminders[key];toast("התזכורת בוטלה.")}
+else{reminders[key]={title:b.dataset.remTitle,ch:b.dataset.remCh,start:+b.dataset.remStart};
+toast("🔔 תזכורת נקבעה: "+b.dataset.remTitle+" ב־"+fmtT(+b.dataset.remStart));
+if(window.Notification&&Notification.permission==="default")Notification.requestPermission().catch(function(){})}
+saveReminders();renderGuide()}
+function checkReminders(){var now=Date.now(),changed=false;
+Object.keys(reminders).forEach(function(k){var r=reminders[k];
+if(r.start<=now&&r.start>now-3600000){var msg="עכשיו מתחיל: "+r.title+" ("+r.ch+")";toast("🔔 "+msg);
+if(window.Notification&&Notification.permission==="granted")try{new Notification("Sparrow TV",{body:msg})}catch(e){}
+delete reminders[k];changed=true}
+else if(r.start<=now-3600000){delete reminders[k];changed=true}});
+if(changed)saveReminders()}
+setInterval(checkReminders,30000);checkReminders();
+/* radio */
+var radioStations=[];
+function renderRadio(){var home=$("#radioHome");if(!radioStations.length)return;
+var groups={},order=[];radioStations.forEach(function(st,i){var g=st.group||"תחנות";
+if(!groups[g]){groups[g]=[];order.push(g)}groups[g].push([st,i])});
+home.innerHTML=order.map(function(g){return shelfHtml(g,groups[g].length+" תחנות",groups[g].map(function(pr){
+var st=pr[0],logo=safeUrl(st.logo||"");
+return'<article class="card focusable" tabindex="0" role="button" data-radio="'+pr[1]+'" aria-label="'+esc(st.name)+'">'
++'<div class="tile" style="--h1:'+st.h1+'66;--h2:'+st.h2+'55">'
++(logo?'<img class="logoimg" src="'+esc(logo)+'" alt="" loading="lazy" onerror="this.remove()">':'<span class="glyph">📻</span>')
++'<span class="num">'+(pr[1]+1)+'</span></div>'
++'<div class="info"><h4>'+esc(st.name)+'</h4><p>'+esc(st.group||"רדיו")+'</p></div></article>'}).join(""))}).join("");
+$$("[data-radio]",home).forEach(function(el){function act(){playRadio(+el.dataset.radio)}
+el.addEventListener("click",act);el.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();act()}})})}
+function playRadio(i){var st=radioStations[i];if(!st)return;var url=safeUrl(st.url);
+if(!url){toast("כתובת התחנה לא תקינה.");return}
+var bar=$("#radioBar"),au=$("#rbAudio"),logo=safeUrl(st.logo||"");
+$("#rbGlyph").outerHTML=logo?'<img id="rbGlyph" src="'+esc(logo)+'" alt="" onerror="this.outerHTML=\'<span class=rb-glyph id=rbGlyph>📻</span>\'">':'<span class="rb-glyph" id="rbGlyph">📻</span>';
+$("#rbName").textContent=st.name;$("#rbSub").textContent=(st.group||"רדיו")+" · מהקובץ שלך";
+bar.classList.add("on");document.body.classList.add("radio-on");
+au.volume=$("#rbVol").value/100;au.src=url;au.play().then(function(){$("#rbPlay").textContent="⏸"})
+.catch(function(){toast("התחנה לא נטענה — ייתכן שהזרם חסום לדפדפן או לא זמין.")})}
+$("#rbPlay").addEventListener("click",function(){var au=$("#rbAudio");
+if(au.paused){au.play().catch(function(){});this.textContent="⏸"}else{au.pause();this.textContent="▶"}});
+$("#rbVol").addEventListener("input",function(){$("#rbAudio").volume=this.value/100});
+$("#rbStop").addEventListener("click",function(){var au=$("#rbAudio");au.pause();au.removeAttribute("src");au.load();
+$("#radioBar").classList.remove("on");document.body.classList.remove("radio-on")});
+function loadRadioText(text,label,st){var list=parseM3U(text).filter(function(c){return safeUrl(c.url)});
+if(!list.length){setStatus(st,"לא נמצאו תחנות בקובץ.","err");return}
+radioStations=list;renderRadio();gotoView("radio");
+setStatus(st,"נטענו <b>"+list.length+" תחנות</b> מ"+esc(label)+".","ok")}
+wireDrop("#radioDrop","#radioFile",function(file){readFile(file,function(text){var st=$("#radioStatus");
+if(text==null){setStatus(st,"לא הצלחנו לקרוא את הקובץ.","err");return}loadRadioText(text,file.name,st)})});
+$("#radioUrlForm").addEventListener("submit",function(e){e.preventDefault();
+var url=safeUrl($("#radioUrl").value.trim()),st=$("#radioStatus");
+if(!url){setStatus(st,"הדבק קישור תקין.","err");return}setStatus(st,"טוען תחנות…");
+fetchText(url).then(function(t){loadRadioText(t,"הקישור",st)})
+.catch(function(){setStatus(st,"הדפדפן לא הצליח למשוך את הקישור (CORS). הורד וטען כקובץ.","err")})});
+/* user VOD catalog (own JSON only, cached on device) */
+var userVod=[],savedChannels=null;
+function normVod(data){var arr=Array.isArray(data)?data:(data&&(data.series||data.items||data.catalog))||[];
+if(!Array.isArray(arr))return[];
+return arr.map(function(s){if(!s||typeof s!=="object")return null;
+var seasons=[];
+if(Array.isArray(s.seasons))seasons=s.seasons.map(function(se,i){
+var eps=Array.isArray(se)?se:(se.episodes||se.items||[]);
+return{label:(se&&se.label)||("עונה "+((se&&se.season)||i+1)),
+episodes:eps.map(normEp).filter(Boolean)}}).filter(function(se){return se.episodes.length});
+else if(Array.isArray(s.episodes))seasons=[{label:"עונה 1",episodes:s.episodes.map(normEp).filter(Boolean)}];
+else if(s.url||s.stream)seasons=[{label:"צפייה",episodes:[normEp(s)].filter(Boolean)}];
+if(!seasons.length)return null;
+return{name:String(s.name||s.title||"ללא שם"),genre:String(s.genre||s.category||""),
+desc:String(s.description||s.desc||s.overview||""),poster:String(s.poster||s.image||s.logo||""),seasons:seasons}}).filter(Boolean);
+function normEp(e){if(!e||typeof e!=="object")return null;var url=safeUrl(e.url||e.stream||e.src||"");
+if(!url)return null;return{title:String(e.title||e.name||"פרק"),url:url,desc:String(e.description||e.desc||"")}}}
+function loadVodText(text,label,st){var data;try{data=JSON.parse(text)}catch(e){
+setStatus(st,"הקובץ לא JSON תקין.","err");return}
+var list=normVod(data);
+if(!list.length){setStatus(st,"לא נמצאו סדרות/פרקים עם קישורי צפייה בקטלוג.","err");return}
+userVod=list;
+try{localStorage.setItem("sparrow-vod-catalog",JSON.stringify(list))}
+catch(e){toast("הקטלוג גדול לשמירה במכשיר — יישאר להפעלה הזו.")}
+renderVod();gotoView("vod");
+setStatus(st,"נטען הקטלוג שלך: <b>"+list.length+" כותרים</b> מ"+esc(label)+".","ok")}
+try{var cachedVod=JSON.parse(localStorage.getItem("sparrow-vod-catalog")||"[]");
+if(Array.isArray(cachedVod)&&cachedVod.length)userVod=cachedVod}catch(e){}
+wireDrop("#vodDrop","#vodFile",function(file){readFile(file,function(text){var st=$("#vodStatus");
+if(text==null){setStatus(st,"לא הצלחנו לקרוא את הקובץ.","err");return}loadVodText(text,file.name,st)})});
+$("#vodUrlForm").addEventListener("submit",function(e){e.preventDefault();
+var url=safeUrl($("#vodUrl").value.trim()),st=$("#vodStatus");
+if(!url){setStatus(st,"הדבק קישור תקין.","err");return}setStatus(st,"טוען את הקטלוג שלך…");
+fetchText(url).then(function(t){loadVodText(t,"הקישור",st)})
+.catch(function(){setStatus(st,"הדפדפן לא הצליח למשוך את הקישור (CORS). הורד וטען כקובץ.","err")})});
+function openUserVod(i,si){var s=userVod[i];if(!s)return;si=si||0;
+$("#vodHome").hidden=true;var d=$("#vodDetail");d.hidden=false;
+var poster=safeUrl(s.poster||""),season=s.seasons[si]||s.seasons[0];
+var tabs=s.seasons.map(function(se,t){return'<button class="chip focusable'+(t===si?" on":"")+'" data-useason="'+t+'">'+esc(se.label)+'</button>'}).join("");
+var eps=season.episodes.map(function(ep,e){return'<button class="ep focusable" data-uep="'+e+'"><span class="n">'+(e+1)+'</span><span><b>'+esc(ep.title)+'</b><small>'+esc(season.label)+(ep.desc?" · "+esc(ep.desc):"")+'</small></span><span style="margin-inline-start:auto">▶</span></button>'}).join("");
+d.innerHTML='<button class="btn-line focusable" id="vodBack">› חזרה לקטלוג</button>'
++'<div class="vod-hero" style="margin-top:16px"><div class="vod-poster">'
++(poster?'<img src="'+esc(poster)+'" alt="" onerror="this.remove()">':esc(s.name))+'</div>'
++'<div><span class="pill">הקטלוג שלי'+(s.genre?" · "+esc(s.genre):"")+'</span>'
++'<h3 class="kar" style="font-size:clamp(48px,6vw,76px);margin:12px 0 6px;line-height:1">'+esc(s.name)+'</h3>'
++(s.desc?'<p style="color:var(--ink2);line-height:1.7;max-width:620px">'+esc(s.desc)+'</p>':"")
++'<div class="chips">'+tabs+'</div><div>'+eps+'</div></div></div>';
+$("#vodBack").addEventListener("click",renderVod);
+$$("[data-useason]",d).forEach(function(b){b.addEventListener("click",function(){openUserVod(i,+b.dataset.useason)})});
+$$("[data-uep]",d).forEach(function(b){b.addEventListener("click",function(){
+var ep=season.episodes[+b.dataset.uep];
+savedChannels=channels;
+channels=[{num:1,name:s.name+" · "+ep.title,group:"VOD · "+season.label,url:ep.url,logo:s.poster||"",tvgId:"",now:ep.title,sample:false,h1:"#ffb03d",h2:"#38bdf8"}];
+openPlayer(0)})});
+var first=$("#vodBack");if(first)first.focus()}
 /* init */
 applySettings();renderServices();renderSettings();applyProfile();renderShelves();libStat();
 </script>
