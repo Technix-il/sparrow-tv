@@ -1,0 +1,15 @@
+{
+  "id": "tv.sparrow.app",
+  "version": "0.1.0",
+  "vendor": "Sparrow TV",
+  "type": "web",
+  "main": "index.html",
+  "title": "Sparrow TV",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#07111f",
+  "iconColor": "#07111f",
+  "resolution": "1920x1080",
+  "transparent": false,
+  "disableBackHistoryAPI": false
+}
