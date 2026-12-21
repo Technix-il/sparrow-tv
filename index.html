@@ -17,6 +17,12 @@ Promise.all(jobs).catch(function(){}).then(function(){
 var u=new URL(location.href);u.searchParams.set("v","0114");location.replace(u.toString())});
 }catch(e){}})();
 </script>
+<script>/* apply saved UI scale before first paint (default 85%: less zoomed) */
+(function(){try{var v=JSON.parse(localStorage.getItem("sparrow-ui-scale")||"85");v=Math.min(130,Math.max(70,+v||85));
+document.documentElement.style.setProperty("--ui-scale",v/100);
+document.documentElement.style.setProperty("--ui-zoom",v/100);
+document.documentElement.style.fontSize=(16*v/100)+"px"}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js" integrity="sha384-w6Gb3fXHb5e1LUYa/hYA5Q41bEDglN5ZPCG7Jvnoo8/X90oGnlPqBlBJCe38mEMm" crossorigin="anonymous"></script>
@@ -387,6 +393,83 @@ main{padding-bottom:40px}
 .bottom-nav,.chips,#bottomNav,#chips{display:none!important;visibility:hidden!important}
 #side{display:flex!important;position:fixed!important;top:0!important;bottom:0!important;right:0!important;left:auto!important;width:var(--side)!important;flex-direction:column!important;z-index:40}
 #side .menu{display:flex!important;flex-direction:column!important}
+/* player: visible channel arrows + simple TV-remote options */
+#player video{object-fit:contain;background:#000}
+#player .pbar{z-index:6}
+#player .pbar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#player button:focus-visible,#player button:focus{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px rgba(255,46,136,.75)}
+.zap-btn{position:absolute;left:18px;z-index:7;width:64px;height:64px;border-radius:50%;font-size:28px;font-weight:900;color:#fff;background:rgba(10,12,34,.72);border:2px solid rgba(255,255,255,.65);box-shadow:0 10px 34px rgba(0,0,0,.65)}
+.zap-btn:active{transform:scale(.94)}
+#playerNext{top:calc(50% - 76px)}#playerPrev{top:calc(50% + 12px)}
+#zapOverlay{position:absolute;top:92px;left:50%;transform:translateX(-50%) translateY(-8px);z-index:8;max-width:min(760px,88vw);padding:16px 30px;border-radius:20px;background:rgba(5,7,24,.88);border:1.5px solid rgba(255,46,136,.75);box-shadow:0 18px 50px rgba(0,0,0,.65);text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+#zapOverlay.on{opacity:1;transform:translateX(-50%)}
+#zapOverlay b{display:block;font-size:clamp(24px,4vw,40px);line-height:1.15}
+#zapOverlay span{display:block;margin-top:5px;color:#cfd6ff;font-size:16px;font-weight:700}
+#playerOpts{position:absolute;left:50%;transform:translateX(-50%);bottom:76px;z-index:7;display:flex;gap:8px;max-width:96vw;overflow-x:auto;padding:8px;border-radius:999px;background:rgba(5,7,24,.78);border:1px solid rgba(255,255,255,.22);scrollbar-width:none}
+#playerOpts::-webkit-scrollbar{display:none}
+#playerOpts button{flex:none;min-height:48px;padding:10px 17px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:15px}
+#playerOpts button.on{background:linear-gradient(90deg,#ff2e88,#7b2ff7)}
+#playerInfo,#playerMenu{position:absolute;z-index:9;background:rgba(7,9,30,.94);border:1.5px solid rgba(160,180,255,.45);border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+#playerInfo{right:22px;bottom:150px;width:min(460px,calc(100vw - 44px));padding:20px 24px;line-height:1.65}
+#playerInfo h3{margin:0 0 8px;font-size:23px}#playerInfo p{margin:5px 0;color:#dbe1ff}
+#playerMenu{left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,92vw);max-height:78vh;overflow:auto;padding:18px}
+#playerMenu h3{margin:2px 6px 14px;font-size:22px}
+#playerMenu button{display:flex;width:100%;justify-content:space-between;gap:16px;padding:14px 16px;border-radius:14px;color:#fff;font-weight:800;text-align:start}
+#playerMenu button:hover,#playerMenu button.on{background:rgba(255,46,136,.24)}
+@media(max-width:700px){.zap-btn{left:10px;width:56px;height:56px}#player .pbar{padding:14px 12px;gap:8px}#player .pbar .btn-ghost{padding:10px 14px}#playerOpts{bottom:64px;max-width:98vw}#playerOpts button{min-height:44px;padding:9px 13px;font-size:14px}#zapOverlay{top:78px}}
+/* UI scale: default 85%, slider 70%-130% saved as sparrow-ui-scale.
+   Root font-size + --ui-zoom/--ui-scale drive the main dimensions (most of the
+   design is px-based, so key sizes are multiplied explicitly). */
+:root{--ui-scale:.85;--ui-zoom:.85;--fs:calc(16px*var(--ui-scale));--side:calc(264px*var(--ui-scale))}
+html{font-size:calc(16px*var(--ui-scale))}
+body{font-size:var(--fs)}
+.logo svg{width:calc(64px*var(--ui-scale));height:calc(64px*var(--ui-scale))}
+.logo .name{font-size:calc(27px*var(--ui-scale))}
+.menu{gap:1px}.menu button{font-size:max(13px,calc(17px*var(--ui-scale)));padding:calc(12px*var(--ui-scale)) calc(16px*var(--ui-scale))}
+.side-profile{padding:calc(14px*var(--ui-scale))}
+.topbar{padding:calc(24px*var(--ui-scale)) calc(34px*var(--ui-scale)) 0;padding-inline-start:calc(var(--side) + 34px*var(--ui-scale))}
+.clock b{font-size:calc(26px*var(--ui-scale))}
+.hero{min-height:88svh}
+.hero-body{padding:0 calc(34px*var(--ui-scale)) calc(118px*var(--ui-scale));padding-inline-start:calc(var(--side) + 34px*var(--ui-scale))}
+.hero h2{font-size:calc(clamp(40px,4.8vw,68px)*var(--ui-scale))}
+.hero-sub{font-size:calc(18px*var(--ui-scale))}.hero-desc{font-size:calc(15px*var(--ui-scale))}
+.btn-watch{padding:calc(15px*var(--ui-scale)) calc(40px*var(--ui-scale));font-size:calc(19px*var(--ui-scale))}
+.btn-add{padding:calc(13px*var(--ui-scale)) calc(24px*var(--ui-scale));font-size:calc(16px*var(--ui-scale))}
+.shelf{padding:0 calc(34px*var(--ui-scale));padding-inline-start:calc(var(--side) + 34px*var(--ui-scale))}
+#view-home .shelf:first-of-type{margin-top:calc(-92px*var(--ui-scale))}
+.shelf-head h3{font-size:calc(24px*var(--ui-scale))}
+.row{gap:calc(14px*var(--ui-scale));padding:calc(16px*var(--ui-scale)) 6px calc(24px*var(--ui-scale))}
+.tile{flex:0 0 calc(222px*var(--ui-scale));border-radius:calc(16px*var(--ui-scale))}
+.row.wide .tile{flex-basis:calc(296px*var(--ui-scale))}
+.row .tile:nth-child(3n){flex-basis:calc(248px*var(--ui-scale))}
+.row.wide .tile:nth-child(2n){flex-basis:calc(326px*var(--ui-scale))}
+.tile .meta{padding:calc(36px*var(--ui-scale)) calc(15px*var(--ui-scale)) calc(13px*var(--ui-scale))}
+.tile .meta b{font-size:calc(17px*var(--ui-scale))}
+.tile .meta span{font-size:calc(13px*var(--ui-scale))}
+.tile:hover,.tile:focus-visible{transform:scale(1.055) translateY(-4px)}
+.panel{margin:calc(112px*var(--ui-scale)) calc(34px*var(--ui-scale)) 0;margin-inline-start:calc(var(--side) + 34px*var(--ui-scale));padding:calc(28px*var(--ui-scale))}
+.panel h3{font-size:calc(24px*var(--ui-scale))}
+.card{padding:calc(20px*var(--ui-scale))}
+.hints{padding:0 calc(34px*var(--ui-scale));padding-inline-start:calc(var(--side) + 34px*var(--ui-scale))}
+.scale-row{display:flex;align-items:center;gap:16px;padding:15px 4px;border-bottom:1px solid var(--line);font-weight:700;flex-wrap:wrap}
+.scale-row input[type=range]{flex:1;min-width:180px;accent-color:#ff2e88;height:34px}
+.scale-row output{min-width:58px;text-align:center;font-weight:900;color:#fff;background:rgba(255,46,136,.22);border-radius:999px;padding:6px 10px}
+@media(min-width:701px) and (max-width:1100px){:root{--side:calc(224px*var(--ui-scale))}}
+@media(max-width:700px){
+:root{--side:calc(88px*var(--ui-scale))}
+#side .menu button{min-height:calc(54px*var(--ui-scale));font-size:max(10px,calc(12px*var(--ui-scale)))}
+#side .menu button .ic{font-size:calc(20px*var(--ui-scale))}
+.hero{min-height:62svh;margin-top:calc(-92px*var(--ui-scale))}
+.hero-body{padding:0 18px calc(76px*var(--ui-scale))}
+.hero h2{font-size:calc(36px*var(--ui-scale))}
+.shelf{padding:0 14px;padding-inline-start:calc(var(--side) + 12px)}
+#view-home .shelf:first-of-type{margin-top:calc(-56px*var(--ui-scale))}
+.tile{flex-basis:calc(46vw*var(--ui-scale))}
+.row.wide .tile{flex-basis:calc(62vw*var(--ui-scale))}
+.row .tile:nth-child(3n),.row.wide .tile:nth-child(2n){flex-basis:calc(54vw*var(--ui-scale))}
+.panel{margin:22px 12px 0;margin-inline-start:calc(var(--side) + 10px);padding:20px}
+.m-head,.m-greet{padding-inline-start:calc(var(--side) + 14px);padding-inline-end:14px}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="birdGrad" x1="0" y1="1" x2="1" y2="0">
@@ -685,7 +768,11 @@ main{padding-bottom:40px}
     <div class="switch">מספרי ערוצים<input type="checkbox" id="setNums" checked></div>
     <div class="switch">מצב OLED שחור<input type="checkbox" id="setOled"></div>
     <div class="switch">מצב ילדים<input type="checkbox" id="setKids"></div>
-    <div class="switch">גודל ממשק גדול<input type="checkbox" id="setBig"></div>
+    <div class="scale-row"><label for="setUiScale">גודל ממשק</label>
+     <input type="range" id="setUiScale" min="70" max="130" step="5" value="85" aria-label="גודל ממשק באחוזים">
+     <output id="uiScaleVal" for="setUiScale">85%</output>
+     <button type="button" class="chip-btn" id="uiScaleReset">איפוס ל־85%</button>
+     <span style="color:var(--ink3);font-weight:600">קטן יותר = יותר ערוצים בשורה. נשמר במכשיר, לטלפון ולטלוויזיה.</span></div>
     <label>שומר מסך אחרי חוסר פעילות</label>
     <select id="setSaver"><option value="0">כבוי</option><option value="1">דקה</option><option value="3">3 דקות</option><option value="5">5 דקות</option><option value="10">10 דקות</option></select>
     <div class="form-row"><button class="btn-ghost" id="saverNow">הפעל שומר מסך עכשיו</button></div>
@@ -714,11 +801,28 @@ main{padding-bottom:40px}
  <button class="icon-btn" id="radioClose" aria-label="סגור">✕</button>
 </div>
 
-<div id="player">
- <div class="pbar"><button class="btn-ghost" id="playerClose">← חזרה</button><b id="playerTitle"></b>
- <button class="btn-ghost" id="playerRec" style="margin-inline-start:auto">⏺ הקלט</button>
- <button class="btn-ghost" id="playerFav">⭐ מועדף</button></div>
+<div id="player" aria-label="נגן">
+ <div class="pbar"><button type="button" class="btn-ghost" id="playerClose">← חזרה לרשימה</button><b id="playerTitle"></b>
+ <button type="button" class="btn-ghost" id="playerRec" style="margin-inline-start:auto">⏺ הקלט</button>
+ <button type="button" class="btn-ghost" id="playerFav">☆ מועדף</button></div>
  <video id="playerVideo" controls playsinline></video>
+ <button type="button" class="zap-btn" id="playerNext" aria-label="ערוץ הבא" title="ערוץ הבא ▲">▲</button>
+ <button type="button" class="zap-btn" id="playerPrev" aria-label="ערוץ קודם" title="ערוץ קודם ▼">▼</button>
+ <div id="zapOverlay" aria-live="polite"><b id="zapTitle"></b><span id="zapSub"></span></div>
+ <div id="playerInfo" hidden></div>
+ <div id="playerMenu" hidden role="menu"></div>
+ <div id="playerOpts" aria-label="אפשרויות נגן">
+  <button type="button" id="playerMute">🔊 השתק</button>
+  <button type="button" id="playerVolDown" aria-label="הנמך ווליום">ווליום −</button>
+  <button type="button" id="playerVolUp" aria-label="הגבר ווליום">ווליום + <span id="playerVolLabel"></span></button>
+  <button type="button" id="playerAspect">↔ יחס תמונה</button>
+  <button type="button" id="playerQuality">איכות: אוטומטי</button>
+  <button type="button" id="playerSubs">כתוביות</button>
+  <button type="button" id="playerAudio">שמע</button>
+  <button type="button" id="playerEpg">ℹ מידע EPG</button>
+  <button type="button" id="playerSleep">🌙 שינה</button>
+  <button type="button" id="playerFull">⛶ מסך מלא</button>
+ </div>
 </div>
 <div id="screensaver" aria-hidden="true">
  <img id="ssImgA" src="assets/hero-stadium.webp" alt=""><img id="ssImgB" src="assets/poster-jerusalem.webp" alt="">
@@ -967,24 +1071,185 @@ if(i>=10000&&i<20000){const s=vod[i-10000];if(s)playVod(s);return}
 if(i>=20000){toast("DEMO — טענו קטלוג או רשימה משלכם במקורות שלי");return}
 const c=list()[i];if(!c)return;
 if(c.demo||!c.url){toast("DEMO — טענו רשימה משלכם במקורות שלי כדי לצפות");return}
-play(c.name,c.url,c.name)}
-function playVod(s){
+const pool=visible().filter(x=>x.url&&!x.demo&&kindOf(x)===kindOf(c));
+play(c.name,c.url,c.name,null,{item:c,pool,index:pool.indexOf(c)})}
+function vodPool(s){
 const eps=[];(s.seasons||[]).forEach(se=>(se.episodes||[]).forEach(e=>eps.push(e)));
 (s.episodes||[]).forEach(e=>eps.push(e));if(s.url)eps.push({title:s.name,url:s.url});
-if(!eps.length){toast("אין פרקים בקטלוג הזה");return}
-play((s.name||s.title)+" · "+(eps[0].title||"פרק 1"),eps[0].url||eps[0].stream)}
-function play(title,url,chan,tried){tried=tried||new Set();tried.add(url);playing={title,url,chan:chan||title};$("#playerTitle").textContent=title;$("#player").classList.add("on");
-const vid=$("#playerVideo");if(hls){hls.destroy();hls=null}
+return eps.filter(e=>e.url||e.stream).map((e,i)=>({name:(s.name||s.title)+" · "+(e.title||e.name||("פרק "+(i+1))),
+url:e.url||e.stream,chan:s.name||s.title,kind:vodKind(s)}))}
+function playVod(s){
+const pool=vodPool(s);
+if(!pool.length){toast("אין פרקים בקטלוג הזה");return}
+play(pool[0].name,pool[0].url,pool[0].chan,null,{item:pool[0],pool,index:0})}
+/* player options: zap arrows, volume/mute, fullscreen, aspect, quality,
+   subtitles/audio tracks, favorite, EPG now/next, back to list, sleep timer */
+let zapTimer=null,sleepTimer=null,sleepMins=0;
+const ASPECTS=[["contain","התאם למסך"],["cover","מלא מסך"],["fill","מתיחה"]];
+let aspectIdx=Math.min(2,Math.max(0,store.get("sparrow-aspect",0)||0));
+function deriveCtx(url,chan){
+const item=list().find(c=>c.url===url&&(c.name===chan||!chan))||list().find(c=>c.url===url);
+if(!item)return{item:{name:chan,url},pool:[{name:chan,url,chan}],index:0};
+const pool=visible().filter(x=>x.url&&!x.demo&&kindOf(x)===kindOf(item));
+return{item,pool:pool.length?pool:[item],index:Math.max(0,pool.indexOf(item))}}
+function fmtTime(t){return new Date(t).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})}
+function epgLine(item){
+if(!item||kindOf(item)!=="live")return "";
+const nn=nowNext(item);if(!nn||(!nn.cur&&!nn.next))return "אין מידע EPG לערוץ הזה";
+return [nn.cur?"עכשיו: "+nn.cur.title+" ("+fmtTime(nn.cur.start)+"–"+fmtTime(nn.cur.stop)+")":"",
+nn.next?"הבא: "+nn.next.title+" ("+fmtTime(nn.next.start)+")":""].filter(Boolean).join(" · ")}
+function showZap(){
+if(!playing)return;
+const item=playing.item||{name:playing.chan};
+const listIdx=list().indexOf(item);
+const num=listIdx>=0?listIdx+1:(playing.index||0)+1;
+$("#zapTitle").textContent=num+" · "+(item.name||playing.title);
+$("#zapSub").textContent=[playing.pool&&playing.pool.length>1?((playing.index||0)+1)+" מתוך "+playing.pool.length:"",
+epgLine(item)].filter(Boolean).join(" · ");
+const o=$("#zapOverlay");o.classList.add("on");
+clearTimeout(zapTimer);zapTimer=setTimeout(()=>o.classList.remove("on"),3200)}
+function refreshPlayerUI(){
+const vid=$("#playerVideo");
+$("#playerMute").textContent=vid.muted||vid.volume===0?"🔇 בטל השתקה":"🔊 השתק";
+$("#playerMute").classList.toggle("on",!!vid.muted);
+$("#playerVolLabel").textContent=Math.round(vid.volume*100)+"%";
+$("#playerAspect").textContent="↔ יחס: "+ASPECTS[aspectIdx][1];
+const favName=playing&&(playing.chan||playing.title);
+$("#playerFav").textContent=favName&&favs.has(favName)?"⭐ מועדף":"☆ מועדף";
+$("#playerSleep").textContent=sleepMins?"🌙 שינה: "+sleepMins+" דק׳":"🌙 שינה";
+$("#playerSleep").classList.toggle("on",!!sleepMins);
+$("#playerFull").textContent=document.fullscreenElement?"⛶ יציאה ממסך מלא":"⛶ מסך מלא";
+refreshTrackButtons()}
+function refreshTrackButtons(){
+let q="איכות: אוטומטי";
+if(hls&&hls.levels&&hls.levels.length){
+if(hls.autoLevelEnabled||hls.currentLevel<0)q="איכות: אוטומטי";
+else{const l=hls.levels[hls.currentLevel];q="איכות: "+(l&&l.height?l.height+"p":"ידני")}}
+else if(playing)q="איכות: מקור";
+$("#playerQuality").textContent=q;
+const subs=hls&&hls.subtitleTracks?hls.subtitleTracks.length:$("#playerVideo").textTracks.length;
+$("#playerSubs").textContent=subs?"כתוביות ("+subs+")":"כתוביות: אין";
+const aud=hls&&hls.audioTracks?hls.audioTracks.length:($("#playerVideo").audioTracks?$("#playerVideo").audioTracks.length:0);
+$("#playerAudio").textContent=aud>1?"שמע ("+aud+")":"שמע"}
+function hidePlayerMenu(){$("#playerMenu").hidden=true}
+function showPlayerMenu(title,options){
+const m=$("#playerMenu");
+m.innerHTML="<h3>"+esc(title)+"</h3>"+options.map((o,i)=>
+`<button type="button" data-menu="${i}" class="${o.active?"on":""}"><span>${esc(o.label)}</span>${o.active?"<span>✓</span>":""}</button>`).join("");
+m.hidden=false;
+$$("#playerMenu [data-menu]").forEach(b=>b.onclick=()=>{hidePlayerMenu();options[+b.dataset.menu].action()});
+const first=$("#playerMenu button.on")||$("#playerMenu button");first&&first.focus()}
+function zap(dir){
+if(!playing||!playing.pool||playing.pool.length<2){toast("אין עוד ערוצים ברשימה הנוכחית");return}
+if(typeof recorder!=="undefined"&&recorder&&recorder.state==="recording"){
+toast("מקליטים עכשיו — עצרו את ההקלטה לפני מעבר ערוץ");return}
+const n=playing.pool.length;
+const index=((playing.index||0)+dir+n)%n;
+const item=playing.pool[index];
+play(item.name,item.url,item.chan||item.name,null,{item,pool:playing.pool,index})}
+function applyPlayerPrefs(){
+const vid=$("#playerVideo");
+vid.volume=Math.min(1,Math.max(0,store.get("sparrow-volume",1)));
+vid.muted=!!store.get("sparrow-muted",false);
+vid.style.objectFit=ASPECTS[aspectIdx][0]}
+function play(title,url,chan,tried,ctx){
+tried=tried||new Set();tried.add(url);
+ctx=ctx||deriveCtx(url,chan||title);
+playing={title,url,chan:chan||title,item:ctx.item,pool:ctx.pool,index:ctx.index||0};
+$("#playerTitle").textContent=title;$("#player").classList.add("on");
+hidePlayerMenu();$("#playerInfo").hidden=true;
+const vid=$("#playerVideo");applyPlayerPrefs();
+if(hls){hls.destroy();hls=null}
+vid.onerror=null;
 if(/\.m3u8($|\?)/.test(url)&&window.Hls&&Hls.isSupported()){
 hls=new Hls();hls.loadSource(url);hls.attachMedia(vid);
-hls.on(Hls.Events.MANIFEST_PARSED,()=>vid.play().catch(()=>{}));
-hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)failover(title,chan,tried)});
-}else{vid.src=url;vid.onerror=()=>failover(title,chan,tried);vid.play().catch(()=>{})}
-vid.requestFullscreen&&document.fullscreenElement==null&&vid.requestFullscreen().catch(()=>{})}
-$("#playerClose").onclick=()=>{if(recorder&&recorder.state!=="inactive")stopRecording();const v=$("#playerVideo");v.pause();v.removeAttribute("src");v.load();
-if(hls){hls.destroy();hls=null}$("#player").classList.remove("on");
+hls.on(Hls.Events.MANIFEST_PARSED,()=>{vid.play().catch(()=>{});refreshPlayerUI()});
+[Hls.Events.LEVEL_SWITCHED,Hls.Events.AUDIO_TRACK_SWITCHED,Hls.Events.SUBTITLE_TRACK_SWITCH]
+.forEach(ev=>ev&&hls.on(ev,refreshTrackButtons));
+if(Hls.Events.SUBTITLE_TRACKS_UPDATED)hls.on(Hls.Events.SUBTITLE_TRACKS_UPDATED,refreshTrackButtons);
+hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)failover(title,chan,tried,ctx)});
+}else{vid.src=url;vid.onerror=()=>failover(title,chan,tried,ctx);
+vid.onloadedmetadata=refreshTrackButtons;vid.play().catch(()=>{})}
+refreshPlayerUI();showZap();
+const box=$("#player");
+if(!document.fullscreenElement&&box.requestFullscreen)box.requestFullscreen().catch(()=>{})}
+$("#playerNext").onclick=()=>zap(1);
+$("#playerPrev").onclick=()=>zap(-1);
+$("#playerMute").onclick=()=>{const v=$("#playerVideo");v.muted=!v.muted;
+store.set("sparrow-muted",v.muted);refreshPlayerUI()};
+function setVolume(d){const v=$("#playerVideo");
+v.volume=Math.min(1,Math.max(0,Math.round((v.volume+d)*10)/10));
+if(v.volume>0)v.muted=false;
+store.set("sparrow-volume",v.volume);store.set("sparrow-muted",v.muted);refreshPlayerUI()}
+$("#playerVolUp").onclick=()=>setVolume(.1);
+$("#playerVolDown").onclick=()=>setVolume(-.1);
+$("#playerVideo").addEventListener("volumechange",refreshPlayerUI);
+$("#playerAspect").onclick=()=>{aspectIdx=(aspectIdx+1)%ASPECTS.length;
+store.set("sparrow-aspect",aspectIdx);applyPlayerPrefs();refreshPlayerUI();
+toast("יחס תמונה: "+ASPECTS[aspectIdx][1])};
+$("#playerQuality").onclick=()=>{
+if(!hls||!hls.levels||!hls.levels.length){toast("בשידור הזה יש איכות אחת בלבד");return}
+showPlayerMenu("איכות",[{label:"אוטומטי",active:hls.autoLevelEnabled||hls.currentLevel<0,
+action:()=>{hls.currentLevel=-1;refreshTrackButtons()}},
+...hls.levels.map((l,i)=>({label:(l.height?l.height+"p":"רמה "+(i+1))+
+(l.bitrate?" · "+Math.round(l.bitrate/1000)+" kbps":""),
+active:!hls.autoLevelEnabled&&hls.currentLevel===i,
+action:()=>{hls.currentLevel=i;refreshTrackButtons()}}))])};
+$("#playerSubs").onclick=()=>{
+const vid=$("#playerVideo");
+if(hls&&hls.subtitleTracks&&hls.subtitleTracks.length){
+showPlayerMenu("כתוביות",[{label:"כבוי",active:hls.subtitleTrack<0,
+action:()=>{hls.subtitleTrack=-1;refreshTrackButtons()}},
+...hls.subtitleTracks.map((t,i)=>({label:t.name||t.lang||("כתוביות "+(i+1)),
+active:hls.subtitleTrack===i,action:()=>{hls.subtitleTrack=i;refreshTrackButtons()}}))]);return}
+const tracks=[...vid.textTracks];
+if(!tracks.length){toast("אין כתוביות בשידור הזה");return}
+showPlayerMenu("כתוביות",[{label:"כבוי",active:tracks.every(t=>t.mode!=="showing"),
+action:()=>tracks.forEach(t=>t.mode="disabled")},
+...tracks.map((t,i)=>({label:t.label||t.language||("כתוביות "+(i+1)),
+active:t.mode==="showing",
+action:()=>tracks.forEach((x,j)=>x.mode=j===i?"showing":"disabled")}))])};
+$("#playerAudio").onclick=()=>{
+const vid=$("#playerVideo");
+if(hls&&hls.audioTracks&&hls.audioTracks.length>1){
+showPlayerMenu("רצועת שמע",hls.audioTracks.map((t,i)=>({
+label:t.name||t.lang||("שמע "+(i+1)),active:hls.audioTrack===i,
+action:()=>{hls.audioTrack=i;refreshTrackButtons()}})));return}
+const tracks=vid.audioTracks?[...vid.audioTracks]:[];
+if(tracks.length>1){
+showPlayerMenu("רצועת שמע",tracks.map((t,i)=>({
+label:t.label||t.language||("שמע "+(i+1)),active:!!t.enabled,
+action:()=>tracks.forEach((x,j)=>x.enabled=j===i)})));return}
+toast("בשידור הזה יש רצועת שמע אחת")};
+$("#playerEpg").onclick=()=>{
+const box=$("#playerInfo");
+if(!box.hidden){box.hidden=true;return}
+const item=playing&&playing.item;
+const line=epgLine(item);
+box.innerHTML="<h3>"+esc(item?item.name:playing?playing.title:"")+"</h3><p>"+
+esc(line||"אין מידע EPG — טענו לוח שידורים במקורות שלי")+"</p>"+
+(item&&providerOf(item)?"<p>ספק: "+esc(providerOf(item))+" · "+esc(categoryOf(item))+"</p>":"");
+box.hidden=false};
+$("#playerSleep").onclick=()=>{
+showPlayerMenu("טיימר שינה",[0,15,30,45,60,90].map(m=>({
+label:m?m+" דקות":"כבוי",active:sleepMins===m,action:()=>{
+clearTimeout(sleepTimer);sleepMins=m;
+if(m)sleepTimer=setTimeout(()=>{toast("🌙 טיימר השינה סגר את הנגן");$("#playerClose").click()},m*60000);
+refreshPlayerUI();toast(m?"הנגן ייסגר בעוד "+m+" דקות":"טיימר שינה כבוי")}})))};
+$("#playerFull").onclick=()=>{
+const box=$("#player"),vid=$("#playerVideo");
+if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+else if(box.requestFullscreen)box.requestFullscreen().catch(()=>{});
+else if(vid.webkitEnterFullscreen)vid.webkitEnterFullscreen()};
+document.addEventListener("fullscreenchange",refreshPlayerUI);
+$("#playerClose").onclick=()=>{
+if(typeof recorder!=="undefined"&&recorder&&recorder.state!=="inactive")stopRecording();
+clearTimeout(sleepTimer);sleepMins=0;hidePlayerMenu();$("#playerInfo").hidden=true;
+$("#zapOverlay").classList.remove("on");
+const v=$("#playerVideo");v.pause();v.removeAttribute("src");v.load();
+if(hls){hls.destroy();hls=null}$("#player").classList.remove("on");playing=null;
 document.fullscreenElement&&document.exitFullscreen().catch(()=>{})};
-$("#playerFav").onclick=()=>{if(playing)toggleFav(playing.title)};
+$("#playerFav").onclick=()=>{if(playing){toggleFav(playing.chan||playing.title);refreshPlayerUI()}};
 function toggleFav(name){favs.has(name)?favs.delete(name):favs.add(name);
 store.set("sparrow-favs",[...favs]);renderHome();toast(favs.has(name)?"נוסף למועדפים ⭐":"הוסר מהמועדפים")}
 $("#heroWatch").onclick=()=>openItem(list().indexOf(heroPool()[heroIdx]));
@@ -1533,7 +1798,9 @@ $("#vodDetail").innerHTML=`<h3 style="margin-top:30px">${esc(s.name||s.title||""
 +"</div>").join("");
 $$("[data-ep]").forEach(b=>b.onclick=()=>{const[si,ei]=b.dataset.ep.split(":").map(Number);
 const e=seasons[si].episodes[ei];const url=e.url||e.stream||e.link;
-if(url)play((s.name||s.title)+" · "+(e.title||e.name||""),url);else toast("לפרק הזה אין קישור בקטלוג")});
+const pool=vodPool(s),index=pool.findIndex(x=>x.url===url);
+if(url)play(pool[index].name,url,pool[index].chan,null,{item:pool[index],pool,index});
+else toast("לפרק הזה אין קישור בקטלוג")});
 $("#vodDetail").scrollIntoView({behavior:"smooth"})}
 /* services — official links only */
 const SERVICES=[
@@ -1572,7 +1839,17 @@ $("#updateStatus").innerHTML=`הגרסה האחרונה בריפו: <b>${esc(d.t
 }catch(e){$("#updateStatus").textContent="לא הצלחתי לבדוק כרגע — בדקו חיבור לרשת"}};
 /* settings */
 $("#setOled").onchange=e=>document.body.classList.toggle("oled",e.target.checked);
-$("#setBig").onchange=e=>document.documentElement.style.setProperty("--fs",e.target.checked?"19px":"16px");
+function applyUiScale(v,save=true){
+v=Math.min(130,Math.max(70,Math.round((+v||85)/5)*5));
+document.documentElement.style.setProperty("--ui-scale",v/100);
+document.documentElement.style.setProperty("--ui-zoom",v/100);
+document.documentElement.style.fontSize=(16*v/100)+"px";
+$("#setUiScale").value=v;$("#uiScaleVal").textContent=v+"%";
+if(save)store.set("sparrow-ui-scale",v);return v}
+applyUiScale(store.get("sparrow-ui-scale",85),false);
+$("#setUiScale").oninput=e=>applyUiScale(e.target.value);
+$("#setUiScale").onchange=e=>{applyUiScale(e.target.value);toast("גודל ממשק: "+e.target.value+"%")};
+$("#uiScaleReset").onclick=()=>{applyUiScale(85);toast("גודל ממשק אופס ל־85%")};
 $("#setKids").onchange=e=>{if(e.target.checked){profileId="kids";store.set("sparrow-profile","kids");applyProfile(PROFILES.find(x=>x.id==="kids"));renderHome();toast("מצב ילדים פעיל")}};
 $("#setNums").onchange=e=>$$(".tile .num").forEach(n=>n.style.display=e.target.checked?"":"none");
 $("#setPreview").onchange=()=>renderHome();
@@ -1588,7 +1865,30 @@ const bell=()=>show("guide");$("#bellBtn").onclick=bell;$("#bellBtnM").onclick=b
 /* keyboard / remote */
 document.addEventListener("keydown",e=>{
 if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
-if(e.key==="Escape"&&$("#player").classList.contains("on"))$("#playerClose").click();
+const playerOn=$("#player").classList.contains("on");
+const chanUp=e.key==="ChannelUp"||e.key==="MediaChannelUp"||e.key==="PageUp"||e.keyCode===166;
+const chanDown=e.key==="ChannelDown"||e.key==="MediaChannelDown"||e.key==="PageDown"||e.keyCode===167;
+if(playerOn&&(chanUp||chanDown||e.key==="ArrowUp"||e.key==="ArrowDown")){
+e.preventDefault();
+if(!$("#playerMenu").hidden){
+const btns=$$("#playerMenu button"),i=btns.indexOf(document.activeElement);
+const n=(e.key==="ArrowDown"||chanDown)?i+1:i-1;
+(btns[n]||btns[0]).focus();return}
+zap(chanUp||e.key==="ArrowUp"?1:-1);return}
+if(playerOn){
+if(e.key==="Escape"||e.key==="BrowserBack"||e.key==="GoBack"){
+e.preventDefault();
+if(!$("#playerMenu").hidden)hidePlayerMenu();
+else if(!$("#playerInfo").hidden)$("#playerInfo").hidden=true;
+else $("#playerClose").click();return}
+if(/^[1-9]$/.test(e.key)&&playing&&playing.pool&&playing.pool[+e.key-1]){
+e.preventDefault();const item=playing.pool[+e.key-1];
+play(item.name,item.url,item.chan||item.name,null,{item,pool:playing.pool,index:+e.key-1});return}
+if(e.key==="m"||e.key==="M"){$("#playerMute").click();return}
+if(e.key==="f"||e.key==="F"){$("#playerFull").click();return}
+if(e.key==="i"||e.key==="I"){$("#playerEpg").click();return}
+if(e.key==="+"||e.key==="="){setVolume(.1);return}
+if(e.key==="-"||e.key==="_"){setVolume(-.1);return}}
 if(/^[0-9]$/.test(e.key)){const i=+e.key-1;if(list()[i])openItem(i)}
 if(e.key.startsWith("Arrow")){
 e.preventDefault();
@@ -1635,11 +1935,11 @@ navigator.serviceWorker.register("sw.js?v=0.11.4",{updateViaCache:"none"})
 let health=store.get("sparrow-health",{});
 function healthDot(c){const h=c.url&&health[c.url];if(!h)return "";
 return `<span class="health-dot ${h.ok?"ok":"bad"}" title="${h.ok?"עובד":"לא נפתח"} · נבדק ${new Date(h.at).toLocaleString("he-IL")}"></span>`}
-function failover(title,chan,tried){
+function failover(title,chan,tried,ctx){
 const name=normName(chan||title);
 const orig=channels.find(c=>tried.has(c.url)),okind=orig?kindOf(orig):null;
 const backup=channels.find(c=>c.url&&!tried.has(c.url)&&normName(c.name)===name&&(!okind||kindOf(c)===okind));
-if(backup){toast("המקור נפל — עובר לגיבוי של "+backup.name+" ↻");play(title,backup.url,chan,tried);return}
+if(backup){toast("המקור נפל — עובר לגיבוי של "+backup.name+" ↻");play(title,backup.url,chan,tried,ctx);return}
 toast("השידור לא נפתח — בדקו את המקור שלכם")}
 let splitN=store.get("sparrow-split-n",2),splitHls=[],splitAudio=0;
 let splitPick=store.get("sparrow-split-pick",[]);
