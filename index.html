@@ -470,6 +470,29 @@ body{font-size:var(--fs)}
 .panel{margin:22px 12px 0;margin-inline-start:calc(var(--side) + 10px);padding:20px}
 .m-head,.m-greet{padding-inline-start:calc(var(--side) + 14px);padding-inline-end:14px}
 }
+
+/* EPG timeline guide */
+.epg-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.epg-wrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:16px;background:rgba(10,12,28,.55);direction:ltr}
+.epg-grid{position:relative;min-width:100%}
+.epg-axis{position:sticky;top:0;z-index:5;height:38px;background:#12142e;border-bottom:1px solid var(--line)}
+.epg-axis span{position:absolute;top:9px;transform:translateX(-50%);font-size:13px;color:var(--ink3);white-space:nowrap}
+.epg-axis i{position:absolute;top:24px;width:1px;height:14px;background:var(--line)}
+.epg-row{display:flex;border-bottom:1px solid rgba(255,255,255,.07);min-height:58px}
+.epg-chan{position:sticky;left:0;z-index:4;width:170px;min-width:170px;padding:8px 10px;background:#151736;border-inline-end:1px solid var(--line);direction:rtl;text-align:right;display:flex;gap:8px;align-items:center}
+.epg-chan img{width:42px;height:42px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,.08)}
+.epg-chan b{font-size:14px;line-height:1.25;overflow:hidden}
+.epg-track{position:relative;flex:0 0 auto;background:repeating-linear-gradient(to right,transparent 0,transparent 179px,rgba(255,255,255,.06) 180px)}
+.epg-prog{position:absolute;top:6px;height:46px;overflow:hidden;text-align:right;direction:rtl;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:linear-gradient(135deg,rgba(123,47,247,.55),rgba(25,211,255,.28));color:#fff;padding:5px 8px;cursor:pointer;font:inherit}
+.epg-prog b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.epg-prog span{font-size:11px;opacity:.85}
+.epg-prog.now{background:linear-gradient(135deg,#ff2e88,#7b2ff7);box-shadow:0 0 18px rgba(255,46,136,.45)}
+.epg-prog.past{opacity:.45}
+.epg-nowline{position:absolute;top:0;bottom:0;width:3px;background:#ff2e88;z-index:3;pointer-events:none;box-shadow:0 0 12px #ff2e88}
+.epg-nowline:before{content:"עכשיו";position:sticky;top:40px;display:block;transform:translateX(-50%);background:#ff2e88;color:#fff;font-size:11px;padding:2px 7px;border-radius:99px;white-space:nowrap}
+.epg-detail{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.05)}
+.epg-detail .guide-actions{justify-content:flex-start;margin-top:10px}
+@media(max-width:700px){.epg-chan{width:104px;min-width:104px}.epg-chan img{display:none}.epg-wrap{max-height:68vh}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="birdGrad" x1="0" y1="1" x2="1" y2="0">
@@ -630,8 +653,9 @@ body{font-size:var(--fs)}
 
   <section class="view" id="view-guide">
    <div class="panel"><h3>🗓 מדריך שידורים</h3>
-    <p>מה משודר עכשיו ומה הבא, מ־EPG בפורמט XMLTV שטענתם. לחצו 🔔 לתזכורת או ⏺ להקלטת התוכנית הבאה.</p>
-    <div id="guideList"></div>
+    <p>ציר זמן לפי שעות: גללו ימינה־שמאלה, הקו הוורוד הוא עכשיו. לחצו על תוכנית לתזכורת, הקלטה או צפייה. ה־EPG והרשימה נשמרים במכשיר אחרי טעינה אחת.</p>
+    <div class="epg-tools"><button class="chip-btn" id="epgNowBtn">⌖ חזרה לעכשיו</button><span id="epgRange"></span></div>
+    <div id="guideList"></div><div id="epgDetail"></div>
    </div>
   </section>
 
@@ -835,6 +859,29 @@ body{font-size:var(--fs)}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* Persistent sources per device: IndexedDB (large M3U/EPG) + localStorage fallback */
+const idb={db:null,open(){return new Promise(res=>{if(!window.indexedDB)return res(null);
+try{const r=indexedDB.open("sparrow-tv",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");
+r.onsuccess=()=>{idb.db=r.result;res(idb.db)};r.onerror=()=>res(null)}catch(e){res(null)}})},
+async set(k,v){const db=await idb.open();if(!db)return false;
+return new Promise(res=>{try{const tx=db.transaction("kv","readwrite");tx.objectStore("kv").put(v,k);
+tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)}catch(e){res(false)}})},
+async get(k){const db=await idb.open();if(!db)return null;
+return new Promise(res=>{try{const q=db.transaction("kv").objectStore("kv").get(k);
+q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null)}catch(e){res(null)}})},
+async del(k){const db=await idb.open();if(db)try{db.transaction("kv","readwrite").objectStore("kv").delete(k)}catch(e){}}};
+function persistSources(){idb.set("channels",channels);idb.set("radio",radio);idb.set("vod",vod);idb.set("epg",epg);
+store.set("sparrow-channels",channels);store.set("sparrow-radio",radio)}
+async function restoreSources(){try{const [ch,ra,vo,ep]=await Promise.all([idb.get("channels"),idb.get("radio"),idb.get("vod"),idb.get("epg")]);
+let changed=false;
+if(Array.isArray(ch)&&ch.length){channels=ch;changed=true}
+if(Array.isArray(ra)&&ra.length){radio=ra;changed=true}
+if(Array.isArray(vo)&&vo.length){vod=vo;changed=true}
+if(ep&&typeof ep==="object"&&Object.keys(ep).length){epg=ep;changed=true}
+if(changed){renderHome();const gl=$("#guideList");if(gl&&document.querySelector("#view-guide.active"))renderGuide();
+const st=$("#srcStatus");if(st)st.textContent=`נטען מהמכשיר: ${channels.length} פריטים · EPG ${epg._count||0} תוכניות ✓ אין צורך לטעון שוב.`}
+}catch(e){}}
+
 const TV_PERF=(()=>{try{const ua=navigator.userAgent||"";const tv=/Android TV|MiBox|MIBOX|AFT|BRAVIA|SmartTV|Tizen|webOS/i.test(ua);const low=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4&&screen.width>=1280);const on=tv||low||new URLSearchParams(location.search).has("tv")||store.get("sparrow-tv-perf",false);if(on)document.body.classList.add("tv-perf");return on}catch(e){return false}})();
 const LIM=TV_PERF?{live:36,groups:6,per:12,fav:24}:{live:9999,groups:12,per:30,fav:9999};
 function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",3400)}
@@ -1391,33 +1438,56 @@ $("#liveRow").innerHTML=items.length
 bindTiles()});
 /* guide + reminders */
 let reminders=new Set(store.get("sparrow-reminders",[]));
+const fmtHM=t=>new Date(t).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});
 function renderGuide(){
-const v=[];list().forEach((c,idx)=>{if(ageOk(c)&&kindOf(c)==="live")v.push({c,idx})});
-$("#guideList").innerHTML=v.length?v.map(({c,idx})=>{const nn=nowNext(c);const key=c.name+"|"+(nn&&nn.next?nn.next.title:"");
-const sched=nn&&nn.next?scheduledRecs.some(r=>r.channel===c.name&&r.title===nn.next.title&&r.start===nn.next.start):false;
-return `<div class="guide-row"><b>${esc(c.name)}</b>
-<div><div class="now">▶ ${esc(nn&&nn.cur?nn.cur.title:(c.sub||"שידור חי"))}</div>
-<div class="next">הבא: ${esc(nn&&nn.next?nn.next.title:"— טענו EPG במקורות שלי")}</div></div>
-<div class="guide-actions"><button class="remind ${reminders.has(key)?"on":""}" data-remind="${esc(key)}">🔔 תזכורת</button>
-${nn&&nn.next&&c.url?`<button class="remind ${sched?"on":""}" data-sched="${idx}">${sched?"⏺ מתוזמן":"⏺ הקלט הבא"}</button>`:""}</div></div>`}).join("")
-:"<p>אין ערוצים חיים ברשימה — המדריך הוא לערוצים חיים בלבד. סרטים וסדרות במסכים שלהם.</p>";
-$$("[data-remind]").forEach(b=>b.onclick=()=>{const k=b.dataset.remind;
-reminders.has(k)?reminders.delete(k):reminders.add(k);
-store.set("sparrow-reminders",[...reminders]);b.classList.toggle("on");
+const v=[];list().forEach((c,idx)=>{if(ageOk(c)&&kindOf(c)==="live")v.push({c,idx,progs:epgFor(c)||[]})});
+v.sort((a,b)=>(b.progs.length?1:0)-(a.progs.length?1:0));
+const rows=v.slice(0,TV_PERF?80:140);
+const box=$("#guideList"),detail=$("#epgDetail");
+if(!rows.length){box.innerHTML="<p>אין ערוצים חיים ברשימה — טענו M3U במקורות שלי.</p>";return}
+const now=Date.now(),H=3600e3;
+const start=Math.floor((now-H)/H)*H,end=start+26*H,pxMin=3,W=(end-start)/60000*pxMin,chanW=innerWidth<=700?104:170;
+$("#epgRange").textContent=fmtHM(start)+" – "+fmtHM(end)+" · "+rows.filter(r=>r.progs.length).length+" ערוצים עם EPG";
+let axis="";for(let t=start;t<=end;t+=H){const x=(t-start)/60000*pxMin;
+axis+=`<span style="left:${chanW+x}px">${fmtHM(t)}</span><i style="left:${chanW+x}px"></i>`}
+const nowX=chanW+(now-start)/60000*pxMin;
+box.innerHTML=`<div class="epg-wrap" id="epgWrap"><div class="epg-grid" style="width:${chanW+W}px">
+<div class="epg-axis">${axis}</div><div class="epg-nowline" style="left:${nowX}px"></div>`+
+rows.map(({c,idx,progs})=>{
+const blocks=progs.filter(pr=>pr.stop>start&&pr.start<end).map(pr=>{
+const x=Math.max(0,(pr.start-start)/60000*pxMin),w=Math.max(54,(Math.min(pr.stop,end)-Math.max(pr.start,start))/60000*pxMin-4);
+const cls=pr.start<=now&&pr.stop>now?"now":pr.stop<=now?"past":"";
+return `<button class="epg-prog ${cls}" style="left:${x}px;width:${w}px" data-epg-idx="${idx}" data-epg-start="${pr.start}" title="${esc(pr.title)}"><b>${esc(pr.title)}</b><span>${fmtHM(pr.start)}–${fmtHM(pr.stop)}</span></button>`}).join("");
+return `<div class="epg-row"><div class="epg-chan">${c.logo?`<img src="${esc(c.logo)}" alt="" loading="lazy" onerror="this.remove()">`:""}<b>${esc(c.name)}</b></div><div class="epg-track" style="width:${W}px">${blocks||'<span style="position:absolute;top:18px;right:12px;color:var(--ink3)">אין EPG</span>'}</div></div>`}).join("")+
+"</div></div>";
+const wrap=$("#epgWrap"),toNow=()=>{wrap.scrollLeft=Math.max(0,nowX-chanW-180)};
+toNow();$("#epgNowBtn").onclick=toNow;
+$$("[data-epg-idx]").forEach(b=>b.onclick=()=>{
+const c=list()[+b.dataset.epgIdx],pr=(epgFor(c)||[]).find(x=>x.start===+b.dataset.epgStart);
+if(!c||!pr)return;
+const key=c.name+"|"+pr.title,isNow=pr.start<=Date.now()&&pr.stop>Date.now();
+const sched=scheduledRecs.some(r=>r.channel===c.name&&r.title===pr.title&&r.start===pr.start);
+detail.innerHTML=`<div class="epg-detail"><b>${esc(pr.title)}</b> · ${esc(c.name)}<div>${fmtHM(pr.start)}–${fmtHM(pr.stop)}${pr.desc?" · "+esc(pr.desc):""}</div>
+<div class="guide-actions">${isNow&&c.url?`<button class="remind" id="epgWatch">▶ צפה עכשיו</button>`:""}
+<button class="remind ${reminders.has(key)?"on":""}" id="epgRemind">🔔 תזכורת</button>
+${c.url?`<button class="remind ${sched?"on":""}" id="epgRec">${sched?"⏺ מתוזמן":"⏺ הקלט"}</button>`:""}</div></div>`;
+const w=$("#epgWatch");if(w)w.onclick=()=>play(c.name,c.url,c.name);
+$("#epgRemind").onclick=e=>{reminders.has(key)?reminders.delete(key):reminders.add(key);
+store.set("sparrow-reminders",[...reminders]);e.target.classList.toggle("on");
 if(window.Notification&&Notification.permission==="default")Notification.requestPermission();
-toast(reminders.has(k)?"תזכורת נקבעה 🔔":"התזכורת בוטלה")});
-$$("[data-sched]").forEach(b=>b.onclick=()=>{const c=list()[+b.dataset.sched],nn=c&&nowNext(c);
-if(!c||!nn||!nn.next)return;scheduleRecording(c,nn.next);renderGuide()})}
+toast(reminders.has(key)?"תזכורת נקבעה 🔔":"התזכורת בוטלה")};
+const r=$("#epgRec");if(r)r.onclick=()=>{if(isNow)startRecording(pr.title,c.url,c.name,pr.stop);
+else scheduleRecording(c,pr);renderGuide()};})}
 setInterval(()=>{
 const now=Date.now();
 Object.entries(epg).forEach(([ch,ps])=>{
 if(!Array.isArray(ps))return;
 ps.forEach(pr=>{
 const key=ch+"|"+pr.title;
-if(reminders.has(key)&&Math.abs(pr.start-now)<40000){
+if([...reminders].some(k=>k.endsWith("|"+pr.title))&&Math.abs(pr.start-now)<40000){
 toast("🔔 מתחיל עכשיו: "+pr.title);
 if(window.Notification&&Notification.permission==="granted")new Notification("Sparrow TV",{body:pr.title});
-reminders.delete(key);store.set("sparrow-reminders",[...reminders])}})})},30000);
+[...reminders].filter(k=>k.endsWith("|"+pr.title)).forEach(k=>reminders.delete(k));store.set("sparrow-reminders",[...reminders])}})})},30000);
 
 /* recording: MediaRecorder on the player stream, where browser/stream allow */
 let scheduledRecs=store.get("sparrow-scheduled-recordings",[]),
@@ -1670,7 +1740,7 @@ const counts={live:0,movie:0,series:0};tv.forEach(c=>counts[kindOf(c)]++);
 const provs=[...new Set(tv.map(c=>providerOf(c)).filter(Boolean))];
 $("#srcStatus").textContent=`נטען מ${src}: ${counts.live} ערוצים חיים, ${counts.movie} סרטים, ${counts.series} סדרות, ${audio.length} תחנות רדיו.`
 +(provs.length?` ספקים שזוהו: ${provs.join(", ")}.`:"")+" נשמר רק במכשיר.";
-renderHome();toast("הרשימה נטענה ✓")}
+persistSources();renderHome();toast("הרשימה נטענה ונשמרה במכשיר ✓")}
 function parseEPG(xml){
 const clean=String(xml||"").replace(/^\uFEFF/,"").trim();
 if(!/<tv[\s>]/i.test(clean.slice(0,5000)))throw new Error("not-xmltv");
@@ -1702,7 +1772,7 @@ return out}
 function loadEPG(text){
 epg=parseEPG(text);
 const matched=channels.filter(c=>epgFor(c)).length;
-try{store.set("sparrow-epg",epg)}catch(e){}
+persistSources()
 const msg=`לוח שידורים נטען ✓ ${epg._count} תוכניות · ${Object.keys(epg).filter(k=>!k.startsWith("_")).length} ערוצים בלוח · הותאמו ${matched} מתוך ${channels.length} הערוצים שלכם`;
 $("#srcStatus").textContent=msg;renderHome();toast("לוח השידורים נטען ✓")}
 async function readMaybeGzip(buf){
@@ -1724,7 +1794,7 @@ if(/<tv[\s>]/i.test(head.slice(0,5000))||name.endsWith(".xml")||name.endsWith(".
 if(name.endsWith(".json")||head.startsWith("[")||head.startsWith("{")){
 const d=JSON.parse(head);vod=Array.isArray(d)?d:(d.series||d.items||d.movies||[]);
 if(!vod.length)throw new Error("vod-empty");
-store.set("sparrow-vod-catalog",vod);
+persistSources();
 const vc={movie:0,series:0};vod.forEach(s2=>{const k=vodKind(s2);if(vc[k]!==undefined)vc[k]++});
 const vprovs=[...new Set(vod.map(s2=>providerOf(s2)).filter(Boolean))];
 $("#srcStatus").textContent=`קטלוג VOD נטען: ${vc.movie} סרטים, ${vc.series} סדרות`
@@ -1767,7 +1837,7 @@ ingest(d.map(c=>({name:c.name,logo:c.stream_icon||"",group:cats[c.category_id]||
 url:`${s}/live/${encodeURIComponent(u)}/${encodeURIComponent(p)}/${c.stream_id}.m3u8`})),"Xtream")}
 catch(e){toast("החיבור ל־Xtream נכשל")}};
 $("#clearBtn").onclick=()=>{channels=[];radio=[];vod=[];epg={};
-["sparrow-channels","sparrow-radio","sparrow-vod-catalog","sparrow-epg"].forEach(k=>localStorage.removeItem(k));
+["sparrow-channels","sparrow-radio","sparrow-vod-catalog","sparrow-epg"].forEach(k=>localStorage.removeItem(k));["channels","radio","vod","epg"].forEach(k=>idb.del(k));
 renderHome();toast("נוקה. חזרנו ל־DEMO")};
 
 /* VOD: official free Israel hub + personal catalog */
@@ -2045,6 +2115,6 @@ store.set("sparrow-health",health);
 $("#healthStop").hidden=true;$("#healthBtn").disabled=false;
 $("#healthStatus").textContent=`סיום${healthStopFlag?" (נעצר)":""}: 🟢 ${ok} עובדים · 🔴 ${bad} לא נפתחו מתוך ${pool.length}. ערוץ שנופל יעבור אוטומטית לגיבוי באותו שם אם יש.`;
 renderHome()};
-renderHome();
+renderHome();restoreSources();
 </script>
 </body></html>
