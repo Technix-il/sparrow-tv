@@ -329,7 +329,7 @@ body.tv-perf .intro-bird{filter:none;animation:none}
 body.tv-perf #heroVideo{display:none}
 body.tv-perf .row{scroll-behavior:auto}
 
-/* layout guard: side categories on desktop/TV/tablet, bottom row only on phones */
+/* layout guard: side categories everywhere, narrow sidebar on phones */
 @media (min-width:701px){
 #side{display:flex!important;position:fixed!important;top:0!important;bottom:0!important;right:0!important;left:auto!important;width:var(--side)!important;flex-direction:column!important;z-index:40}
 #side .menu{display:flex!important;flex-direction:column!important}
@@ -346,10 +346,30 @@ body.tv-perf .row{scroll-behavior:auto}
 .panel{margin-inline-start:calc(var(--side) + 24px)}
 .topbar{padding-inline-start:calc(var(--side) + 24px)}
 }
+/* phone: narrow vertical category sidebar on the side too, no bottom row/nav */
 @media (max-width:700px){
-#side{display:none!important}
-.bottom-nav{display:flex!important}
-.chips{display:flex!important}
+:root{--side:76px}
+#side{display:flex!important;position:fixed!important;top:0!important;bottom:0!important;right:0!important;left:auto!important;width:var(--side)!important;flex-direction:column!important;z-index:40;padding:14px 6px calc(12px + env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;background:linear-gradient(180deg,rgba(13,18,48,.97),rgba(7,10,32,.98));backdrop-filter:none}
+#side .logo{flex-direction:column;gap:4px;padding:2px 0 14px;margin:0;justify-content:center;text-align:center}
+#side .logo svg{width:40px;height:40px}
+#side .logo .name{font-size:12.5px;white-space:normal;line-height:1.15}
+#side .logo .tag{display:none}
+#side .menu{display:flex!important;flex-direction:column!important;gap:2px}
+#side .menu button{flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-height:54px;padding:7px 2px;border-radius:14px;font-size:11px;font-weight:700;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+#side .menu button .ic{width:auto;font-size:20px;line-height:1}
+#side .menu button .dot{position:absolute;margin:0}
+#side .menu-sep{margin:8px 6px}
+#side .side-profile{justify-content:center;padding:10px 0 2px}
+#side .side-profile>div:last-child{display:none}
+#side .side-profile .avatar{width:40px;height:40px;font-size:19px}
+.bottom-nav,.chips{display:none!important}
+main{padding-bottom:40px}
+.m-head,.m-greet{padding-inline-start:calc(var(--side) + 16px);padding-inline-end:16px}
+.hero-body{padding-inline-start:calc(var(--side) + 16px);padding-inline-end:16px}
+.shelf,.hints{padding-inline-start:calc(var(--side) + 14px);padding-inline-end:14px}
+.panel{margin-inline-start:calc(var(--side) + 12px);margin-inline-end:12px}
+#radioBar{bottom:16px;left:calc(50% - 38px);width:min(640px,calc(100vw - 96px))}
+#toast{left:calc(50% - 38px);max-width:calc(100vw - 96px)}
 }
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
