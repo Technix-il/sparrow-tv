@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Sparrow TV — נגן מדיה חופשי ונקי. בלי ערוצים מובנים: טוענים רשימה משלכם, EPG, רדיו וקטלוג VOD אישי.">
+<meta name="description" content="Sparrow TV 0.11.0 — נגן מדיה חופשי ונקי. בלי ערוצים מובנים: טוענים רשימה משלכם, סרטים/סדרות/ערוצים חיים מסווגים בנפרד, מגזר ספקים, EPG, רדיו וקטלוג VOD אישי.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon.png">
 <meta name="theme-color" content="#050816"><title>Sparrow TV — צפייה ללא גבולות</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -345,7 +345,7 @@ body.tv-perf .row{scroll-behavior:auto}
  <div>
   <svg class="intro-bird"><use href="#sparrow"/></svg>
   <h1>Sparrow <span class="tv">TV</span></h1>
-  <p>צפייה ללא גבולות · נגן נקי, התוכן שלכם</p>
+  <p>צפייה ללא גבולות · נגן נקי, התוכן שלכם · גרסה 0.11.0</p>
   <div class="intro-btns">
    <button class="btn-pink" id="enterBtn">כניסה לאפליקציה</button>
    <button class="btn-ghost" id="soundBtn">🔊 הפעל סאונד</button>
@@ -598,8 +598,8 @@ body.tv-perf .row{scroll-behavior:auto}
   </section>
 
   <section class="view" id="view-install">
-   <div class="panel"><h3>⬇ התקנה</h3>
-    <p>מתקינים פעם אחת. אחר כך מתעדכנים מתוך האפליקציה, בלי להתקין מחדש.</p>
+   <div class="panel"><h3>⬇ התקנה — גרסה 0.11.0</h3>
+    <p>מתקינים פעם אחת על כל מכשיר: אנדרואיד ו־Android TV (כולל MiBox), Windows, Mac, Linux, LG webOS, Samsung Tizen, ובאייפון/אייפד דרך הדפדפן. אחר כך מתעדכנים מתוך האפליקציה, בלי להתקין מחדש. כל ההורדות כאן הן מגרסה 0.11.0.</p>
     <div class="grid" id="installGrid"></div>
     <p>במק: אם מופיע “damaged”, הריצו ב־Terminal: <code dir="ltr">xattr -cr "/Applications/Sparrow TV.app"</code></p>
    </div>
@@ -607,7 +607,14 @@ body.tv-perf .row{scroll-behavior:auto}
 
   <section class="view" id="view-update">
    <div class="panel"><h3>↻ עדכון מהריפו</h3>
-    <p>הגרסה הנוכחית: <b id="curVer">0.10.0</b></p>
+    <p>הגרסה הנוכחית: <b id="curVer">0.11.0</b></p>
+    <h4>מה חדש ב־0.11.0</h4>
+    <ul>
+     <li>📺 <b>מצב ביצועים לטלוויזיה</b> — נדלק אוטומטית ב־MiBox/Android TV: שלט מגיב מהר, בלי טשטושים ואפקטים כבדים, בלי תצוגה מקדימה חיה בכל מעבר, ורשימות מוגבלות כדי לא להעמיס.</li>
+     <li>🎬 <b>סיווג נפרד</b> — סרטים מזוהים כסרטים, סדרות כסדרות (עונה/פרק, S01E01), וערוצים חיים לפי קטגוריות. לא מעורבבים יותר.</li>
+     <li>🏢 <b>מגזר ספקים</b> — HOT, yes, סלקום, פרטנר, FreeTV, Sting וספקים נוספים מזוהים אוטומטית מהרשימה שלכם ומופיעים בנפרד, עם ערוצים חיים/סרטים/סדרות לכל ספק.</li>
+    </ul>
+    <p>גרסה חדשה יוצאת פעם בחודש עם תיקוני באגים ושדרוגים.</p>
     <div class="form-row"><button class="btn-pink" id="checkUpdateBtn">בדוק עדכון</button></div>
     <p id="updateStatus"></p>
    </div>
@@ -627,7 +634,7 @@ body.tv-perf .row{scroll-behavior:auto}
     <p>בודק את הערוצים מהרשימה שלכם ומסמן 🟢 עובד / 🔴 לא נפתח. אם ערוץ נופל בצפייה, האפליקציה תנסה אוטומטית מקור גיבוי עם אותו שם מהרשימה.</p>
     <div class="form-row"><button class="btn-pink" id="healthBtn">בדוק תקינות</button><button class="btn-ghost" id="healthStop" hidden>עצור בדיקה</button></div>
     <p id="healthStatus"></p>
-    <p>גרסה חודשית עם תיקוני באגים ושדרוגים. Sparrow TV — הזכויות שלכם, התוכן שלכם.</p>
+    <p>Sparrow TV גרסה 0.11.0 · גרסה חודשית עם תיקוני באגים ושדרוגים. הזכויות שלכם, התוכן שלכם.</p>
    </div>
   </section>
  </main>
@@ -1488,8 +1495,8 @@ const SERVICES=[
 $("#serviceGrid").innerHTML=SERVICES.map(([n,d,u])=>
 `<a class="card" href="${u}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>${n}</b><span>${d}</span></a>`).join("");
 /* install + update */
-const REL="https://github.com/Technix-il/sparrow-tv/releases/download/v0.4.0/";
-const INSTALL=[["🤖 אנדרואיד / Android TV","SparrowTV-android.apk","פתחו את ה־APK ואשרו התקנה"],
+const REL="https://github.com/Technix-il/sparrow-tv/releases/download/v0.11.0/";
+const INSTALL=[["🤖 אנדרואיד / Android TV","SparrowTV-android.apk","גרסה 0.11.0 · פתחו את ה־APK ואשרו התקנה · בטלוויזיה: Downloader, USB או adb"],
 ["🪟 Windows","SparrowTV-0.1.0-win-x64.exe","לחיצה כפולה · מידע נוסף ← הפעל בכל זאת"],
 ["🍎 Mac","SparrowTV-0.1.0-mac-arm64.dmg","גררו ל־Applications"],
 ["🐧 Linux","SparrowTV-0.1.0-linux-x86_64.AppImage","הרשאת הפעלה ולחיצה"],
