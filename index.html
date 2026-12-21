@@ -493,6 +493,34 @@ body{font-size:var(--fs)}
 .epg-detail{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.05)}
 .epg-detail .guide-actions{justify-content:flex-start;margin-top:10px}
 @media(max-width:700px){.epg-chan{width:104px;min-width:104px}.epg-chan img{display:none}.epg-wrap{max-height:68vh}}
+
+/* Netflix-clear redesign: clean dark, color only in logo/accents */
+body{background:#0b0b0f!important}
+#side{background:#101014!important;border-inline-end:1px solid #23232b!important;backdrop-filter:none!important}
+#side .logo .tag{color:#8b8b96}
+.menu-label{color:#777782;font-size:11px;font-weight:800;letter-spacing:.12em;padding:16px 14px 5px}
+#side .menu button{color:#d6d6de;border-radius:8px;font-weight:600}
+#side .menu button:hover{background:#1c1c22;color:#fff}
+#side .menu button.on{background:#23232b!important;color:#fff!important;box-shadow:inset 3px 0 0 #e50914!important}
+#side .menu .menu-search{background:#fff;color:#111;font-weight:900;margin-bottom:10px}
+#side .menu .menu-search:hover{background:#e8e8e8;color:#111}
+.top-search{margin-inline-start:auto;background:rgba(10,10,14,.72);border:1px solid #3a3a44;color:#cfcfd8;border-radius:6px;padding:11px 18px;font-weight:700;min-width:min(340px,42vw);text-align:start}
+.top-search:hover{border-color:#fff;color:#fff}
+.shelf-head h3{font-size:21px;letter-spacing:0}
+.shelf-head h3::before{background:#e50914;box-shadow:none;width:4px}
+.tile{background:#17171d!important;border:1px solid #26262f!important;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.45)!important}
+.tile:hover,.tile:focus-visible{transform:scale(1.045);box-shadow:0 0 0 2px #fff,0 14px 34px rgba(0,0,0,.6)!important;border-color:#fff!important}
+.tile .art{padding:18px 18px 54px;background:radial-gradient(120% 100% at 50% 0%,#20202a,#14141a 70%)}
+.tile .art img.logo-img{max-width:88%;max-height:88%;object-fit:contain;filter:none}
+.tile .initials{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:27px;font-weight:900;color:#fff;background:linear-gradient(135deg,#e50914,#7b2ff7 55%,#19d3ff)}
+.tile .meta{background:linear-gradient(0deg,rgba(8,8,11,.97) 55%,transparent);padding:30px 14px 12px}
+.tile .meta b{font-size:15.5px}
+.tile .grp{background:rgba(0,0,0,.55);color:#d8d8e0}
+.tile .live-badge{background:#e50914;box-shadow:none}
+.hero-shade{background:linear-gradient(0deg,#0b0b0f 2%,rgba(11,11,15,.25) 45%,rgba(11,11,15,.55))!important}
+.btn-watch{background:#fff!important;color:#111!important;box-shadow:none!important;border-radius:6px}
+.panel{background:#14141a!important;border:1px solid #26262f!important;backdrop-filter:none!important}
+@media(max-width:700px){.menu-label{display:none}#side .menu button{font-size:10.5px}.top-search{display:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="birdGrad" x1="0" y1="1" x2="1" y2="0">
@@ -525,27 +553,31 @@ body{font-size:var(--fs)}
    <div><div class="name">Sparrow <span class="tv">TV</span></div><div class="tag">טלוויזיה חכמה · צפייה ללא גבולות</div></div>
   </div>
   <nav class="menu" id="sideMenu">
+   <button data-view="search" class="menu-search"><span class="ic">⌕</span>חיפוש</button>
    <button data-view="home" class="on"><span class="ic">⌂</span>בית</button>
+   <div class="menu-label">ערוצים</div>
+   <button data-view="israel"><span class="ic">🇮🇱</span>ישראל</button>
+   <button data-view="news"><span class="ic">📰</span>חדשות</button>
+   <button data-view="kids"><span class="ic">☺</span>ילדים</button>
+   <button data-view="sport"><span class="ic">🏆</span>ספורט</button>
+   <button data-view="world"><span class="ic">🌍</span>עולם</button>
+   <button data-view="live"><span class="ic">📡</span>כל הערוצים החיים<span class="dot"></span></button>
+   <div class="menu-label">צפייה</div>
    <button data-view="movies"><span class="ic">🎬</span>סרטים</button>
    <button data-view="series"><span class="ic">▦</span>סדרות</button>
    <button data-view="vod"><span class="ic">▶</span>VOD חינם</button>
-   <button data-view="live"><span class="ic">📡</span>ערוצים חיים<span class="dot"></span></button>
+   <button data-view="radio"><span class="ic">📻</span>רדיו</button>
    <button data-view="providers"><span class="ic">🏢</span>ספקים</button>
-   <button data-view="split"><span class="ic">▦</span>מסך מפוצל</button>
-   <button data-view="sport"><span class="ic">🏆</span>ספורט</button>
-   <button data-view="kids"><span class="ic">☺</span>ילדים</button>
-   <button data-view="news"><span class="ic">📰</span>חדשות</button>
-   <button data-view="search"><span class="ic">⌕</span>חיפוש</button>
-   <button data-view="settings"><span class="ic">⚙</span>הגדרות</button>
-   <div class="menu-sep"></div>
+   <div class="menu-label">עוד</div>
    <button data-view="guide"><span class="ic">🗓</span>מדריך שידורים</button>
    <button data-view="recordings"><span class="ic">⏺</span>הקלטות</button>
-   <button data-view="radio"><span class="ic">📻</span>רדיו</button>
+   <button data-view="split"><span class="ic">▦</span>מסך מפוצל</button>
    <button data-view="profiles"><span class="ic">👤</span>הפרופיל שלי</button>
    <button data-view="sources"><span class="ic">＋</span>מקורות שלי</button>
    <button data-view="services"><span class="ic">✦</span>שירותים</button>
    <button data-view="install"><span class="ic">⬇</span>התקנה</button>
    <button data-view="update"><span class="ic">↻</span>עדכון</button>
+   <button data-view="settings"><span class="ic">⚙</span>הגדרות</button>
   </nav>
   <div class="side-profile">
    <div class="avatar" id="sideAvatar">👤</div>
@@ -556,7 +588,7 @@ body{font-size:var(--fs)}
  <main>
   <div class="topbar">
    <div class="clock"><b id="clock">--:--</b><span id="dateLine"></span></div>
-   <button class="icon-btn" data-go="search" aria-label="חיפוש">⌕</button>
+   <button class="top-search" data-go="search" aria-label="חיפוש">⌕&nbsp; חיפוש ערוץ, סרט או סדרה…</button>
    <button class="icon-btn" id="bellBtn" aria-label="תזכורות">🔔</button>
   </div>
 
@@ -883,7 +915,7 @@ const st=$("#srcStatus");if(st)st.textContent=`נטען מהמכשיר: ${channe
 }catch(e){}}
 
 const TV_PERF=(()=>{try{const ua=navigator.userAgent||"";const tv=/Android TV|MiBox|MIBOX|AFT|BRAVIA|SmartTV|Tizen|webOS/i.test(ua);const low=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4&&screen.width>=1280);const on=tv||low||new URLSearchParams(location.search).has("tv")||store.get("sparrow-tv-perf",false);if(on)document.body.classList.add("tv-perf");return on}catch(e){return false}})();
-const LIM=TV_PERF?{live:36,groups:6,per:12,fav:24}:{live:9999,groups:12,per:30,fav:9999};
+const LIM=TV_PERF?{live:12,groups:9,per:10,fav:12}:{live:18,groups:12,per:14,fav:18};
 function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",3400)}
 const GRADS=["linear-gradient(135deg,#7b2ff7,#ff2e88)","linear-gradient(135deg,#0ea5e9,#2563eb)","linear-gradient(135deg,#059669,#19d3ff)",
 "linear-gradient(135deg,#dc2626,#ff8a3d)","linear-gradient(135deg,#312e81,#7b2ff7)","linear-gradient(135deg,#be185d,#7b2ff7)",
@@ -1044,16 +1076,38 @@ function nowNext(c){const e=epgFor(c);if(!e||!e.length)return null;
 const now=Date.now();let cur=null,next=null;
 for(const p of e){if(p.start<=now&&p.stop>now)cur=p;else if(p.start>now&&!next)next=p}
 return{cur,next}}
+const BUCKET_ORDER=["ישראל","חדשות","ילדים","ספורט","סרטים","סדרות","מוזיקה","דוקו וטבע","אוכל","יהדות ומסורת","עולם","רדיו","כללי"];
+function bucketOf(c){
+const hay=((c.group||c.category||"")+" "+(c.name||c.title||"")).toLowerCase();
+const kind=kindOf(c);
+if(kind==="movie")return "סרטים";if(kind==="series")return "סדרות";
+if(/רדיו|radio/.test(hay))return "רדיו";
+const world=/עולם|world|בינלאומ|international|popular/.test(hay);
+if(/חדשות|news|אקטואל/.test(hay))return world?"עולם · חדשות":"חדשות";
+if(/ילדים|קטנטנים|אנימציה|חינוכית|kids|cartoon|nick|disney junior/.test(hay))return world?"עולם · ילדים":"ילדים";
+if(/ספורט|sport|football|soccer|nba|f1/.test(hay))return world?"עולם · ספורט":"ספורט";
+if(/מוזיקה|music|mtv|קליפ/.test(hay))return world?"עולם · מוזיקה":"מוזיקה";
+if(/דוקו|טבע|documentary|nature|history|discovery|nat geo/.test(hay))return world?"עולם · דוקו וטבע":"דוקו וטבע";
+if(/אוכל|food|cooking|מטבח/.test(hay))return "אוכל";
+if(/יהדות|מסורת|קהילה|תורה|jewish/.test(hay))return "יהדות ומסורת";
+if(world)return "עולם";
+if(/ישראל|israel|כאן|קשת|רשת|ערוץ 1[124]|עכשיו 14|הכנסת|גלגלצ|גלצ/.test(hay))return "ישראל";
+return "כללי"}
+function shelfKey(c){return bucketOf(c)}
+function bucketRank(k){const base=k.split(" · ")[0];const i=BUCKET_ORDER.indexOf(base);return (i<0?99:i)+(k.includes(" · ")?0.5:0)}
+function initialsOf(name){const w=String(name||"?").replace(/[^\p{L}\p{N} ]/gu," ").trim().split(/\s+/).filter(Boolean);
+return esc(((w[0]||"?")[0]+(w[1]?w[1][0]:"")).toUpperCase())}
 function tile(c,i,wide){
 const kind=kindOf(c),prov=providerOf(c),cat=categoryOf(c);
 const badge=kind==="live"?'<span class="live-badge">LIVE</span>'
 :kind==="movie"?'<span class="live-badge badge-movie">🎬 סרט</span>'
 :'<span class="live-badge badge-series">▦ סדרה</span>';
-const grpLabel=[prov,cat!=="כללי"?cat:""].filter(Boolean).join(" · ")||c.group||"";
+const grpLabel=[prov,bucketOf(c)].filter(Boolean).join(" · ");
 const nn=kind==="live"?nowNext(c):null,p=nn&&nn.cur?Math.min(100,Math.max(0,(Date.now()-nn.cur.start)/(nn.cur.stop-nn.cur.start)*100)):(c.p||0);
-const art=c.poster?`<img class="cover" src="${esc(c.poster)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:c.logo?`<img src="${esc(c.logo)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`
-:`<span class="glyph">${esc(c.name)}</span>`;
-return `<button class="tile" data-play="${i}" style="background:${grad(i)}" aria-label="${esc(c.name)}">
+const ini=initialsOf(c.name);
+const art=c.poster?`<img class="cover" src="${esc(c.poster)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:c.logo?`<img class="logo-img" src="${esc(c.logo)}" alt="" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=initials>'+'${ini}'+'</span>'">`
+:`<span class="initials">${ini}</span>`;
+return `<button class="tile" data-play="${i}" aria-label="${esc(c.name)}">
 <span class="art">${art}</span>${i<10000?`<span class="num">${i+1}</span>`:""}${badge}
 ${c.demo?'<span class="demo-tag">DEMO</span>':""}${healthDot(c)}
 <span class="fav" data-fav="${esc(c.name)}" title="מועדף">${favs.has(c.name)?"⭐":"☆"}</span>
@@ -1078,8 +1132,8 @@ function renderGroups(v){
 const box=$("#groupShelves");if(!box)return;
 if(isDemo()){box.innerHTML="";return}
 const groups={};
-v.forEach(c=>{const g=categoryOf(c);(groups[g]=groups[g]||[]).push(c)});
-const names=Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length).slice(0,LIM.groups);
+v.forEach(c=>{const g=shelfKey(c);(groups[g]=groups[g]||[]).push(c)});
+const names=Object.keys(groups).sort((a,b)=>bucketRank(a)-bucketRank(b)||groups[b].length-groups[a].length).slice(0,LIM.groups);
 box.innerHTML=names.map(g=>`<div class="shelf group-shelf">
 <div class="shelf-head"><h3>${esc(g)}</h3><span style="color:var(--ink3)">${groups[g].length} ערוצים חיים</span></div>
 <div class="row">${groups[g].slice(0,LIM.per).map(c=>tile(c,(window._idx&&window._idx.get(c))??list().indexOf(c))).join("")}</div></div>`).join("")}
@@ -1306,11 +1360,13 @@ $("#heroMore").onclick=()=>show("guide");
 const SHELVES={movies:["🎬 סרטים","רק סרטים — מזוהים מקבוצה, שם וקישור (VOD / movie), בלי ערוצים חיים ובלי סדרות"],
 series:["▦ סדרות","רק סדרות ופרקים — S01E01, עונה/פרק, קבוצת סדרות או קישור series"],
 live:["📡 ערוצים חיים","רק ערוצים חיים, לפי קטגוריות — סרטים וסדרות לא מעורבבים כאן"],
+israel:["🇮🇱 ישראל","ערוצים ישראליים חיים בלבד, בלי עולם ובלי ערבוב"],
+world:["🌍 עולם","ערוצי עולם מקובצים לפי קטגוריה: חדשות, ילדים, ספורט ועוד"],
 sport:["🏆 ספורט","ערוצי ספורט חיים מהרשימה שלכם"],
 kids:["☺ ילדים","ערוצי ילדים חיים, מסונן לפי פרופיל"],news:["📰 חדשות","ערוצי חדשות חיים מהרשימה שלכם"]};
 function groupedHTML(items){
-const groups={};items.forEach(c=>{const g=categoryOf(c);(groups[g]=groups[g]||[]).push(c)});
-return Object.entries(groups).sort((a,b)=>b[1].length-a[1].length).map(([g,cs])=>
+const groups={};items.forEach(c=>{const g=shelfKey(c);(groups[g]=groups[g]||[]).push(c)});
+return Object.entries(groups).sort((a,b)=>bucketRank(a[0])-bucketRank(b[0])||b[1].length-a[1].length).map(([g,cs])=>
 `<div class="group-shelf" data-group="${esc(g)}">
 <div class="shelf-head"><h3>${esc(g)}</h3><span style="color:var(--ink3)">${cs.length}</span></div>
 <div class="row" style="flex-wrap:wrap">${cs.map(c=>tile(c,c.idx,true)).join("")}</div></div>`).join("")}
@@ -1350,13 +1406,15 @@ if(SHELVES[view]){
 $("#shelfTitle").textContent=SHELVES[view][0];
 $("#shelfNote").textContent=SHELVES[view][1]+(activeProvider?" · ספק: "+activeProvider:"");
 const wantKind=view==="movies"?"movie":view==="series"?"series":"live";
-const catRx={sport:/ספורט|sport/i,kids:/ילדים|קטנטנים|אנימציה|חינוכית|kids/i,news:/חדשות|news/i}[view];
+const catRx={sport:/ספורט|sport/i,kids:/ילדים|קטנטנים|אנימציה|חינוכית|kids/i,news:/חדשות|news/i,israel:/ישראל|israel|כאן|קשת|רשת/i,world:/עולם|world|בינלאומ|international/i}[view];
 let items=[];
 list().forEach((c,idx)=>{if(!ageOk(c))return;
 if((view==="movies"||view==="series")&&c.demo)return;
 if(kindOf(c)!==wantKind)return;
 if(activeProvider&&(providerOf(c)||"אחר / ללא ספק מזוהה")!==activeProvider)return;
-if(catRx&&!catRx.test(categoryOf(c)+" "+(c.group||"")+" "+c.name))return;
+if(view==="israel"&&bucketOf(c)!=="ישראל")return;
+if(view==="world"&&!bucketOf(c).startsWith("עולם"))return;
+if(catRx&&view!=="israel"&&view!=="world"&&!catRx.test(categoryOf(c)+" "+(c.group||"")+" "+c.name))return;
 providerOf(c);categoryOf(c);items.push({...c,idx})});
 if(view==="movies"||view==="series"){
 vod.forEach((s,i)=>{if(vodKind(s)!==wantKind)return;
