@@ -1,5 +1,5 @@
 // Sparrow TV service worker — offline app shell. User playlists/streams are never cached.
-const CACHE = 'sparrow-tv-v0.1.0';
+const CACHE = 'sparrow-tv-v0.11.2-layout';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './assets/icon.png', './assets/icon-192.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
