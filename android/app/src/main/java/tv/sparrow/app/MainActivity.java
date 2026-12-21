@@ -35,7 +35,8 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        setContentView(web);
+        web.setFocusable(true); web.setFocusableInTouchMode(true);
+        setContentView(web); web.requestFocus();
         if (savedInstanceState == null) web.loadUrl("file:///android_asset/index.html");
         else web.restoreState(savedInstanceState);
     }
