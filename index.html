@@ -310,6 +310,14 @@ main{padding:0 0 190px}
 .empty-state p{color:var(--ink2);line-height:1.7;max-width:620px;margin:0 auto 22px}
 .empty-state .form-row{justify-content:center}
 @media(max-width:820px){.panel{margin-top:26px}}
+/* TV performance mode: same design, cheap paint for MiBox/Android TV */
+body.tv-perf{scroll-behavior:auto}
+body.tv-perf *,body.tv-perf *::before,body.tv-perf *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation-duration:.01s!important;transition-duration:.05s!important}
+body.tv-perf .tile,body.tv-perf .card,body.tv-perf .profile,body.tv-perf .panel,body.tv-perf .hero,body.tv-perf #radioBar,body.tv-perf .menu button.on,body.tv-perf .btn-watch,body.tv-perf .btn-pink{box-shadow:0 4px 14px rgba(0,0,0,.45)!important}
+body.tv-perf .tile:hover,body.tv-perf .tile:focus-visible{transform:scale(1.04);box-shadow:0 0 0 3px #fff,0 0 18px rgba(255,46,136,.8)!important}
+body.tv-perf .intro-bird{filter:none;animation:none}
+body.tv-perf #heroVideo{display:none}
+body.tv-perf .row{scroll-behavior:auto}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="birdGrad" x1="0" y1="1" x2="1" y2="0">
@@ -581,7 +589,7 @@ main{padding:0 0 190px}
 
   <section class="view" id="view-update">
    <div class="panel"><h3>↻ עדכון מהריפו</h3>
-    <p>הגרסה הנוכחית: <b id="curVer">0.4.0</b></p>
+    <p>הגרסה הנוכחית: <b id="curVer">0.10.0</b></p>
     <div class="form-row"><button class="btn-pink" id="checkUpdateBtn">בדוק עדכון</button></div>
     <p id="updateStatus"></p>
    </div>
@@ -639,6 +647,8 @@ main{padding:0 0 190px}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const TV_PERF=(()=>{try{const ua=navigator.userAgent||"";const tv=/Android TV|MiBox|MIBOX|AFT|BRAVIA|SmartTV|Tizen|webOS/i.test(ua);const low=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4&&screen.width>=1280);const on=tv||low||new URLSearchParams(location.search).has("tv")||store.get("sparrow-tv-perf",false);if(on)document.body.classList.add("tv-perf");return on}catch(e){return false}})();
+const LIM=TV_PERF?{live:36,groups:6,per:12,fav:24}:{live:9999,groups:12,per:30,fav:9999};
 function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",3400)}
 const GRADS=["linear-gradient(135deg,#7b2ff7,#ff2e88)","linear-gradient(135deg,#0ea5e9,#2563eb)","linear-gradient(135deg,#059669,#19d3ff)",
 "linear-gradient(135deg,#dc2626,#ff8a3d)","linear-gradient(135deg,#312e81,#7b2ff7)","linear-gradient(135deg,#be185d,#7b2ff7)",
@@ -694,7 +704,7 @@ for(const p of e){if(p.start<=now&&p.stop>now)cur=p;else if(p.start>now&&!next)n
 return{cur,next}}
 function tile(c,i,wide){
 const nn=nowNext(c),p=nn&&nn.cur?Math.min(100,Math.max(0,(Date.now()-nn.cur.start)/(nn.cur.stop-nn.cur.start)*100)):(c.p||0);
-const art=c.poster?`<img class="cover" src="${esc(c.poster)}" alt="" loading="lazy" onerror="this.remove()">`:c.logo?`<img src="${esc(c.logo)}" alt="" loading="lazy" onerror="this.remove()">`
+const art=c.poster?`<img class="cover" src="${esc(c.poster)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:c.logo?`<img src="${esc(c.logo)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`
 :`<span class="glyph">${esc(c.name)}</span>`;
 return `<button class="tile" data-play="${i}" style="background:${grad(i)}" aria-label="${esc(c.name)}">
 <span class="art">${art}</span><span class="num">${i+1}</span><span class="live-badge">LIVE</span>
@@ -706,14 +716,14 @@ ${c.group?`<span class="grp">${esc(c.group)}</span>`:""}
 ${p?`<span class="prog"><i style="width:${p}%"></i></span>`:""}</button>`}
 function renderHome(){
 const v=visible();
-$("#liveRow").innerHTML=v.map((c,i)=>tile(c,list().indexOf(c))).join("");
+const idx=new Map(list().map((c,i)=>[c,i]));window._idx=idx;$("#liveRow").innerHTML=v.slice(0,LIM.live).map(c=>tile(c,idx.get(c))).join("");
 const cont=vod.length?vod.slice(0,8).map((s,i)=>({name:s.name||s.title,sub:s.desc||"הקטלוג שלי",p:20+i*9,poster:s.poster||s.image,vod:i}))
 :DEMO_CONT;
 $("#continueRow").innerHTML=cont.map((c,i)=>tile(c,c.vod!==undefined?10000+c.vod:20000+i,true)).join("");
 $("#recRow").innerHTML=DEMO_REC.map((c,i)=>tile(c,30000+i,true)).join("");
 const f=list().filter(c=>favs.has(c.name));
 $("#favShelf").hidden=!f.length;
-$("#favRow").innerHTML=f.map(c=>tile(c,list().indexOf(c))).join("");
+$("#favRow").innerHTML=f.slice(0,LIM.fav).map(c=>tile(c,idx.get(c))).join("");
 renderGroups(v);
 bindTiles();setHero(Math.min(heroIdx,Math.max(0,v.length-1)))}
 function renderGroups(v){
@@ -721,10 +731,10 @@ const box=$("#groupShelves");if(!box)return;
 if(isDemo()){box.innerHTML="";return}
 const groups={};
 v.forEach(c=>{const g=(c.group||"כללי").trim()||"כללי";(groups[g]=groups[g]||[]).push(c)});
-const names=Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length).slice(0,12);
+const names=Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length).slice(0,LIM.groups);
 box.innerHTML=names.map(g=>`<div class="shelf group-shelf">
 <div class="shelf-head"><h3>${esc(g)}</h3><span style="color:var(--ink3)">${groups[g].length} ערוצים</span></div>
-<div class="row">${groups[g].slice(0,30).map(c=>tile(c,list().indexOf(c))).join("")}</div></div>`).join("")}
+<div class="row">${groups[g].slice(0,LIM.per).map(c=>tile(c,(window._idx&&window._idx.get(c))??list().indexOf(c))).join("")}</div></div>`).join("")}
 function setHero(i){
 const v=visible();if(!v.length)return;heroIdx=i;const c=v[i],nn=nowNext(c);
 $("#heroChan").textContent=c.name+(c.demo?" · DEMO":"");
@@ -739,7 +749,7 @@ function preview(c){
 const vid=$("#heroVideo"),hero=$("#hero");
 if(heroHls){heroHls.destroy();heroHls=null}
 hero.classList.remove("live");
-if(!c.url||!$("#setPreview").checked)return;
+if(TV_PERF||!c.url||!$("#setPreview").checked)return;
 const go=()=>{hero.classList.add("live");vid.play().catch(()=>{})};
 if(/\.m3u8($|\?)/.test(c.url)&&window.Hls&&Hls.isSupported()){
 heroHls=new Hls({capLevelToPlayerSize:true});heroHls.loadSource(c.url);heroHls.attachMedia(vid);
@@ -749,8 +759,8 @@ function bindTiles(){
 $$("[data-fav]").forEach(el=>el.onclick=e=>{e.stopPropagation();toggleFav(el.dataset.fav)});
 $$("[data-play]").forEach(el=>{
 el.onclick=()=>openItem(+el.dataset.play);
-el.onmouseenter=el.onfocus=()=>{const i=+el.dataset.play;
-if(i<10000){const v=visible(),c=list()[i],j=v.indexOf(c);if(j>=0)setHero(j)}}})}
+el.onmouseenter=el.onfocus=()=>{const i=+el.dataset.play;clearTimeout(window._heroT);
+window._heroT=setTimeout(()=>{if(i<10000){const v=visible(),c=list()[i],j=v.indexOf(c);if(j>=0)setHero(j)}},TV_PERF?280:60)}})}
 function openItem(i){
 if(i>=10000&&i<20000){const s=vod[i-10000];if(s)playVod(s);return}
 if(i>=20000){toast("DEMO — טענו קטלוג או רשימה משלכם במקורות שלי");return}
@@ -1299,10 +1309,11 @@ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
 if(e.key==="Escape"&&$("#player").classList.contains("on"))$("#playerClose").click();
 if(/^[0-9]$/.test(e.key)){const i=+e.key-1;if(list()[i])openItem(i)}
 if(e.key.startsWith("Arrow")){
-const els=$$("button,a,input").filter(el=>el.offsetParent!==null);
-const i=els.indexOf(document.activeElement);
-if(i>=0){e.preventDefault();const n=e.key==="ArrowDown"||e.key==="ArrowLeft"?i+1:i-1;
-(els[n]||els[0]).focus()}}});
+e.preventDefault();
+if(!window._els||Date.now()-window._elsAt>600){window._els=$$("button,a,input").filter(el=>el.offsetParent!==null);window._elsAt=Date.now()}
+const els=window._els,i=els.indexOf(document.activeElement);
+if(i>=0){const n=e.key==="ArrowDown"||e.key==="ArrowLeft"?i+1:i-1;
+(els[n]||els[0]).focus({preventScroll:false})}}});
 /* intro + house sound 122 BPM, synthesized, original */
 let audioCtx=null,soundTimer=null,step=0;
 function houseStep(){
