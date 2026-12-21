@@ -43,7 +43,7 @@ body.oled{background:#000}button{font:inherit;color:inherit;background:none;bord
 #intro h1{margin:.1em 0 0;font-size:clamp(44px,8vw,84px);font-weight:900}
 #intro h1 .tv,.logo .name .tv{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 #intro p{color:var(--ink2);font-size:clamp(16px,2.4vw,22px);margin:.3em 0 1.2em}
-.intro-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.intro-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}#enterBtn:focus{outline:4px solid #fff;outline-offset:3px;transform:scale(1.06)}
 .btn-pink{background:linear-gradient(90deg,#ff2e88,#c026d3);color:#fff;font-weight:800;padding:14px 34px;border-radius:999px;box-shadow:0 0 26px rgba(255,46,136,.65),inset 0 1px 0 rgba(255,255,255,.35);font-size:18px}
 .btn-ghost{border:1.5px solid rgba(160,180,255,.45);font-weight:700;padding:13px 28px;border-radius:999px;background:rgba(16,23,54,.55)}
 #app{display:grid;grid-template-columns:var(--side) 1fr;min-height:100dvh}
@@ -540,7 +540,7 @@ body{background:#0b0b0f!important}
   <h1>Sparrow <span class="tv">TV</span></h1>
   <p>צפייה ללא גבולות · נגן נקי, התוכן שלכם · גרסה 0.11.0</p>
   <div class="intro-btns">
-   <button class="btn-pink" id="enterBtn">כניסה לאפליקציה</button>
+   <button class="btn-pink" id="enterBtn" autofocus>כניסה לאפליקציה ⏎</button>
    <button class="btn-ghost" id="soundBtn">🔊 הפעל סאונד</button>
   </div>
  </div>
@@ -2044,13 +2044,33 @@ const f=audioCtx.createBiquadFilter();f.type="lowpass";f.frequency.value=700;
 g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+spb*.9);
 o.connect(f).connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+spb)};
 if(step%2===0)kick();else hat();bass();step++}
-$("#soundBtn").onclick=()=>{
-if(soundTimer){clearInterval(soundTimer);soundTimer=null;$("#soundBtn").textContent="🔊 הפעל סאונד";return}
-audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
-audioCtx.resume();houseStep();soundTimer=setInterval(houseStep,60/122/2*1000);
-$("#soundBtn").textContent="🔇 עצור סאונד"};
-$("#enterBtn").onclick=()=>{$("#intro").classList.add("hide");
-if(soundTimer){clearInterval(soundTimer);soundTimer=null}renderHome()};
+function startSound(){if(soundTimer)return Promise.resolve(true);
+try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+return audioCtx.resume().then(()=>{if(audioCtx.state!=="running")return false;
+houseStep();soundTimer=setInterval(houseStep,60/122/2*1000);
+$("#soundBtn").textContent="🔇 עצור סאונד";return true}).catch(()=>false)}catch(e){return Promise.resolve(false)}}
+function stopSound(){if(soundTimer){clearInterval(soundTimer);soundTimer=null}
+$("#soundBtn").textContent="🔊 הפעל סאונד"}
+$("#soundBtn").onclick=()=>{if(soundTimer)stopSound();else startSound()};
+let introDone=false,introTimer=null;
+function enterApp(){if(introDone)return;introDone=true;clearTimeout(introTimer);
+$("#intro").classList.add("hide");stopSound();renderHome();
+const first=$("#sideMenu button.on")||$("#sideMenu button");if(first)first.focus()}
+/* TV intro: focus enter, remote skips instantly, auto-skip 4s.
+   Music: autoplay attempted; browsers/WebView may block audio until a
+   user gesture, so first keypress/click starts it if still on intro. */
+(function initIntro(){
+const btn=$("#enterBtn");setTimeout(()=>btn.focus(),50);btn.focus();
+startSound();
+if(typeof TV_PERF!=="undefined"&&TV_PERF)introTimer=setTimeout(enterApp,4000);
+document.addEventListener("keydown",e=>{
+if(introDone||$("#intro").classList.contains("hide"))return;
+const skip=e.key.startsWith("Arrow")||["Enter"," ","Escape","BrowserBack","GoBack","Backspace"].includes(e.key)||[13,23,66,4,27,37,38,39,40].includes(e.keyCode);
+startSound();
+if(skip){e.preventDefault();e.stopPropagation();enterApp()}},true);
+document.addEventListener("pointerdown",()=>{if(!introDone)startSound()},{once:false});
+})();
+$("#enterBtn").onclick=enterApp;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
 let swReloaded=false;
 navigator.serviceWorker.addEventListener("controllerchange",()=>{
