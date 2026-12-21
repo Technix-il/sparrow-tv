@@ -5,6 +5,18 @@
 <meta name="description" content="Sparrow TV 0.11.0 — נגן מדיה חופשי ונקי. בלי ערוצים מובנים: טוענים רשימה משלכם, סרטים/סדרות/ערוצים חיים מסווגים בנפרד, מגזר ספקים, EPG, רדיו וקטלוג VOD אישי.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon.png">
 <meta name="theme-color" content="#050816"><title>Sparrow TV — צפייה ללא גבולות</title>
+<script>
+/* one-time purge of stale app-shell caches (old bottom-nav layout) */
+(function(){var V="sparrow-layout-0.11.4-side-always";try{
+if(localStorage.getItem(V)==="1"||sessionStorage.getItem(V)==="1")return;
+localStorage.setItem(V,"1");sessionStorage.setItem(V,"1");
+var jobs=[];
+if("serviceWorker" in navigator)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));
+if("caches" in window)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));
+Promise.all(jobs).catch(function(){}).then(function(){
+var u=new URL(location.href);u.searchParams.set("v","0114");location.replace(u.toString())});
+}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js" integrity="sha384-w6Gb3fXHb5e1LUYa/hYA5Q41bEDglN5ZPCG7Jvnoo8/X90oGnlPqBlBJCe38mEMm" crossorigin="anonymous"></script>
@@ -371,6 +383,10 @@ main{padding-bottom:40px}
 #radioBar{bottom:16px;left:calc(50% - 38px);width:min(640px,calc(100vw - 96px))}
 #toast{left:calc(50% - 38px);max-width:calc(100vw - 96px)}
 }
+/* FINAL GUARD (all widths): categories only in side sidebar, never bottom row/nav */
+.bottom-nav,.chips,#bottomNav,#chips{display:none!important;visibility:hidden!important}
+#side{display:flex!important;position:fixed!important;top:0!important;bottom:0!important;right:0!important;left:auto!important;width:var(--side)!important;flex-direction:column!important;z-index:40}
+#side .menu{display:flex!important;flex-direction:column!important}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="birdGrad" x1="0" y1="1" x2="1" y2="0">
@@ -1607,8 +1623,13 @@ audioCtx.resume();houseStep();soundTimer=setInterval(houseStep,60/122/2*1000);
 $("#soundBtn").textContent="🔇 עצור סאונד"};
 $("#enterBtn").onclick=()=>{$("#intro").classList.add("hide");
 if(soundTimer){clearInterval(soundTimer);soundTimer=null}renderHome()};
-if("serviceWorker" in navigator&&location.protocol.startsWith("http"))
-navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+let swReloaded=false;
+navigator.serviceWorker.addEventListener("controllerchange",()=>{
+if(swReloaded||sessionStorage.getItem("sparrow-sw-reloaded-0114"))return;
+swReloaded=true;sessionStorage.setItem("sparrow-sw-reloaded-0114","1");location.reload()});
+navigator.serviceWorker.register("sw.js?v=0.11.4",{updateViaCache:"none"})
+.then(r=>r.update()).catch(()=>{});}
 
 /* split screen 2-4, voice search, screensaver, health + failover */
 let health=store.get("sparrow-health",{});
