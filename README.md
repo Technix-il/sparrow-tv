@@ -9,18 +9,18 @@
 | מכשיר | הורדה | איך מתקינים |
 |---|---|---|
 | 🤖 **אנדרואיד / Android TV / MiBox** | **[⬇️ SparrowTV-android.apk](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/SparrowTV-android.apk)** | מורידים את ה־APK ופותחים אותו במכשיר, מאשרים התקנה. בטלוויזיה: דרך אפליקציית Downloader או דיסק און קי |
-| 🪟 **Windows** | **[⬇️ SparrowTV-0.1.0-win-x64.exe](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/SparrowTV-0.1.0-win-x64.exe)** | לוחצים פעמיים על הקובץ. אם מופיעה אזהרה: "מידע נוסף" ← "הפעל בכל זאת" |
-| 🍏 **Mac** | **[⬇️ SparrowTV-0.1.0-mac-arm64.dmg](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/SparrowTV-0.1.0-mac-arm64.dmg)** | פותחים את ה־DMG, גוררים את האפליקציה לתיקיית **Applications** (לא לפתוח מתוך ה־DMG). בפעם הראשונה: לחיצה ימנית על האפליקציה ב־Applications ← **פתח** ← **פתח**. אם מופיע "is damaged": פותחים Terminal ומריצים בדיוק: `xattr -cr "/Applications/Sparrow TV.app"` ואז פותחים שוב |
-| 🐧 **Linux** | **[⬇️ AppImage](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/SparrowTV-0.1.0-linux-x86_64.AppImage)** · **[⬇️ deb](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/SparrowTV-0.1.0-linux-amd64.deb)** | AppImage: נותנים הרשאת הפעלה ולוחצים. deb: מתקינים כמו כל חבילה |
-| 📺 **LG webOS** | **[⬇️ tv.sparrow.app_0.1.0_all.ipk](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/tv.sparrow.app_0.1.0_all.ipk)** | מתקינים דרך Developer Mode בטלוויזיה (הסבר מלא למטה) |
+| 🪟 **Windows** | **[⬇️ SparrowTV-0.16.0-win-x64.exe](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/SparrowTV-0.16.0-win-x64.exe)** | לוחצים פעמיים על הקובץ. אם מופיעה אזהרה: "מידע נוסף" ← "הפעל בכל זאת" |
+| 🍏 **Mac (Apple Silicon / arm64 בלבד — אין גרסת Intel)** | **[⬇️ SparrowTV-0.16.0-mac-arm64.dmg](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/SparrowTV-0.16.0-mac-arm64.dmg)** | פותחים את ה־DMG, גוררים את האפליקציה לתיקיית **Applications** (לא לפתוח מתוך ה־DMG). בפעם הראשונה: לחיצה ימנית על האפליקציה ב־Applications ← **פתח** ← **פתח**. אם מופיע "is damaged": פותחים Terminal ומריצים בדיוק: `xattr -cr "/Applications/Sparrow TV.app"` ואז פותחים שוב |
+| 🐧 **Linux** | **[⬇️ AppImage](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/SparrowTV-0.16.0-linux-x86_64.AppImage)** · **[⬇️ deb](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/SparrowTV-0.16.0-linux-amd64.deb)** | AppImage: נותנים הרשאת הפעלה ולוחצים. deb: מתקינים כמו כל חבילה |
+| 📺 **LG webOS** | **[⬇️ tv.sparrow.app_0.16.0_all.ipk](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/tv.sparrow.app_0.16.0_all.ipk)** | מתקינים דרך Developer Mode בטלוויזיה (הסבר מלא למטה) |
 | 🔷 **Samsung Tizen** | **[⬇️ SparrowTV-tizen-project.zip](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/SparrowTV-tizen-project.zip)** | סמסונג דורשת חתימה אישית ב־Tizen Studio במחשב (הסבר ב־`tizen/README.md`) |
 | 🍎 **iPhone / iPad** | **[🌐 פתיחה בדפדפן](https://technix-il.github.io/sparrow-tv/)** | פותחים בספארי ← שיתוף ← **הוספה למסך הבית**. זה מתקין את האפליקציה ועובד גם בלי רשת |
 
 > 🔄 **עדכונים:** מתקינים פעם אחת בלבד. אחר כך לא צריך להתקין שוב — מתוך האפליקציה, בתפריט **עדכון**, היא מתחברת לריפו הזה ומתעדכנת לבד לגרסה החדשה. גרסה חדשה יוצאת פעם בחודש.
 >
-> כל הגרסאות: [Releases](https://github.com/Technix-il/sparrow-tv/releases) — נשמרות הראשונה (0.1.0), אחת באמצע (0.5.0) והאחרונה (0.16.0).
+> כל הגרסאות: [Releases](https://github.com/Technix-il/sparrow-tv/releases) — נשמרות שלוש גרסאות: הראשונה (0.1.0), אחת באמצע (0.5.0) והאחרונה (0.16.0).
 >
-> שימו לב: בחלק משמות קבצי ההתקנה עדיין מופיע `0.1.0` (למשל `SparrowTV-0.1.0-win-x64.exe`) — זה מספר פנימי ישן של שם הקובץ בלבד; הקבצים עצמם הם של גרסה 0.16.0, כפי שרואים בכתובת ההורדה.
+> שימו לב: בחלק משמות קבצי ההתקנה עדיין מופיע `0.1.0` (למשל `SparrowTV-0.16.0-win-x64.exe`) — זה מספר פנימי ישן של שם הקובץ בלבד; הקבצים עצמם הם של גרסה 0.16.0, כפי שרואים בכתובת ההורדה.
 
 ![Sparrow TV](docs/banner.webp)
 
@@ -60,7 +60,7 @@
 | ⭐ **אישי ופרופילים** | מועדפים, המשך צפייה, חיפוש (כולל ספק/קטגוריה/סוג), פרופילים עם שם, תמונה, רקע, קבוצת גיל וקוד PIN, סינון לפי גיל ומצב ילדים |
 | 🎮 **שלט רחוק** | ניווט חצים מהיר, מספרי ערוצים (זפינג), OK ארוך לתפריט אפשרויות, חיפוש קולי |
 | 🎨 **עיצוב** | עיצוב מנצח עם ערכות נושא (winning design themes), VOD מאוחד (unified VOD), נייבי כהה, ניאון ורוד־סגול־סיאן, לוגו ציפור דרור, תמונות צילומיות, עברית RTL מלאה, אנימציות, מצב OLED |
-| ⬇️ **התקנה ועדכון מתוך האפליקציה** | תפריט התקנה עם הורדה ישירה לכל מכשיר, ותפריט עדכון שבודק את הגרסה האחרונה בריפו — בלי להתקין מחדש בכל פעם |
+| ⬇️ **התקנה ועדכון מתוך האפליקציה** | תפריט התקנה עם הורדה ישירה למכשירים הנתמכים, ותפריט עדכון שבודק את הגרסה האחרונה בריפו — בלי להתקין מחדש בכל פעם |
 | 🔊 **סאונד** | אינטרו עם האוס מלודי מקורי, בלחיצת כפתור |
 
 ## 📲 התקנה — קבצים להורדה, לא רק אונליין
@@ -69,8 +69,8 @@
 
 | מכשיר | קובץ להורדה | סטטוס |
 |---|---|---|
-| 🪟 **Windows** | `SparrowTV-*-win-*.exe` מתקין + גרסה ניידת (portable) | ✅ נבנה אוטומטית בכל גרסה. לא חתום עדיין — Windows עשוי להציג SmartScreen, לוחצים "מידע נוסף ← הפעל בכל זאת" |
-| 🍏 **Mac** | `SparrowTV-*-mac-*.dmg` | ✅ נבנה אוטומטית עם חתימת ad-hoc. לא מאושר Apple (notarization) עדיין — גוררים ל־Applications, פעם ראשונה קליק ימני ← פתיחה. אם מופיע "is damaged", מריצים ב־Terminal: `xattr -cr "/Applications/Sparrow TV.app"` |
+| 🪟 **Windows** | `SparrowTV-*-win-*.exe` מתקין (קובץ exe אחד; אין קובץ portable נפרד ב־Releases) | ✅ נבנה אוטומטית בכל גרסה. לא חתום עדיין — Windows עשוי להציג SmartScreen, לוחצים "מידע נוסף ← הפעל בכל זאת" |
+| 🍏 **Mac (Apple Silicon / arm64 בלבד — אין גרסת Intel)** | `SparrowTV-*-mac-arm64.dmg` | ✅ נבנה אוטומטית עם חתימת ad-hoc. לא מאושר Apple (notarization) עדיין — גוררים ל־Applications, פעם ראשונה קליק ימני ← פתיחה. אם מופיע "is damaged", מריצים ב־Terminal: `xattr -cr "/Applications/Sparrow TV.app"` |
 | 🐧 **Linux** | `SparrowTV-*-linux-*.AppImage` / `.deb` | ✅ נבנה אוטומטית |
 | 🤖 **אנדרואיד / Android TV / MiBox** | `SparrowTV-android.apk` | ✅ APK להתקנה ישירה (חתימת debug; חתימת חנות בהמשך). בטלוויזיה/MiBox: Downloader, USB או adb מהמחשב |
 | 📺 **LG webOS** | `tv.sparrow.app_*_all.ipk` | ✅ נארז אוטומטית, התקנה ב-Developer Mode (הסבר למטה) |
@@ -80,7 +80,7 @@
 ### 📺 התקנה בטלוויזיית LG (Developer Mode)
 1. בטלוויזיה: LG Content Store ← **Developer Mode** ← התחברות עם חשבון LG Developer ← הפעלת Dev Mode Status + **Key Server**
 2. במחשב: `npm install -g @webos-tools/cli`, ואז `ares-setup-device` (כתובת ה-IP של הטלוויזיה, פורט 9922, משתמש `prisoner`) ו-`ares-novacom --device tv --getkey` (הסיסמה מוצגת באפליקציית Developer Mode)
-3. `ares-install --device tv tv.sparrow.app_0.1.0_all.ipk`
+3. `ares-install --device tv tv.sparrow.app_0.16.0_all.ipk`
 מצב המפתח נגמר אחרי זמן מוגבל — מאריכים אותו באפליקציית Developer Mode.
 
 ## 🚀 התחלה מהירה
@@ -135,7 +135,7 @@
 
 **פעם בחודש יוצאת גרסה** שמטפלת בבאגים, שדרוגים ושיפורי ממשק, עם רשימת שינויים בעברית. גרסת בטא נבדקת לפני כל שחרור.
 
-ב־Releases נשמרות שלוש גרסאות: הראשונה, אחת באמצע והאחרונה.
+ב־Releases נשמרות שלוש גרסאות בלבד: הראשונה (0.1.0), אחת באמצע (0.5.0) והאחרונה (0.16.0). שאר הגרסאות אינן מפורסמות שם.
 
 - **0.16.0 (האחרונה)** — עיצוב מנצח וערכות נושא (winning design themes) ו־VOD מאוחד (unified VOD).
 - **0.15.0** — ניווט דו־כיווני (two-way navigation) והסרת מצב ההדגמה (demo removed).
@@ -147,8 +147,8 @@
 - **0.10.0** — מצב ביצועים לטלוויזיה (שולבה ב־0.11.0, לא נשמרת ב־Releases)
 - **0.9.0** — פרופילים עם שם/תמונה/גיל/PIN, הקלטות, מסך מפוצל, חיפוש קולי בעברית, שומר מסך, בדיקת תקינות ומקור גיבוי (לא נשמרת ב־Releases)
 - **0.8.0** — טעינת EPG מקובץ כולל gzip, ערוצים מקובצים וידידותיים אחרי טעינת M3U, מסך VOD חינם רשמי (לא נשמרת ב־Releases)
-- **0.5.0 (אמצע, נשמרת)** — עיצוב ניאון מלא לפי תמונת הייחוס: סיידבר, הירו LIVE, מדפים, מובייל
-- **0.1.0 (ראשונה, נשמרת)** — נגן נקי, M3U/Xtream/EPG, מועדפים, Jellyfin/Plex, מרכז שירותים, קבצי התקנה לכל המכשירים
+- **0.5.0 (אמצע)** — עיצוב ניאון מלא לפי תמונת הייחוס: סיידבר, הירו LIVE, מדפים, מובייל
+- **0.1.0 (ראשונה)** — נגן נקי, M3U/Xtream/EPG, מועדפים, Jellyfin/Plex, מרכז שירותים, קבצי התקנה למכשירים הנתמכים
 - **בהמשך / 1.0** — שחרור ראשון מלא; חתימות רשמיות Apple/Windows בהמשך
 
 ## ⚖️ מקורות וזכויות
