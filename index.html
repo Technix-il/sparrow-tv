@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Sparrow TV 0.11.0 — נגן מדיה חופשי ונקי. בלי ערוצים מובנים: טוענים רשימה משלכם, סרטים/סדרות/ערוצים חיים מסווגים בנפרד, מגזר ספקים, EPG, רדיו וקטלוג VOD אישי.">
+<meta name="description" content="Sparrow TV 0.16.0 — נגן מדיה חופשי ונקי. בלי ערוצים מובנים: טוענים רשימה משלכם, סרטים/סדרות/ערוצים חיים מסווגים בנפרד, מגזר ספקים, EPG, רדיו וקטלוג VOD אישי.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon.png">
 <meta name="theme-color" content="#050816"><title>Sparrow TV — צפייה ללא גבולות</title>
 <script>
@@ -2019,10 +2019,10 @@ $("#serviceGrid").innerHTML=SERVICES.map(([n,d,u])=>
 /* install + update */
 const REL="https://github.com/Technix-il/sparrow-tv/releases/download/v0.11.0/";
 const INSTALL=[["🤖 אנדרואיד / Android TV","SparrowTV-android.apk","גרסה 0.11.0 · פתחו את ה־APK ואשרו התקנה · בטלוויזיה: Downloader, USB או adb"],
-["🪟 Windows","SparrowTV-0.1.0-win-x64.exe","לחיצה כפולה · מידע נוסף ← הפעל בכל זאת"],
-["🍎 Mac","SparrowTV-0.1.0-mac-arm64.dmg","גררו ל־Applications"],
-["🐧 Linux","SparrowTV-0.1.0-linux-x86_64.AppImage","הרשאת הפעלה ולחיצה"],
-["📺 LG webOS","tv.sparrow.app_0.1.0_all.ipk","דרך Developer Mode"],
+["🪟 Windows","SparrowTV-0.16.0-win-x64.exe","לחיצה כפולה · מידע נוסף ← הפעל בכל זאת"],
+["🍎 Mac","SparrowTV-0.16.0-mac-arm64.dmg","גררו ל־Applications"],
+["🐧 Linux","SparrowTV-0.16.0-linux-x86_64.AppImage","הרשאת הפעלה ולחיצה"],
+["📺 LG webOS","tv.sparrow.app_0.16.0_all.ipk","דרך Developer Mode"],
 ["📺 סמסונג Tizen","SparrowTV-tizen-project.zip","חתימה ב־Tizen Studio"]];
 $("#installGrid").innerHTML=INSTALL.map(([n,f,d])=>
 `<a class="card" href="${REL+f}" style="text-decoration:none;color:inherit"><b>${n}</b><span>${d}</span></a>`).join("")
