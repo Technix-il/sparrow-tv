@@ -1,6 +1,6 @@
 // Sparrow TV service worker — network-first app shell, cache only as offline fallback.
 // User playlists/streams are never cached.
-const CACHE = 'sparrow-tv-v0.11.4-side-always';
+const CACHE = 'sparrow-tv-v0.16.0';
 self.addEventListener('install', (e) => {
   e.waitUntil(self.skipWaiting());
 });

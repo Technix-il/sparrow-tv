@@ -2,19 +2,19 @@
 <html lang="he" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Sparrow TV 0.16.0 — נגן מדיה חופשי ונקי. בלי ערוצים מובנים: טוענים רשימה משלכם, סרטים/סדרות/ערוצים חיים מסווגים בנפרד, מגזר ספקים, EPG, רדיו וקטלוג VOD אישי.">
+<meta name="description" content="Sparrow TV 0.16.0 — נגן מדיה חופשי ונקי, בלי תוכן דמו. טוענים רשימת ערוצים ו־EPG משלכם והם נשמרים במכשיר: ערוצים חיים, סרטים וסדרות מסווגים בנפרד, VOD ישראלי מאוחד, חיפוש אחד, ערכות נושא ושומר מסך.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon.png">
 <meta name="theme-color" content="#050816"><title>Sparrow TV — צפייה ללא גבולות</title>
 <script>
 /* one-time purge of stale app-shell caches (old bottom-nav layout) */
-(function(){var V="sparrow-layout-0.11.4-side-always";try{
+(function(){var V="sparrow-layout-0.16.0-side-always";try{
 if(localStorage.getItem(V)==="1"||sessionStorage.getItem(V)==="1")return;
 localStorage.setItem(V,"1");sessionStorage.setItem(V,"1");
 var jobs=[];
 if("serviceWorker" in navigator)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));
 if("caches" in window)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));
 Promise.all(jobs).catch(function(){}).then(function(){
-var u=new URL(location.href);u.searchParams.set("v","0114");location.replace(u.toString())});
+var u=new URL(location.href);u.searchParams.set("v","0160");location.replace(u.toString())});
 }catch(e){}})();
 </script>
 <script>/* apply saved UI scale before first paint (default 85%: less zoomed) */
@@ -571,7 +571,7 @@ body{background:#0b0b0f!important}
  <div>
   <svg class="intro-bird"><use href="#sparrow"/></svg>
   <h1>Sparrow <span class="tv">TV</span></h1>
-  <p>צפייה ללא גבולות · נגן נקי, התוכן שלכם · גרסה 0.11.0</p>
+  <p>צפייה ללא גבולות · נגן נקי, התוכן שלכם · גרסה 0.16.0</p>
   <div class="intro-btns">
    <button class="btn-pink" id="enterBtn" autofocus>כניסה לאפליקציה ⏎</button>
    <button class="btn-ghost" id="soundBtn">🔊 הפעל סאונד</button>
@@ -838,8 +838,8 @@ body{background:#0b0b0f!important}
   </section>
 
   <section class="view" id="view-install">
-   <div class="panel"><h3>⬇ התקנה — גרסה 0.11.0</h3>
-    <p>מתקינים פעם אחת על כל מכשיר: אנדרואיד ו־Android TV (כולל MiBox), Windows, Mac, Linux, LG webOS, Samsung Tizen, ובאייפון/אייפד דרך הדפדפן. אחר כך מתעדכנים מתוך האפליקציה, בלי להתקין מחדש. כל ההורדות כאן הן מגרסה 0.11.0.</p>
+   <div class="panel"><h3>⬇ התקנה — גרסה 0.16.0</h3>
+    <p>מתקינים פעם אחת על כל מכשיר: אנדרואיד ו־Android TV (כולל MiBox), Windows, Mac, Linux, LG webOS, Samsung Tizen, ובאייפון/אייפד דרך הדפדפן. אחר כך מתעדכנים מתוך האפליקציה, בלי להתקין מחדש. כל ההורדות כאן הן מגרסה 0.16.0.</p>
     <div class="grid" id="installGrid"></div>
     <p>במק: אם מופיע “damaged”, הריצו ב־Terminal: <code dir="ltr">xattr -cr "/Applications/Sparrow TV.app"</code></p>
    </div>
@@ -847,12 +847,14 @@ body{background:#0b0b0f!important}
 
   <section class="view" id="view-update">
    <div class="panel"><h3>↻ עדכון מהריפו</h3>
-    <p>הגרסה הנוכחית: <b id="curVer">0.11.0</b></p>
-    <h4>מה חדש ב־0.11.0</h4>
+    <p>הגרסה הנוכחית: <b id="curVer">0.16.0</b></p>
+    <h4>מה חדש ב־0.16.0</h4>
     <ul>
-     <li>📺 <b>מצב ביצועים לטלוויזיה</b> — נדלק אוטומטית ב־MiBox/Android TV: שלט מגיב מהר, בלי טשטושים ואפקטים כבדים, בלי תצוגה מקדימה חיה בכל מעבר, ורשימות מוגבלות כדי לא להעמיס.</li>
-     <li>🎬 <b>סיווג נפרד</b> — סרטים מזוהים כסרטים, סדרות כסדרות (עונה/פרק, S01E01), וערוצים חיים לפי קטגוריות. לא מעורבבים יותר.</li>
-     <li>🏢 <b>מגזר ספקים</b> — HOT, yes, סלקום, פרטנר, FreeTV, Sting וספקים נוספים מזוהים אוטומטית מהרשימה שלכם ומופיעים בנפרד, עם ערוצים חיים/סרטים/סדרות לכל ספק.</li>
+     <li>🎨 <b>עיצוב מנצח</b> — צבעוניות הדרור עם ניווט ברור בסגנון נטפליקס: תפריט ימין קבוע, חיפוש גדול, מדפים נפרדים (ישראל, חדשות, ילדים, ספורט, סרטים, סדרות, עולם) ואריחי לוגו גדולים עם מה שמשודר עכשיו.</li>
+     <li>🧭 <b>ניווט דו־צדדי</b> — מהתפריט הימני חץ שמאלה נכנס לתוכן, ובתוכן חץ ימינה חוזר לתפריט. בחירת קטגוריה פותחת אותה ומעבירה פוקוס לפריט הראשון.</li>
+     <li>🚫 <b>בלי דמו</b> — כל תוכן ותוויות ה־DEMO הוסרו. רשימת הערוצים וה־EPG שטענתם נשמרים במכשיר ומופיעים בכל פתיחה.</li>
+     <li>🇮🇱 <b>VOD ישראלי מאוחד וחיפוש אחד</b> — כאן, mako/קשת 12, רשת 13 וערוץ 14 במסך אחד (קישורים רשמיים), וחיפוש אחד לערוצים חיים, סרטים, סדרות ורדיו.</li>
+     <li>🖼 <b>ערכות נושא ושומר מסך</b> — קולנוע, ירושלים, טבע, ניאון ומינימלי, רקעים מתחלפים ושומר מסך מתמונות הרשימה שלכם עם שעון.</li>
     </ul>
     <p>גרסה חדשה יוצאת פעם בחודש עם תיקוני באגים ושדרוגים.</p>
     <div class="form-row"><button class="btn-pink" id="checkUpdateBtn">בדוק עדכון</button></div>
@@ -893,7 +895,7 @@ body{background:#0b0b0f!important}
     <select id="dubLang"><option value="he">עברית</option><option value="en">English</option></select>
     <div class="form-row"><button class="btn-ghost" id="dubSave">שמירת הגדרות דיבוב</button></div>
     <p id="dubStatus"></p>
-    <p>Sparrow TV גרסה 0.11.0 · גרסה חודשית עם תיקוני באגים ושדרוגים. הזכויות שלכם, התוכן שלכם.</p>
+    <p>Sparrow TV גרסה 0.16.0 · גרסה חודשית עם תיקוני באגים ושדרוגים. הזכויות שלכם, התוכן שלכם.</p>
    </div>
   </section>
  </main>
@@ -2017,10 +2019,10 @@ const SERVICES=[
 $("#serviceGrid").innerHTML=SERVICES.map(([n,d,u])=>
 `<a class="card" href="${u}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>${n}</b><span>${d}</span></a>`).join("");
 /* install + update */
-const REL="https://github.com/Technix-il/sparrow-tv/releases/download/v0.11.0/";
-const INSTALL=[["🤖 אנדרואיד / Android TV","SparrowTV-android.apk","גרסה 0.11.0 · פתחו את ה־APK ואשרו התקנה · בטלוויזיה: Downloader, USB או adb"],
+const REL="https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/";
+const INSTALL=[["🤖 אנדרואיד / Android TV","SparrowTV-android.apk","גרסה 0.16.0 · פתחו את ה־APK ואשרו התקנה · בטלוויזיה: Downloader, USB או adb"],
 ["🪟 Windows","SparrowTV-0.16.0-win-x64.exe","לחיצה כפולה · מידע נוסף ← הפעל בכל זאת"],
-["🍎 Mac","SparrowTV-0.16.0-mac-arm64.dmg","גררו ל־Applications"],
+["🍎 Mac (Apple Silicon)","SparrowTV-0.16.0-mac-arm64.dmg","גררו ל־Applications"],
 ["🐧 Linux","SparrowTV-0.16.0-linux-x86_64.AppImage","הרשאת הפעלה ולחיצה"],
 ["📺 LG webOS","tv.sparrow.app_0.16.0_all.ipk","דרך Developer Mode"],
 ["📺 סמסונג Tizen","SparrowTV-tizen-project.zip","חתימה ב־Tizen Studio"]];
@@ -2166,9 +2168,9 @@ $("#enterBtn").onclick=enterApp;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
 let swReloaded=false;
 navigator.serviceWorker.addEventListener("controllerchange",()=>{
-if(swReloaded||sessionStorage.getItem("sparrow-sw-reloaded-0114"))return;
-swReloaded=true;sessionStorage.setItem("sparrow-sw-reloaded-0114","1");location.reload()});
-navigator.serviceWorker.register("sw.js?v=0.11.4",{updateViaCache:"none"})
+if(swReloaded||sessionStorage.getItem("sparrow-sw-reloaded-0160"))return;
+swReloaded=true;sessionStorage.setItem("sparrow-sw-reloaded-0160","1");location.reload()});
+navigator.serviceWorker.register("sw.js?v=0.16.0",{updateViaCache:"none"})
 .then(r=>r.update()).catch(()=>{});}
 
 /* split screen 2-4, voice search, screensaver, health + failover */
