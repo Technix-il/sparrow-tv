@@ -2,19 +2,19 @@
 <html lang="he" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Sparrow TV 0.16.0 — נגן מדיה חופשי ונקי, בלי תוכן דמו. טוענים רשימת ערוצים ו־EPG משלכם והם נשמרים במכשיר: ערוצים חיים, סרטים וסדרות מסווגים בנפרד, VOD ישראלי מאוחד, חיפוש אחד, ערכות נושא ושומר מסך.">
+<meta name="description" content="Sparrow TV 0.17.0 — נגן מדיה חופשי ונקי, בלי תוכן מובנה. דפדוף ומדריך שידורים תוך כדי צפייה במיני־נגן, רשימת ערוצים ו־EPG משלכם נשמרים במכשיר, VOD ישראלי מאוחד, חיפוש אחד, אינטרו קצר עם צליל מתחלף, עיצוב פרימיום, ונופי ארץ ישראל בשומר המסך בלבד.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon.png">
 <meta name="theme-color" content="#050816"><title>Sparrow TV — צפייה ללא גבולות</title>
 <script>
 /* one-time purge of stale app-shell caches (old bottom-nav layout) */
-(function(){var V="sparrow-layout-0.16.0-side-always";try{
+(function(){var V="sparrow-layout-0.17.0-side-always";try{
 if(localStorage.getItem(V)==="1"||sessionStorage.getItem(V)==="1")return;
 localStorage.setItem(V,"1");sessionStorage.setItem(V,"1");
 var jobs=[];
 if("serviceWorker" in navigator)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));
 if("caches" in window)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));
 Promise.all(jobs).catch(function(){}).then(function(){
-var u=new URL(location.href);u.searchParams.set("v","0160");location.replace(u.toString())});
+var u=new URL(location.href);u.searchParams.set("v","0170");location.replace(u.toString())});
 }catch(e){}})();
 </script>
 <script>/* apply saved UI scale before first paint (default 85%: less zoomed) */
@@ -38,7 +38,6 @@ body[data-theme="jerusalem"]{--bg:#14100a;--panel:#211a10;--panel2:#2e2415;--pin
 body[data-theme="nature"]{--bg:#04120c;--panel:#0a2117;--panel2:#10301f;--pink:#2ee66b;--purple:#0e7a5f;--cyan:#19d3ff;--grad:linear-gradient(90deg,#2ee66b,#19d3ff,#7b2ff7);--grad2:linear-gradient(135deg,#2ee66b,#0e7a5f 55%,#19d3ff)}
 body[data-theme="neon"]{--bg:#050816;--panel:#0b1026;--panel2:#101736}
 body[data-theme="minimal"]{--bg:#0a0a0c;--panel:#141416;--panel2:#1c1c20;--pink:#fff;--purple:#8e8e93;--cyan:#d1d1d6;--grad:linear-gradient(90deg,#fff,#d1d1d6);--grad2:linear-gradient(135deg,#3a3a3c,#1c1c1e)}
-.hero-photo{transition:opacity 1.2s}
 .ss-cap{position:absolute;inset-inline:0;bottom:24vh;text-align:center;color:#fff;font-size:clamp(20px,3.4vw,36px);font-weight:800;text-shadow:0 4px 30px #000;z-index:2}
 .theme-picks{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 18px}
 .theme-pick{width:118px;height:72px;border-radius:14px;border:2px solid transparent;color:#fff;font-weight:800;text-shadow:0 2px 12px #000;cursor:pointer}
@@ -124,7 +123,7 @@ main{min-width:0;padding:0 34px 90px;position:relative}
 .tile .meta span{color:var(--ink3);font-size:13px}
 .tile .prog{position:absolute;left:12px;right:12px;bottom:6px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);z-index:3}
 .tile .prog i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#ff2e88,#ff7ab8)}
-.tile .demo-tag{position:absolute;bottom:36px;inset-inline-start:12px;z-index:3;font-size:10px;font-weight:900;letter-spacing:1px;color:#ffe27a;border:1px solid rgba(255,226,122,.6);padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.45)}
+
 .dots{display:flex;gap:7px;margin-top:2px}.dots i{width:26px;height:5px;border-radius:5px;background:var(--grad)}
 .dots i+i{width:8px;background:rgba(160,175,255,.35)}
 .hints{display:flex;gap:26px;justify-content:flex-end;color:var(--ink3);font-size:14.5px;margin-top:26px;flex-wrap:wrap}
@@ -229,7 +228,6 @@ border:0;backdrop-filter:blur(2px);padding:34px 26px 26px}
 .clock{text-shadow:0 2px 18px rgba(0,0,0,.8)}
 .icon-btn{background:rgba(10,12,34,.42);border:0;backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
 .hero{border:0;border-radius:0;min-height:96svh;box-shadow:none}
-.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
 .hero-scene{display:none}
 .hero-shade{background:linear-gradient(270deg,rgba(3,4,16,.94) 0%,rgba(3,4,16,.72) 26%,rgba(3,4,16,.18) 55%,transparent 78%),linear-gradient(0deg,#04040e 2%,rgba(4,4,14,.72) 22%,transparent 52%),linear-gradient(180deg,rgba(3,4,16,.55),transparent 30%)}
 .hero-body{padding:0 44px 150px;padding-inline-start:calc(var(--side) + 44px);max-width:1080px}
@@ -255,7 +253,7 @@ border:0;backdrop-filter:blur(2px);padding:34px 26px 26px}
 .tile .art{padding:0}.tile .art img{max-width:72%;max-height:64%}
 .tile .art img.cover{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
 .tile .meta{padding:44px 18px 16px;background:linear-gradient(0deg,rgba(2,3,12,.94),rgba(2,3,12,.45) 55%,transparent)}
-.tile .meta b{font-size:18px}.tile .demo-tag{bottom:auto;top:42px}
+.tile .meta b{font-size:18px}
 .panel{border:0;background:rgba(255,255,255,.045);backdrop-filter:blur(20px);border-radius:28px;margin:120px 44px 0;margin-inline-start:calc(var(--side) + 44px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .card{border:0;background:rgba(255,255,255,.055);border-radius:22px;transition:transform .25s,background .25s}
 .card:hover{transform:translateY(-4px) scale(1.02);background:rgba(255,255,255,.09);box-shadow:0 24px 50px rgba(0,0,0,.5)}
@@ -264,7 +262,7 @@ border:0;backdrop-filter:blur(2px);padding:34px 26px 26px}
 .hints{padding:0 44px;padding-inline-start:calc(var(--side) + 44px)}
 #radioBar{border:0;background:rgba(14,12,42,.72);backdrop-filter:blur(24px) saturate(1.5);border-radius:28px}
 #shelfRow{flex-wrap:wrap}
-#intro{background:linear-gradient(rgba(3,4,16,.55),rgba(3,4,16,.82)),url(assets/hero-stadium.webp) center/cover}
+#intro{background:#040612}
 .chips button{border:0;background:rgba(255,255,255,.09);backdrop-filter:blur(12px)}
 @media (max-width:700px){
 #side{display:none}.topbar{display:none}
@@ -554,6 +552,279 @@ body{background:#0b0b0f!important}
 .btn-watch{background:#fff!important;color:#111!important}
 .btn-watch:hover{box-shadow:0 0 26px rgba(255,46,136,.5)}
 @media(max-width:700px){.tile{flex-basis:58vw}.row.wide .tile{flex-basis:72vw}}
+
+/* v0.17.0 browse-while-watching (yes/HOT style): mini-player + guide overlay.
+   Same #player/video element is only resized by CSS, so playback never restarts. */
+:root{--mini-w:clamp(250px,34vw,470px)}
+#browse{position:fixed;top:0;bottom:0;left:0;right:var(--side);z-index:75;display:none;overflow-y:auto;overflow-x:hidden;
+padding:16px 22px 44px;background:radial-gradient(760px 420px at 0% 0%,rgba(255,46,136,.16),transparent 60%),linear-gradient(180deg,#101018,#0b0b0f 55%)}
+#browse.on{display:block}
+#player.mini{inset:auto;top:14px;left:14px;width:var(--mini-w);height:calc(var(--mini-w)*9/16);z-index:86;
+border-radius:18px;overflow:hidden;border:2px solid rgba(255,255,255,.35);box-shadow:0 24px 70px rgba(0,0,0,.75),0 0 0 1px rgba(255,46,136,.35)}
+#player.mini .pbar,#player.mini .zap-btn,#player.mini #playerOpts,#player.mini #playerInfo,#player.mini #playerMenu{display:none!important}
+#miniBar{display:none}
+#player.mini #miniBar{display:flex;position:absolute;left:0;right:0;bottom:0;z-index:9;align-items:center;gap:9px;
+padding:26px 12px 10px;background:linear-gradient(0deg,rgba(0,0,0,.88) 55%,transparent)}
+#miniLogo{width:40px;height:40px;object-fit:contain;border-radius:9px;background:rgba(255,255,255,.1);flex:none}
+#miniTexts{flex:1;min-width:0}#miniTexts b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+#miniTexts span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfd6ff;font-size:12.5px;font-weight:700}
+#miniBar button{flex:none;min-height:42px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);
+border:1.5px solid rgba(255,255,255,.4);color:#fff;font-weight:900;font-size:14px}
+#miniBar button:focus,#browse button:focus-visible,#browse input:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px rgba(255,46,136,.7)}
+#player.mini #zapOverlay{top:8px;max-width:92%;padding:8px 16px;border-radius:14px}
+#player.mini #zapOverlay b{font-size:19px}#player.mini #zapOverlay span{font-size:12.5px}
+#zapOverlay .zap-logo{width:54px;height:54px;object-fit:contain;margin:0 auto 4px;display:block}
+#zapOverlay .zap-prog{height:6px;border-radius:99px;background:rgba(255,255,255,.2);margin-top:10px;overflow:hidden}
+#zapOverlay .zap-prog i{display:block;height:100%;background:linear-gradient(90deg,#19d3ff,#ff2e88)}
+.browse-top{min-height:calc(var(--mini-w)*9/16);margin-left:calc(var(--mini-w) + 24px);display:flex;flex-direction:column;gap:8px}
+.browse-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.browse-head h3{margin:0;font-size:26px}.browse-head .sp{flex:1}
+.browse-search{display:flex;gap:10px;align-items:center}.browse-search input{flex:1;margin:0}
+.focus-card{background:rgba(255,255,255,.05);border:1px solid #2b2b36;border-radius:16px;padding:14px 16px}
+.focus-card .fc-head{display:flex;gap:14px;align-items:center}
+.focus-card .fc-logo{width:76px;height:56px;object-fit:contain;border-radius:10px;background:rgba(255,255,255,.08);flex:none}
+.focus-card .fc-ini{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff;
+background:linear-gradient(135deg,#e50914,#7b2ff7 55%,#19d3ff);flex:none}
+.focus-card h4{margin:0;font-size:21px}.focus-card .fc-now{font-weight:800;margin-top:2px}
+.focus-card .fc-next{color:#b9b9c6;font-size:14px}
+.fc-prog{height:7px;border-radius:99px;background:rgba(255,255,255,.16);margin:10px 0 4px;overflow:hidden}
+.fc-prog i{display:block;height:100%;background:linear-gradient(90deg,#19d3ff,#ff2e88)}
+.fc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fc-actions button,.browse-head button{border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:800;background:rgba(255,255,255,.07);color:#fff}
+.fc-actions button.on{border-color:var(--gold);color:var(--gold)}
+.fc-actions .primary{background:linear-gradient(90deg,#ff2e88,#7b2ff7);border-color:transparent}
+.browse-cats{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}
+.browse-cats button{border:1.5px solid #343442;border-radius:999px;padding:9px 18px;font-weight:800;background:rgba(255,255,255,.05);color:#e8e8f0}
+.browse-cats button.on{background:linear-gradient(90deg,#ff2e88,#7b2ff7);border-color:transparent;color:#fff}
+.browse-note{color:#9a9aa8;font-size:13.5px;margin:4px 0 10px}
+.browse-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.browse-row{display:flex;gap:12px;align-items:center;text-align:start;width:100%;padding:10px 14px;border-radius:14px;
+background:#15151d;border:1px solid #26262f;color:#fff}
+.browse-row:hover,.browse-row:focus-visible{border-color:#ff2e88;box-shadow:0 0 0 2px #fff,0 10px 28px rgba(0,0,0,.55)}
+.browse-row.playing{border-color:#19d3ff;background:linear-gradient(90deg,rgba(25,211,255,.16),#15151d)}
+.browse-row .br-num{font-weight:900;color:#9a9aa8;min-width:34px;text-align:center}
+.browse-row .br-logo{width:64px;height:46px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,.07);flex:none}
+.browse-row .br-ini{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;flex:none;
+background:linear-gradient(135deg,#e50914,#7b2ff7 55%,#19d3ff)}
+.browse-row .br-main{flex:1;min-width:0}
+.browse-row .br-main b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+.browse-row .br-now{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfd6ff;font-size:13.5px;font-weight:700}
+.browse-row .br-next{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#8b8b96;font-size:12.5px}
+.browse-row .br-prog{height:5px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:6px;overflow:hidden}
+.browse-row .br-prog i{display:block;height:100%;background:linear-gradient(90deg,#19d3ff,#ff2e88)}
+.browse-row .br-fav{font-size:19px;flex:none}
+.browse-row .br-live{flex:none;background:#e50914;color:#fff;font-size:11px;font-weight:900;border-radius:6px;padding:3px 8px}
+.focus-timeline{margin-top:14px}
+.focus-timeline .ft-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.focus-timeline .ft-head b{font-size:16px}.focus-timeline .ft-head .sp{flex:1}
+.ft-wrap{overflow-x:auto;overflow-y:hidden;border:1px solid #2b2b36;border-radius:14px;background:rgba(10,10,16,.65);direction:ltr;margin-top:8px}
+.ft-track{position:relative;height:74px}
+.ft-axis span{position:absolute;top:4px;transform:translateX(-50%);font-size:11.5px;color:#8b8b96;white-space:nowrap}
+.ft-prog{position:absolute;top:24px;height:42px;overflow:hidden;text-align:right;direction:rtl;border:1px solid rgba(255,255,255,.16);
+border-radius:10px;background:linear-gradient(135deg,rgba(123,47,247,.55),rgba(25,211,255,.28));color:#fff;padding:4px 8px;cursor:pointer;font:inherit}
+.ft-prog b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft-prog span{font-size:11px;opacity:.85}
+.ft-prog.now{background:linear-gradient(135deg,#ff2e88,#7b2ff7)}
+.ft-prog.past{opacity:.45}.ft-prog.sel{outline:3px solid #fff;outline-offset:1px}
+.ft-nowline{position:absolute;top:0;bottom:0;width:3px;background:#ff2e88;z-index:2;pointer-events:none;box-shadow:0 0 12px #ff2e88}
+#browseGuide{margin-top:14px}
+#browse.guide-mode #browseListWrap{display:none}
+#browse:not(.guide-mode) #browseGuideWrap{display:none}
+body.tv-perf #browse{background:#0b0b0f}
+body.tv-perf .browse-row,body.tv-perf .focus-card{box-shadow:none}
+@media(max-width:900px){:root{--mini-w:clamp(210px,42vw,340px)}
+.browse-top{margin-left:0;padding-top:calc(var(--mini-w)*9/16 + 12px);min-height:0}
+.browse-grid{grid-template-columns:1fr}}
+@media(max-width:700px){#browse{padding:12px 12px 36px}
+#miniTexts span{display:none}#miniBar button{padding:7px 10px;font-size:13px;min-height:38px}
+#miniLogo{width:32px;height:32px}.browse-head h3{font-size:21px}
+.focus-card .fc-logo{width:58px;height:44px}}
+
+/* v0.17.0 short logo intro + Israel landscape themes */
+body[data-theme="israel-jerusalem"]{--bg:#14100a;--panel:#211a10;--panel2:#2e2415;--pink:#e8a33d;--purple:#8a5a2b;--cyan:#7dd7ff;--grad:linear-gradient(90deg,#e8a33d,#ffd27a,#7dd7ff);--grad2:linear-gradient(135deg,#e8a33d,#8a5a2b 55%,#3d5a80)}
+body[data-theme="israel-galilee"]{--bg:#04120c;--panel:#0a2117;--panel2:#10301f;--pink:#2ee66b;--purple:#0e7a5f;--cyan:#19d3ff;--grad:linear-gradient(90deg,#2ee66b,#19d3ff,#7b2ff7);--grad2:linear-gradient(135deg,#2ee66b,#0e7a5f 55%,#19d3ff)}
+body[data-theme="israel-dead-sea"]{--bg:#160d08;--panel:#241610;--panel2:#332016;--pink:#ff8a3d;--purple:#b45309;--cyan:#67e8f9;--grad:linear-gradient(90deg,#ff8a3d,#ffc93d,#67e8f9);--grad2:linear-gradient(135deg,#ff8a3d,#92400e 55%,#155e75)}
+body[data-theme="israel-carmel-coast"]{--bg:#04101e;--panel:#0a1d33;--panel2:#102a47;--pink:#19d3ff;--purple:#2563eb;--cyan:#2ee66b;--grad:linear-gradient(90deg,#19d3ff,#2ee66b,#ffc93d);--grad2:linear-gradient(135deg,#0284c7,#0e7a5f 55%,#f59e0b)}
+.theme-pick{width:150px;height:88px;padding:0;overflow:hidden;position:relative;background-size:cover!important;background-position:center!important}
+.theme-pick span{position:absolute;inset-inline:0;bottom:0;padding:20px 8px 8px;background:linear-gradient(transparent,rgba(0,0,0,.82));display:block}
+.theme-pick:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sound-picks{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
+.sound-picks button{border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:800;background:rgba(255,255,255,.06);color:#fff}
+.sound-picks button:hover,.sound-picks button:focus-visible{border-color:#fff;box-shadow:var(--glow)}
+#intro{overflow:hidden;background:#040612}
+.intro-shade{position:absolute;inset:0;background:radial-gradient(760px 460px at 50% 42%,rgba(4,6,18,.08),rgba(4,6,18,.62) 72%),linear-gradient(180deg,rgba(4,6,18,.28),rgba(4,6,18,.78))}
+.intro-shade::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.20) 49%,rgba(25,211,255,.28) 52%,rgba(255,46,136,.24) 55%,transparent 63%);transform:translateX(55%);animation:introSweep 1.7s .45s ease-out both}
+.intro-particles{position:absolute;inset:0;pointer-events:none}
+.intro-particles i{position:absolute;bottom:-3vh;border-radius:50%;background:radial-gradient(circle,#fff,rgba(25,211,255,.75) 45%,transparent 72%);opacity:0;animation:introParticle 2.7s ease-out both}
+.intro-particles i:nth-child(3n){background:radial-gradient(circle,#fff,rgba(255,46,136,.8) 45%,transparent 72%)}
+.intro-particles i:nth-child(4n){background:radial-gradient(circle,#fff,rgba(255,201,61,.85) 45%,transparent 72%)}
+.intro-core{position:relative;z-index:2;padding:24px}
+#intro .intro-bird{width:clamp(118px,22vw,178px);height:auto;animation:introBird 1.55s cubic-bezier(.2,.85,.25,1) both;filter:drop-shadow(0 18px 42px rgba(0,0,0,.65)) drop-shadow(0 0 30px rgba(255,46,136,.55))}
+#intro h1{text-shadow:0 6px 38px rgba(0,0,0,.85);animation:introWord 1.15s .55s cubic-bezier(.2,.85,.25,1) both}
+#intro p{text-shadow:0 3px 20px #000;animation:introFade .8s 1.05s ease-out both}
+#intro .intro-btns{animation:introFade .7s 1.25s ease-out both}
+#intro .intro-skip{font-size:14px!important;margin-top:16px!important;opacity:.88}
+#soundBtn:focus{outline:4px solid #fff;outline-offset:3px}
+@keyframes introZoom{from{transform:scale(1.10)}to{transform:scale(1.015)}}
+@keyframes introSweep{from{transform:translateX(55%)}to{transform:translateX(-55%)}}
+@keyframes introBird{0%{opacity:0;transform:translate(34vw,16vh) scale(.35) rotate(-14deg)}55%{opacity:1;transform:translate(-2vw,-2vh) scale(1.08) rotate(3deg)}78%{transform:translate(0,1vh) scale(.97)}100%{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes introWord{from{opacity:0;transform:translateY(34px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes introFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes introParticle{0%{opacity:0;transform:translateY(0) scale(.5)}18%{opacity:.95}100%{opacity:0;transform:translateY(-88vh) translateX(4vw) scale(1.35)}}
+body.tv-perf #intro body.tv-perf #intro .intro-shade::after{animation-duration:1.7s!important}
+body.tv-perf #intro .intro-bird{animation-duration:1.55s!important;filter:drop-shadow(0 10px 24px rgba(0,0,0,.65))}
+body.tv-perf #intro h1{animation-duration:1.15s!important}
+body.tv-perf #intro p,body.tv-perf #intro .intro-btns{animation-duration:.8s!important}
+body.tv-perf .intro-particles i{animation-duration:2.7s!important}
+@media (prefers-reduced-motion:reduce){.intro-aurora,.intro-shade::after,.intro-particles i,#intro .intro-bird,#intro h1,#intro p,#intro .intro-btns{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* ===== v0.17.0 PREMIUM design system =====
+   Deep cinematic dark + sparrow aurora light. No photo backgrounds in UI:
+   Israel landscapes appear ONLY in the screensaver. */
+:root{--bg:#04040e;--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.07);
+--line:rgba(255,255,255,.10);--ink:#fff;--ink2:#d6dbff;--ink3:#9aa3cf;
+--r-lg:26px;--r-md:18px;--r-sm:13px;
+--shadow-lg:0 34px 90px rgba(0,0,0,.62);--shadow-md:0 20px 52px rgba(0,0,0,.5);
+--glass:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.05);
+--a1:rgba(255,46,136,.20);--a2:rgba(123,47,247,.22);--a3:rgba(25,211,255,.15);--a4:rgba(255,201,61,.08);
+--glow:0 0 0 2px #fff,0 0 0 5px rgba(255,46,136,.75),0 0 38px rgba(255,46,136,.45),0 0 70px rgba(25,211,255,.25)}
+body[data-theme="cinema"]{--pink:#ff2e4d;--purple:#8f0f1d;--cyan:#ffc93d;--a1:rgba(229,9,20,.22);--a2:rgba(122,12,20,.30);--a3:rgba(255,201,61,.13);--grad:linear-gradient(90deg,#e50914,#ff7a45,#ffc93d);--grad2:linear-gradient(135deg,#e50914,#7a0c14 55%,#ffc93d)}
+body[data-theme="royal"]{--pink:#c026d3;--purple:#7b2ff7;--cyan:#ff2e88;--a1:rgba(192,38,211,.22);--a2:rgba(123,47,247,.30);--a3:rgba(255,46,136,.14);--grad:linear-gradient(90deg,#7b2ff7,#c026d3,#ff2e88);--grad2:linear-gradient(135deg,#2a0a4a,#7b2ff7 60%,#ff2e88)}
+body[data-theme="ocean"]{--pink:#0ea5e9;--purple:#2563eb;--cyan:#2ee66b;--a1:rgba(14,165,233,.20);--a2:rgba(37,99,235,.26);--a3:rgba(46,230,107,.12);--grad:linear-gradient(90deg,#0ea5e9,#2563eb,#2ee66b);--grad2:linear-gradient(135deg,#04101e,#0ea5e9 60%,#2ee66b)}
+body[data-theme="gold"]{--pink:#e8a33d;--purple:#b45309;--cyan:#ffc93d;--a1:rgba(232,163,61,.18);--a2:rgba(180,83,9,.26);--a3:rgba(255,201,61,.14);--grad:linear-gradient(90deg,#b45309,#e8a33d,#ffc93d);--grad2:linear-gradient(135deg,#1a1206,#b45309 55%,#ffc93d)}
+body[data-theme="minimal"]{--pink:#fff;--purple:#8e8e93;--cyan:#d1d1d6;--a1:rgba(255,255,255,.07);--a2:rgba(255,255,255,.05);--a3:rgba(255,255,255,.04);--a4:transparent;--grad:linear-gradient(90deg,#fff,#d1d1d6);--grad2:linear-gradient(135deg,#3a3a3c,#1c1c1e)}
+body{background:#04040e;letter-spacing:.1px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background:
+radial-gradient(1000px 560px at 88% -12%,var(--a1),transparent 62%),
+radial-gradient(900px 640px at -8% 108%,var(--a3),transparent 62%),
+radial-gradient(820px 560px at 46% 38%,var(--a2),transparent 68%),
+radial-gradient(560px 380px at 72% 88%,var(--a4),transparent 65%),
+linear-gradient(180deg,#050514,#03030c 55%,#04040e)}
+body.oled{background:#000}body.oled::before{opacity:.35}
+::selection{background:var(--pink);color:#fff}
+:focus-visible{outline:none;box-shadow:var(--glow);border-radius:var(--r-sm)}
+button{transition:transform .18s cubic-bezier(.2,.8,.25,1),background .18s,box-shadow .18s,border-color .18s}
+/* intro: premium gradient stage, logo animation, no photo */
+#intro{background:radial-gradient(900px 540px at 50% 34%,var(--a2),transparent 66%),radial-gradient(700px 460px at 82% 92%,var(--a1),transparent 62%),radial-gradient(640px 420px at 12% 88%,var(--a3),transparent 62%),#03030c}
+.intro-aurora{position:absolute;inset:-20%;pointer-events:none;opacity:.9;
+background:conic-gradient(from 210deg at 50% 42%,transparent 0deg,var(--a1) 55deg,transparent 120deg,var(--a3) 190deg,transparent 255deg,var(--a2) 320deg,transparent 360deg);
+filter:blur(46px);animation:introAurora 3.4s ease-out both}
+@keyframes introAurora{from{transform:rotate(-9deg) scale(1.12);opacity:0}to{transform:rotate(0) scale(1);opacity:.9}}
+.intro-shade{background:radial-gradient(760px 460px at 50% 42%,transparent,rgba(3,3,12,.55) 78%)}
+#intro .intro-bird{filter:drop-shadow(0 22px 46px rgba(0,0,0,.7)) drop-shadow(0 0 36px rgba(255,46,136,.5))}
+#intro h1{letter-spacing:-1px}
+.btn-pink{background:var(--grad);box-shadow:0 14px 40px rgba(255,46,136,.42),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-pink:hover,.btn-watch:hover{transform:translateY(-2px) scale(1.03)}
+.btn-ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);box-shadow:var(--glass)}
+.btn-ghost:hover{background:rgba(255,255,255,.13)}
+/* sidebar: floating glass rail */
+#side{background:linear-gradient(270deg,rgba(5,6,20,.88),rgba(5,6,20,.52) 66%,transparent);backdrop-filter:blur(18px) saturate(1.25)}
+.logo .name{letter-spacing:-.4px}.logo .tag{color:var(--ink3)}
+.menu button{border-radius:999px;color:var(--ink2);font-weight:600}
+.menu button:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateX(-3px)}
+.menu button.on{background:var(--grad);color:#fff;font-weight:800;box-shadow:0 12px 36px rgba(255,46,136,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.side-profile{background:rgba(255,255,255,.055);box-shadow:var(--glass);backdrop-filter:blur(16px);border-radius:20px}
+.avatar{box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 22px rgba(123,47,247,.45);border-color:rgba(255,255,255,.65)}
+/* topbar + search */
+.topbar .clock b{letter-spacing:-.4px}
+.icon-btn{background:rgba(255,255,255,.07);box-shadow:var(--glass);backdrop-filter:blur(14px)}
+.icon-btn:hover{border-color:transparent;box-shadow:var(--glow)}
+input[type=text],input[type=url],input[type=password],input[type=search],select{
+background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.13)!important;
+border-radius:16px!important;color:#fff;box-shadow:var(--glass);backdrop-filter:blur(12px)}
+input:focus,select:focus{outline:none;border-color:rgba(255,255,255,.55)!important;box-shadow:var(--glow)}
+input::placeholder{color:var(--ink3)}
+.voice-row input{font-size:18px;padding:16px 22px;border-radius:999px!important}
+.chip-btn,.remind{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);box-shadow:var(--glass)}
+.chip-btn.on,.chips button.on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 10px 30px rgba(255,46,136,.4)}
+/* hero: aurora stage, live preview video above it */
+.hero{background:#050514}
+.hero-aurora{position:absolute;inset:-14%;pointer-events:none;
+background:
+radial-gradient(760px 420px at 80% 12%,var(--a1),transparent 64%),
+radial-gradient(680px 460px at 18% 6%,var(--a3),transparent 64%),
+radial-gradient(900px 560px at 52% 42%,var(--a2),transparent 70%),
+radial-gradient(520px 340px at 68% 92%,var(--a4),transparent 66%),
+linear-gradient(180deg,#07071c,#0a0a2a 48%,#04040e);
+filter:blur(6px);animation:heroDrift 16s ease-in-out infinite alternate}
+@keyframes heroDrift{from{transform:scale(1) translateY(0)}to{transform:scale(1.06) translateY(-1.6%)}}
+.hero-aurora::after{content:"";position:absolute;inset:0;opacity:.5;
+background-image:radial-gradient(rgba(255,255,255,.8) 1px,transparent 1.5px),radial-gradient(rgba(255,180,220,.7) 1px,transparent 1.5px);
+background-size:52px 38px,74px 54px;background-position:0 0,26px 18px;
+mask-image:linear-gradient(180deg,#000 40%,transparent 78%)}
+.hero-shade{background:linear-gradient(270deg,rgba(3,3,12,.92) 0%,rgba(3,3,12,.62) 34%,rgba(3,3,12,.12) 62%,transparent 82%),linear-gradient(0deg,#04040e 2%,rgba(4,4,14,.66) 24%,transparent 54%)}
+.hero h2{letter-spacing:-.8px;text-shadow:0 10px 44px rgba(0,0,0,.75)}
+.hero-kicker{color:#bfe9ff;letter-spacing:.4px}
+.btn-watch{background:var(--grad);box-shadow:0 16px 44px rgba(255,46,136,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-add{background:rgba(255,255,255,.09);box-shadow:var(--glass);backdrop-filter:blur(16px)}
+.hero-prog .fill{background:var(--grad)}
+/* shelves + logo tiles */
+.shelf-head h3{letter-spacing:-.3px}
+.shelf-head h3::before{background:var(--grad);border-radius:99px}
+.tile{border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03) 55%,rgba(0,0,0,.28));
+box-shadow:var(--shadow-md),var(--glass)}
+.tile:hover,.tile:focus-visible{transform:scale(1.07) translateY(-6px);box-shadow:0 34px 78px rgba(0,0,0,.68),var(--glow)}
+.tile .art img{max-width:76%;max-height:68%}
+.tile .meta{background:linear-gradient(0deg,rgba(2,2,10,.94),rgba(2,2,10,.42) 58%,transparent)}
+.tile .prog i{background:var(--grad)}
+.live-badge{background:linear-gradient(90deg,#ff1744,#ff2e88);box-shadow:0 8px 24px rgba(255,23,68,.5)}
+/* panels, cards, settings, sources, VOD/services */
+.panel{background:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.028) 55%,rgba(0,0,0,.22));
+border-radius:var(--r-lg);box-shadow:var(--shadow-lg),var(--glass);backdrop-filter:blur(20px) saturate(1.2)}
+.panel h3{letter-spacing:-.3px}.panel h4{font-size:19px;letter-spacing:-.2px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
+border-radius:22px;box-shadow:var(--shadow-md),var(--glass)}
+.card:hover{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.045));transform:translateY(-4px) scale(1.02)}
+.switch{border-bottom:1px solid rgba(255,255,255,.07)}
+.switch input{accent-color:var(--pink)}
+.theme-pick{width:150px;height:84px;border-radius:18px;box-shadow:var(--shadow-md),var(--glass)}
+.theme-pick span{background:linear-gradient(transparent,rgba(0,0,0,.72));font-size:15px}
+.theme-pick.on{border-color:#fff;box-shadow:var(--glow)}
+.sound-picks button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);box-shadow:var(--glass)}
+.empty-state{background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border-radius:var(--r-lg);box-shadow:var(--shadow-md),var(--glass)}
+/* profiles */
+.profile{background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border-radius:24px;box-shadow:var(--shadow-md),var(--glass)}
+.profile:hover,.profile.sel{box-shadow:var(--shadow-lg),var(--glow)}
+#profileEditor{background:rgba(255,255,255,.05);box-shadow:var(--glass);border-radius:24px}
+.editor-preview{box-shadow:var(--shadow-md)}
+.pick.sel{box-shadow:var(--glow)}
+/* browse while watching + mini player + guide */
+#browse{background:radial-gradient(900px 540px at 86% -10%,var(--a1),transparent 62%),radial-gradient(820px 560px at 8% 108%,var(--a3),transparent 62%),rgba(4,4,14,.96);backdrop-filter:blur(22px) saturate(1.2)}
+#player.mini{border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg),0 0 0 1.5px rgba(255,255,255,.35),0 0 44px rgba(255,46,136,.35)}
+.browse-row,.focus-card,#browseGuide,.guide-row{border-color:rgba(255,255,255,.08)}
+.focus-card{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border-radius:22px;box-shadow:var(--shadow-md),var(--glass)}
+.browse-row{background:rgba(255,255,255,.035);border-radius:16px}
+.browse-row:hover,.browse-row:focus-visible{background:rgba(255,255,255,.09);box-shadow:var(--glow)}
+#browse .prog i,.browse-row .prog i{background:var(--grad)}
+/* player, zapping, options, toast, radio */
+#player .pbar{background:linear-gradient(180deg,rgba(2,2,10,.82),transparent)}
+.zap-btn{background:rgba(10,10,28,.66);border:1.5px solid rgba(255,255,255,.4);backdrop-filter:blur(14px);box-shadow:var(--shadow-md)}
+#zapOverlay{background:rgba(6,6,22,.86);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(20px);border-radius:24px;box-shadow:var(--shadow-lg),var(--glass)}
+#zapOverlay .zap-prog i{background:var(--grad)}
+#playerOpts,#playerInfo,#playerMenu{background:rgba(6,6,22,.88)!important;border:1px solid rgba(255,255,255,.16)!important;backdrop-filter:blur(20px);border-radius:22px!important;box-shadow:var(--shadow-lg)}
+#toast{background:rgba(10,10,30,.92);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(18px);box-shadow:var(--shadow-lg),0 0 34px rgba(255,46,136,.35)}
+#radioBar{background:linear-gradient(90deg,rgba(18,8,44,.94),rgba(6,10,36,.94));border:1px solid rgba(255,255,255,.18);box-shadow:var(--shadow-lg),var(--glass)}
+/* screensaver: the ONLY place Israel landscapes appear */
+#screensaver{background:#000}
+.ss-cap{text-shadow:0 6px 36px rgba(0,0,0,.9)}
+/* TV performance: light, no heavy blur */
+body.tv-perf::before{opacity:.7}
+body.tv-perf #side,body.tv-perf .panel,body.tv-perf #browse,body.tv-perf .btn-ghost,
+body.tv-perf .icon-btn,body.tv-perf input,body.tv-perf select,body.tv-perf #zapOverlay,
+body.tv-perf #playerOpts,body.tv-perf #toast{backdrop-filter:none!important}
+body.tv-perf .hero-aurora{animation:none;filter:none}
+body.tv-perf .intro-aurora{filter:blur(22px)}
+body.tv-perf .tile,body.tv-perf .card,body.tv-perf .panel{box-shadow:0 14px 36px rgba(0,0,0,.55)}
+@media(max-width:700px){
+.hero{border-radius:24px;box-shadow:var(--shadow-md)}
+.hero-aurora{inset:-8%}
+.panel{border-radius:22px}
+.theme-pick{width:calc(50% - 8px);height:76px}
+#player.mini{border-radius:16px}
+}
+@media (prefers-reduced-motion:reduce){.hero-aurora,.intro-aurora{animation:none!important}}
+@media(max-width:700px){#side{background:linear-gradient(180deg,rgba(5,6,20,.97),rgba(4,4,14,.98))!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="birdGrad" x1="0" y1="1" x2="1" y2="0">
@@ -567,15 +838,18 @@ body{background:#0b0b0f!important}
 <path d="M18 96c14 4 30 2 44-6-12 12-30 16-44 6Z" fill="url(#birdGrad)" opacity=".8"/>
 </symbol></svg>
 
-<div id="intro">
- <div>
+<div id="intro" role="dialog" aria-label="Sparrow TV">
+ <div class="intro-aurora" aria-hidden="true"></div>
+ <div class="intro-shade"></div><div class="intro-particles" id="introParticles" aria-hidden="true"></div>
+ <div class="intro-core">
   <svg class="intro-bird"><use href="#sparrow"/></svg>
   <h1>Sparrow <span class="tv">TV</span></h1>
-  <p>צפייה ללא גבולות · נגן נקי, התוכן שלכם · גרסה 0.16.0</p>
+  <p>צפייה ללא גבולות · נגן נקי, התוכן שלכם · גרסה 0.17.0</p>
   <div class="intro-btns">
    <button class="btn-pink" id="enterBtn" autofocus>כניסה לאפליקציה ⏎</button>
-   <button class="btn-ghost" id="soundBtn">🔊 הפעל סאונד</button>
+   <button class="btn-ghost" id="soundBtn">🔊 צליל אינטרו</button>
   </div>
+  <p class="intro-skip">כל לחיצה בשלט, במקלדת או במגע מדלגת מיד לאפליקציה</p>
  </div>
 </div>
 
@@ -641,14 +915,14 @@ body{background:#0b0b0f!important}
   <!-- HOME -->
   <section class="view on" id="view-home">
    <div class="hero" id="hero">
-    <img class="hero-photo" src="assets/hero-stadium.webp" alt="" fetchpriority="high"><div class="hero-scene"></div>
+    <div class="hero-aurora" aria-hidden="true"></div>
     <video id="heroVideo" muted playsinline></video>
     <div class="hero-shade"></div>
     <div class="hero-body">
      <div class="hero-kicker">ערוץ מומלץ</div>
      <div class="hero-chan"><span class="live-badge" id="heroBadge">LIVE · שידור חי</span><span id="heroChan">Sparrow TV</span></div>
      <h2 id="heroTitle">טענו את הרשימה שלכם</h2>
-     <p class="hero-sub" id="heroSub">שידור חי · אצטדיון מלא · פרשנות בעברית</p>
+     <p class="hero-sub" id="heroSub">שידור חי · סרטים וסדרות · התוכן שלכם</p>
      <p class="hero-desc" id="heroDesc">טענו רשימה משלכם והערוץ שבפוקוס יתנגן כאן בתצוגה מקדימה חיה, עם לוגו, לוח שידורים ומועדפים.</p>
      <div class="hero-actions">
       <button class="btn-watch" id="heroWatch">▶ צפה עכשיו</button>
@@ -719,7 +993,7 @@ body{background:#0b0b0f!important}
   <section class="view" id="view-guide">
    <div class="panel"><h3>🗓 מדריך שידורים</h3>
     <p>ציר זמן לפי שעות: גללו ימינה־שמאלה, הקו הוורוד הוא עכשיו. לחצו על תוכנית לתזכורת, הקלטה או צפייה. ה־EPG והרשימה נשמרים במכשיר אחרי טעינה אחת.</p>
-    <div class="epg-tools"><button class="chip-btn" id="epgNowBtn">⌖ חזרה לעכשיו</button><span id="epgRange"></span></div>
+    <div class="epg-tools"><button class="chip-btn" id="epgNowBtn">⌖ חזרה לעכשיו</button><select id="guideCat" aria-label="סינון מדריך לפי קטגוריה" style="background:#070d28;border:1.5px solid var(--line);border-radius:12px;color:#fff;padding:10px 14px;font:inherit"></select><span id="epgRange"></span></div>
     <div id="guideList"></div><div id="epgDetail"></div>
    </div>
   </section>
@@ -838,8 +1112,8 @@ body{background:#0b0b0f!important}
   </section>
 
   <section class="view" id="view-install">
-   <div class="panel"><h3>⬇ התקנה — גרסה 0.16.0</h3>
-    <p>מתקינים פעם אחת על כל מכשיר: אנדרואיד ו־Android TV (כולל MiBox), Windows, Mac, Linux, LG webOS, Samsung Tizen, ובאייפון/אייפד דרך הדפדפן. אחר כך מתעדכנים מתוך האפליקציה, בלי להתקין מחדש. כל ההורדות כאן הן מגרסה 0.16.0.</p>
+   <div class="panel"><h3>⬇ התקנה — גרסה 0.17.0</h3>
+    <p>מתקינים פעם אחת על כל מכשיר: אנדרואיד ו־Android TV (כולל MiBox), Windows, Mac, Linux, LG webOS, Samsung Tizen, ובאייפון/אייפד דרך הדפדפן. אחר כך מתעדכנים מתוך האפליקציה, בלי להתקין מחדש. כל ההורדות כאן הן מגרסה 0.17.0.</p>
     <div class="grid" id="installGrid"></div>
     <p>במק: אם מופיע “damaged”, הריצו ב־Terminal: <code dir="ltr">xattr -cr "/Applications/Sparrow TV.app"</code></p>
    </div>
@@ -847,14 +1121,16 @@ body{background:#0b0b0f!important}
 
   <section class="view" id="view-update">
    <div class="panel"><h3>↻ עדכון מהריפו</h3>
-    <p>הגרסה הנוכחית: <b id="curVer">0.16.0</b></p>
-    <h4>מה חדש ב־0.16.0</h4>
+    <p>הגרסה הנוכחית: <b id="curVer">0.17.0</b></p>
+    <h4>מה חדש ב־0.17.0</h4>
     <ul>
-     <li>🎨 <b>עיצוב מנצח</b> — צבעוניות הדרור עם ניווט ברור בסגנון נטפליקס: תפריט ימין קבוע, חיפוש גדול, מדפים נפרדים (ישראל, חדשות, ילדים, ספורט, סרטים, סדרות, עולם) ואריחי לוגו גדולים עם מה שמשודר עכשיו.</li>
-     <li>🧭 <b>ניווט דו־צדדי</b> — מהתפריט הימני חץ שמאלה נכנס לתוכן, ובתוכן חץ ימינה חוזר לתפריט. בחירת קטגוריה פותחת אותה ומעבירה פוקוס לפריט הראשון.</li>
-     <li>🚫 <b>בלי דמו</b> — כל תוכן ותוויות ה־DEMO הוסרו. רשימת הערוצים וה־EPG שטענתם נשמרים במכשיר ומופיעים בכל פתיחה.</li>
-     <li>🇮🇱 <b>VOD ישראלי מאוחד וחיפוש אחד</b> — כאן, mako/קשת 12, רשת 13 וערוץ 14 במסך אחד (קישורים רשמיים), וחיפוש אחד לערוצים חיים, סרטים, סדרות ורדיו.</li>
-     <li>🖼 <b>ערכות נושא ושומר מסך</b> — קולנוע, ירושלים, טבע, ניאון ומינימלי, רקעים מתחלפים ושומר מסך מתמונות הרשימה שלכם עם שעון.</li>
+     <li>📺 <b>דפדוף תוך כדי צפייה</b> — כמו ב־yes/HOT: כפתור מדריך, מקש Guide/G או חזרה מהנגן מקטינים את הערוץ למיני־נגן בפינה בלי לעצור אותו, ומדפדפים בקטגוריות, מועדפים, אחרונים וחיפוש. OK עובר לערוץ במסך מלא, חזרה חוזרת לערוץ שמתנגן בלי ריסטרט.</li>
+     <li>🗓 <b>ציר זמן לערוץ שבפוקוס ומדריך מלא</b> — תוכניות השעות הקרובות עם קו עכשיו, פרטים, תזכורת, הקלטה ומועדף; המדריך המלא נפתח מעל המיני־נגן עם סינון קטגוריה וחזרה לעכשיו.</li>
+     <li>🔢 <b>זפינג משופר</b> — באנר עם מספר, לוגו, עכשיו/הבא, שעות ופס התקדמות; מעבר במספר ערוץ מלא, וערוץ קודם בלחיצה אחת (L).</li>
+     <li>🕊️ <b>אינטרו קצר וצליל מתחלף</b> — הלוגו עף פנימה על רקע פרימיום כהה עם אור צבעוני, עם אחד מארבעה צלילים מקוריים שמתחלפים בכל הפעלה (או בחירה קבועה/כבוי בהגדרות, עם האזנה מוקדמת), ואז נכנסים ישר לאפליקציה. כל לחיצה מדלגת.</li>
+     <li>✨ <b>עיצוב פרימיום בכל הממשק</b> — רקע כהה קולנועי עם אור צבעוני עדין, זכוכית, צללים ופוקוס אלגנטי בכל מסך. ערכות הנושא הן צבעים בלבד: אורורה, קולנוע, סגול מלכותי, אוקיינוס, זהב ומינימלי.</li>
+     <li>🇮🇱 <b>נופי ארץ ישראל — בשומר המסך בלבד</b> — ירושלים, גליל וכנרת, ים המלח והנגב, כרמל וחוף הים מופיעים רק בשומר המסך, יחד עם פוסטרים ולוגואים מהרשימה שלכם, כיתוב ושעון.</li>
+     <li>🎨 <b>מהגרסה הקודמת</b> — עיצוב מנצח, ניווט דו־צדדי, בלי תוכן מובנה, VOD ישראלי מאוחד, ערכות נושא ושומר מסך.</li>
     </ul>
     <p>גרסה חדשה יוצאת פעם בחודש עם תיקוני באגים ושדרוגים.</p>
     <div class="form-row"><button class="btn-pink" id="checkUpdateBtn">בדוק עדכון</button></div>
@@ -873,10 +1149,27 @@ body{background:#0b0b0f!important}
      <output id="uiScaleVal" for="setUiScale">85%</output>
      <button type="button" class="chip-btn" id="uiScaleReset">איפוס ל־85%</button>
      <span style="color:var(--ink3);font-weight:600">קטן יותר = יותר ערוצים בשורה. נשמר במכשיר, לטלפון ולטלוויזיה.</span></div>
-    <h4 style="margin-top:28px">🎨 ערכת נושא ורקע</h4>
-    <p>בחרו מראה: קולנוע, ירושלים, טבע, ניאון או מינימלי. הרקע בהירו מתחלף, ואפשר גם סיבוב אוטומטי בין הערכות.</p>
+    <h4 style="margin-top:28px">🎨 ערכת נושא פרימיום</h4>
+    <p>ערכות צבע ועיצוב בלבד, בלי תמונות רקע בממשק: אורורה, קולנוע, סגול מלכותי, אוקיינוס, זהב ומינימלי. תמונות נופי ארץ ישראל מופיעות בשומר המסך בלבד.</p>
     <div class="theme-picks" id="themePicks"></div>
-    <div class="switch">סיבוב ערכות אוטומטי<input type="checkbox" id="setThemeRotate"></div>
+    <div class="switch">סיבוב ערכות צבע אוטומטי<input type="checkbox" id="setThemeRotate"></div>
+    <h4 style="margin-top:28px">🕊️ צליל אינטרו</h4>
+    <p>אינטרו קצר של כ־3 שניות ואז נכנסים לאפליקציה. ברירת המחדל: צליל אחר בכל הפעלה, לא קבוע. אפשר לבחור צליל קבוע, לכבות, ולהאזין לכל צליל לפני שבוחרים.</p>
+    <label for="introSoundMode">צליל בפתיחה</label>
+    <select id="introSoundMode">
+     <option value="random">🎲 אחר בכל הפעלה (מומלץ)</option>
+     <option value="cinematic">🎬 עלייה קולנועית</option>
+     <option value="chime">🔔 פעמון בהיר</option>
+     <option value="strings">🎻 מיתרים חמים</option>
+     <option value="pulse">🥁 פעימה קצבית</option>
+     <option value="off">🔇 כבוי</option>
+    </select>
+    <div class="sound-picks" id="introSoundPreviews" aria-label="האזנה מוקדמת לצלילי אינטרו"></div>
+    <div class="scale-row"><label for="introSoundVol">עוצמת צליל אינטרו</label>
+     <input type="range" id="introSoundVol" min="0" max="100" step="5" value="80" aria-label="עוצמת צליל אינטרו באחוזים">
+     <output id="introSoundVolVal" for="introSoundVol">80%</output></div>
+    <h4 style="margin-top:28px">🇮🇱 שומר מסך — נופי ארץ ישראל</h4>
+    <p>רק כאן מופיעות תמונות הנוף: ירושלים, גליל וכנרת, ים המלח והנגב, כרמל וחוף הים, יחד עם פוסטרים ולוגואים מהרשימה שלכם, כיתוב ושעון.</p>
     <label>שומר מסך אחרי חוסר פעילות</label>
     <select id="setSaver"><option value="0">כבוי</option><option value="1">דקה</option><option value="3">3 דקות</option><option value="5">5 דקות</option><option value="10">10 דקות</option></select>
     <div class="form-row"><button class="btn-ghost" id="saverNow">הפעל שומר מסך עכשיו</button></div>
@@ -895,7 +1188,7 @@ body{background:#0b0b0f!important}
     <select id="dubLang"><option value="he">עברית</option><option value="en">English</option></select>
     <div class="form-row"><button class="btn-ghost" id="dubSave">שמירת הגדרות דיבוב</button></div>
     <p id="dubStatus"></p>
-    <p>Sparrow TV גרסה 0.16.0 · גרסה חודשית עם תיקוני באגים ושדרוגים. הזכויות שלכם, התוכן שלכם.</p>
+    <p>Sparrow TV גרסה 0.17.0 · גרסה חודשית עם תיקוני באגים ושדרוגים. הזכויות שלכם, התוכן שלכם.</p>
    </div>
   </section>
  </main>
@@ -917,15 +1210,19 @@ body{background:#0b0b0f!important}
 </div>
 
 <div id="player" aria-label="נגן">
- <div class="pbar"><button type="button" class="btn-ghost" id="playerClose">← חזרה לרשימה</button><b id="playerTitle"></b>
+ <div class="pbar"><button type="button" class="btn-ghost" id="playerBrowse">🗓 מדריך ודפדוף</button><b id="playerTitle"></b>
  <button type="button" class="btn-ghost" id="playerRec" style="margin-inline-start:auto">⏺ הקלט</button>
- <button type="button" class="btn-ghost" id="playerFav">☆ מועדף</button></div>
+ <button type="button" class="btn-ghost" id="playerFav">☆ מועדף</button><button type="button" class="btn-ghost" id="playerClose">✕ עצור</button></div>
  <video id="playerVideo" controls playsinline></video>
  <button type="button" class="zap-btn" id="playerNext" aria-label="ערוץ הבא" title="ערוץ הבא ▲">▲</button>
  <button type="button" class="zap-btn" id="playerPrev" aria-label="ערוץ קודם" title="ערוץ קודם ▼">▼</button>
- <div id="zapOverlay" aria-live="polite"><b id="zapTitle"></b><span id="zapSub"></span></div>
+ <div id="zapOverlay" aria-live="polite"><img class="zap-logo" id="zapLogo" alt="" style="display:none"><b id="zapTitle"></b><span id="zapSub"></span><div class="zap-prog"><i id="zapProgFill" style="width:0%"></i></div></div>
  <div id="playerInfo" hidden></div>
  <div id="playerMenu" hidden role="menu"></div>
+ <div id="miniBar"><img id="miniLogo" alt="" style="display:none">
+  <div id="miniTexts"><b id="miniName"></b><span id="miniNow"></span></div>
+  <button type="button" id="miniMute" aria-label="השתק או בטל השתקה">🔊</button>
+  <button type="button" id="miniFull">⛶ מסך מלא</button></div>
  <div id="playerOpts" aria-label="אפשרויות נגן">
   <button type="button" id="playerMute">🔊 השתק</button>
   <button type="button" id="playerVolDown" aria-label="הנמך ווליום">ווליום −</button>
@@ -936,11 +1233,34 @@ body{background:#0b0b0f!important}
   <button type="button" id="playerAudio">שמע</button>
   <button type="button" id="playerEpg">ℹ מידע EPG</button>
   <button type="button" id="playerSleep">🌙 שינה</button>
+  <button type="button" id="playerGuide">🗓 מדריך מלא</button>
+  <button type="button" id="playerLast">↩ ערוץ קודם</button>
+  <button type="button" id="playerSearchBrowse">⌕ חיפוש ערוץ</button>
   <button type="button" id="playerFull">⛶ מסך מלא</button>
  </div>
 </div>
+<div id="browse" aria-label="דפדוף ומדריך תוך כדי צפייה">
+ <div class="browse-top">
+  <div class="browse-head"><h3 id="browseTitle">🗓 דפדוף ומדריך</h3><span class="sp"></span>
+   <button type="button" id="browseGuideBtn">🗓 מדריך מלא</button>
+   <button type="button" id="browseLast">↩ ערוץ קודם</button>
+   <button type="button" id="browseBack">⛶ חזרה למסך מלא</button>
+   <button type="button" id="browseStop">✕ עצור צפייה</button></div>
+  <div class="browse-search"><input type="search" id="browseSearch" placeholder="⌕ חיפוש ערוץ תוך כדי צפייה…" aria-label="חיפוש ערוץ תוך כדי צפייה"></div>
+  <div class="focus-card" id="focusCard"></div>
+  <div class="focus-timeline" id="focusTimeline"></div>
+ </div>
+ <div class="browse-cats" id="browseCats"></div>
+ <div id="browseListWrap"><p class="browse-note" id="browseNote"></p>
+  <div class="browse-grid" id="browseGrid"></div></div>
+ <div id="browseGuideWrap">
+  <div class="epg-tools"><button type="button" class="chip-btn" id="browseEpgNow">⌖ חזרה לעכשיו</button>
+  <span id="browseEpgRange"></span></div>
+  <div id="browseGuide"></div><div id="browseEpgDetail"></div>
+ </div>
+</div>
 <div id="screensaver" aria-hidden="true">
- <img id="ssImgA" src="assets/hero-stadium.webp" alt=""><img id="ssImgB" src="assets/poster-jerusalem.webp" alt="">
+ <img id="ssImgA" src="assets/themes/israel-jerusalem.webp" alt=""><img id="ssImgB" src="assets/themes/israel-galilee.webp" alt="">
  <div class="ss-logo"><svg><use href="#sparrow"/></svg>Sparrow TV</div>
  <div class="ss-cap" id="ssCap"></div>
  <div class="ss-clock"><b id="ssClock">--:--</b><span id="ssDate"></span></div>
@@ -995,8 +1315,8 @@ let channels=store.get("sparrow-channels",[]), radio=store.get("sparrow-radio",[
 vod=store.get("sparrow-vod-catalog",[]), epg=store.get("sparrow-epg",{}),
 favs=new Set(store.get("sparrow-favs",[])), profileId=store.get("sparrow-profile","adults"),
 heroIdx=0, playing=null, hls=null, heroHls=null;
-const isDemo=()=>!channels.length;
-const list=()=>channels; /* demo hidden by default: only user-loaded content shows */
+const noList=()=>!channels.length;
+const list=()=>channels; /* only user-loaded content shows, nothing bundled */
 function ageOk(c){const p=PROFILES.find(x=>x.id===profileId);if(!p||p.max>=99)return true;
 const g=(c.group||"")+" "+(c.name||"");if(/ילדים|קטנטנים|אנימציה|חינוכית/.test(g))return true;
 if(p.max<=12&&/חדשות|ספורט|אקשן|אימה|מבוגרים/.test(g))return false;return true}
@@ -1098,12 +1418,12 @@ if(k==="live")k="movie";
 try{s._kind=k}catch(e){}
 return k}
 const liveVisible=()=>visible().filter(c=>kindOf(c)==="live");
-const heroPool=()=>{const l=liveVisible();return l.length?l:visible().filter(c=>!c.demo)};
+const heroPool=()=>{const l=liveVisible();return l.length?l:visible()};
 function providerItems(){
 const map=new Map();
 const add=(item,kind)=>{const p=providerOf(item)||"אחר / ללא ספק מזוהה";
 if(!map.has(p))map.set(p,{live:[],movie:[],series:[]});map.get(p)[kind].push(item)};
-list().forEach((c,idx)=>{if(c.demo||!ageOk(c))return;
+list().forEach((c,idx)=>{if(!ageOk(c))return;
 const k=kindOf(c);providerOf(c);categoryOf(c);add({...c,idx},k)});
 vod.forEach((s,i)=>{const k=vodKind(s);
 add({name:s.name||s.title,sub:s.desc||s.description||"הקטלוג שלי",poster:s.poster||s.image,
@@ -1171,7 +1491,7 @@ $("#continueRow").closest(".shelf").hidden=!cont.length;
 const rec=visible().filter(c=>kindOf(c)!=="live").slice(0,8);
 $("#recRow").innerHTML=rec.map(c=>tile(c,idx.get(c),true)).join("");
 $("#recRow").closest(".shelf").hidden=!rec.length;
-if(!channels.length)$("#liveRow").innerHTML=`<div class="empty-state"><span class="big">📡</span><h4>עוד לא נטענה רשימה</h4><p>טענו פעם אחת את קובץ הערוצים וה־EPG שלכם במקורות שלי — הם יישמרו במכשיר ויופיעו כאן בכל פתיחה, בלי תוכן דמו.</p><div class="form-row"><button class="btn-pink" data-go="sources">＋ טעינת ערוצים ו־EPG</button></div></div>`;
+if(!channels.length)$("#liveRow").innerHTML=`<div class="empty-state"><span class="big">📡</span><h4>עוד לא נטענה רשימה</h4><p>טענו פעם אחת את קובץ הערוצים וה־EPG שלכם במקורות שלי — הם יישמרו במכשיר ויופיעו כאן בכל פתיחה, בלי תוכן מובנה.</p><div class="form-row"><button class="btn-pink" data-go="sources">＋ טעינת ערוצים ו־EPG</button></div></div>`;
 const f=list().filter(c=>favs.has(c.name));
 $("#favShelf").hidden=!f.length;
 $("#favRow").innerHTML=f.slice(0,LIM.fav).map(c=>tile(c,idx.get(c))).join("");
@@ -1179,7 +1499,7 @@ renderGroups(visible());
 bindTiles();$$("#liveRow [data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));const hp=heroPool();if(hp.length)setHero(Math.min(heroIdx,hp.length-1));else{$("#heroChan").textContent="Sparrow TV";$("#heroTitle").textContent="טענו את הרשימה שלכם";$("#heroSub").textContent="ערוצים ו־EPG נשמרים במכשיר אחרי טעינה אחת"}}
 function renderGroups(v){
 const box=$("#groupShelves");if(!box)return;
-if(isDemo()){box.innerHTML="";return}
+if(noList()){box.innerHTML="";return}
 const groups={};
 v.forEach(c=>{const g=shelfKey(c);(groups[g]=groups[g]||[]).push(c)});
 const names=Object.keys(groups).sort((a,b)=>bucketRank(a)-bucketRank(b)||groups[b].length-groups[a].length).slice(0,LIM.groups);
@@ -1220,8 +1540,8 @@ function openItem(i){
 if(i>=10000&&i<20000){const s=vod[i-10000];if(s)playVod(s);return}
 if(i>=20000){toast("טענו קטלוג או רשימה משלכם במקורות שלי");return}
 const c=list()[i];if(!c)return;
-if(c.demo||!c.url){toast("טענו רשימה משלכם במקורות שלי כדי לצפות");return}
-const pool=visible().filter(x=>x.url&&!x.demo&&kindOf(x)===kindOf(c));
+if(!c.url){toast("טענו רשימה משלכם במקורות שלי כדי לצפות");return}
+const pool=visible().filter(x=>x.url&&kindOf(x)===kindOf(c));
 play(c.name,c.url,c.name,null,{item:c,pool,index:pool.indexOf(c)})}
 function vodPool(s){
 const eps=[];(s.seasons||[]).forEach(se=>(se.episodes||[]).forEach(e=>eps.push(e)));
@@ -1240,7 +1560,7 @@ let aspectIdx=Math.min(2,Math.max(0,store.get("sparrow-aspect",0)||0));
 function deriveCtx(url,chan){
 const item=list().find(c=>c.url===url&&(c.name===chan||!chan))||list().find(c=>c.url===url);
 if(!item)return{item:{name:chan,url},pool:[{name:chan,url,chan}],index:0};
-const pool=visible().filter(x=>x.url&&!x.demo&&kindOf(x)===kindOf(item));
+const pool=visible().filter(x=>x.url&&kindOf(x)===kindOf(item));
 return{item,pool:pool.length?pool:[item],index:Math.max(0,pool.indexOf(item))}}
 function fmtTime(t){return new Date(t).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})}
 function epgLine(item){
@@ -1256,6 +1576,9 @@ const num=listIdx>=0?listIdx+1:(playing.index||0)+1;
 $("#zapTitle").textContent=num+" · "+(item.name||playing.title);
 $("#zapSub").textContent=[playing.pool&&playing.pool.length>1?((playing.index||0)+1)+" מתוך "+playing.pool.length:"",
 epgLine(item)].filter(Boolean).join(" · ");
+const zl=$("#zapLogo");if(zl){if(item.logo){zl.src=item.logo;zl.style.display=""}else zl.style.display="none"}
+const znn=kindOf(item)==="live"?nowNext(item):null,zp=$("#zapProgFill");
+if(zp)zp.style.width=(znn&&znn.cur?progPct(znn.cur):0)+"%";
 const o=$("#zapOverlay");o.classList.add("on");
 clearTimeout(zapTimer);zapTimer=setTimeout(()=>o.classList.remove("on"),3200)}
 function refreshPlayerUI(){
@@ -1269,7 +1592,7 @@ $("#playerFav").textContent=favName&&favs.has(favName)?"⭐ מועדף":"☆ מ�
 $("#playerSleep").textContent=sleepMins?"🌙 שינה: "+sleepMins+" דק׳":"🌙 שינה";
 $("#playerSleep").classList.toggle("on",!!sleepMins);
 $("#playerFull").textContent=document.fullscreenElement?"⛶ יציאה ממסך מלא":"⛶ מסך מלא";
-refreshTrackButtons()}
+refreshTrackButtons();if(typeof updateMini==="function")updateMini()}
 function refreshTrackButtons(){
 let q="איכות: אוטומטי";
 if(hls&&hls.levels&&hls.levels.length){
@@ -1305,7 +1628,20 @@ vid.style.objectFit=ASPECTS[aspectIdx][0]}
 function play(title,url,chan,tried,ctx){
 tried=tried||new Set();tried.add(url);
 ctx=ctx||deriveCtx(url,chan||title);
+if(playing&&playing.url!==url&&(playing.chan||playing.title)!==(chan||title))
+lastChanName=playing.chan||playing.title;
 playing={title,url,chan:chan||title,item:ctx.item,pool:ctx.pool,index:ctx.index||0};
+if(ctx.item&&kindOf(ctx.item)==="live"&&ctx.item.name){
+recentChans=[ctx.item.name,...recentChans.filter(n=>n!==ctx.item.name)].slice(0,20);
+store.set("sparrow-recent",recentChans)}
+/* one stream only: stop hero preview / radio / split before main playback */
+if(heroHls){heroHls.destroy();heroHls=null}
+const hv=$("#heroVideo");if(hv){hv.pause();hv.removeAttribute("src")}
+const heroEl=$("#hero");if(heroEl)heroEl.classList.remove("live");
+if(typeof radioAudio!=="undefined"&&radioAudio&&!radioAudio.paused){radioAudio.pause();
+const rb=$("#radioBar");if(rb)rb.classList.remove("playing");
+const rp=$("#radioPlay");if(rp)rp.textContent="▶"}
+if(typeof stopSplit==="function")stopSplit();
 $("#playerTitle").textContent=title;$("#player").classList.add("on");
 hidePlayerMenu();$("#playerInfo").hidden=true;
 const vid=$("#playerVideo");applyPlayerPrefs();
@@ -1321,8 +1657,16 @@ hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)failover(title,chan,tried,ctx)});
 }else{vid.src=url;vid.onerror=()=>failover(title,chan,tried,ctx);
 vid.onloadedmetadata=refreshTrackButtons;vid.play().catch(()=>{})}
 refreshPlayerUI();showZap();
+if(browseOpen){updateMini();
+$$("#browseGrid .browse-row").forEach(r=>{const on=!!(playing&&list()[+r.dataset.bidx]&&list()[+r.dataset.bidx].url===playing.url);
+r.classList.toggle("playing",on);
+const bd=r.querySelector(".br-live");if(bd&&!on)bd.remove();
+if(on&&!bd){const sp=document.createElement("span");sp.className="br-live";sp.textContent="▶ מתנגן";
+const fv=r.querySelector(".br-fav");if(fv)r.insertBefore(sp,fv);else r.appendChild(sp)}});
+const bi=ctx.item?list().indexOf(ctx.item):-1;
+if(bi>=0&&kindOf(list()[bi])==="live"){browseFocusIdx=-1;setBrowseFocus(bi)}}
 const box=$("#player");
-if(!document.fullscreenElement&&box.requestFullscreen)box.requestFullscreen().catch(()=>{})}
+if(!browseOpen&&!document.fullscreenElement&&box.requestFullscreen)box.requestFullscreen().catch(()=>{})}
 $("#playerNext").onclick=()=>zap(1);
 $("#playerPrev").onclick=()=>zap(-1);
 $("#playerMute").onclick=()=>{const v=$("#playerVideo");v.muted=!v.muted;
@@ -1392,13 +1736,14 @@ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
 else if(box.requestFullscreen)box.requestFullscreen().catch(()=>{});
 else if(vid.webkitEnterFullscreen)vid.webkitEnterFullscreen()};
 document.addEventListener("fullscreenchange",refreshPlayerUI);
-$("#playerClose").onclick=()=>{
+function stopPlayer(){
 if(typeof recorder!=="undefined"&&recorder&&recorder.state!=="inactive")stopRecording();
 clearTimeout(sleepTimer);sleepMins=0;hidePlayerMenu();$("#playerInfo").hidden=true;
 $("#zapOverlay").classList.remove("on");
 const v=$("#playerVideo");v.pause();v.removeAttribute("src");v.load();
-if(hls){hls.destroy();hls=null}$("#player").classList.remove("on");playing=null;
-document.fullscreenElement&&document.exitFullscreen().catch(()=>{})};
+if(hls){hls.destroy();hls=null}$("#player").classList.remove("on","mini");playing=null;
+document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}
+$("#playerClose").onclick=stopPlayer;
 $("#playerFav").onclick=()=>{if(playing){toggleFav(playing.chan||playing.title);refreshPlayerUI()}};
 function toggleFav(name){favs.has(name)?favs.delete(name):favs.add(name);
 store.set("sparrow-favs",[...favs]);renderHome();toast(favs.has(name)?"נוסף למועדפים ⭐":"הוסר מהמועדפים")}
@@ -1458,7 +1803,7 @@ const wantKind=view==="movies"?"movie":view==="series"?"series":"live";
 const catRx={sport:/ספורט|sport/i,kids:/ילדים|קטנטנים|אנימציה|חינוכית|kids/i,news:/חדשות|news/i,israel:/ישראל|israel|כאן|קשת|רשת/i,world:/עולם|world|בינלאומ|international/i}[view];
 let items=[];
 list().forEach((c,idx)=>{if(!ageOk(c))return;
-if((view==="movies"||view==="series")&&c.demo)return;
+
 if(kindOf(c)!==wantKind)return;
 if(activeProvider&&(providerOf(c)||"אחר / ללא ספק מזוהה")!==activeProvider)return;
 if(view==="israel"&&bucketOf(c)!=="ישראל")return;
@@ -1474,7 +1819,7 @@ _kind:wantKind,_cat:categoryOf(s),idx:10000+i})})}
 if(items.length)$("#shelfNote").textContent=SHELVES[view][1]
 +(activeProvider?" · ספק: "+activeProvider:"")
 +" · "+items.length+" פריטים · "+new Set(items.map(c=>categoryOf(c))).size+" קטגוריות";
-if(view==="live"&&!isDemo()){
+if(view==="live"&&!noList()){
 $("#shelfRow").style.display="block";
 $("#shelfRow").innerHTML=`<div class="chan-tools"><input type="search" id="liveSearch" placeholder="חיפוש ערוץ, קטגוריה או ספק…">
 <button class="chip-btn" id="liveFavOnly">⭐ מועדפים בלבד</button><span>${items.length} ערוצים חיים · ${new Set(items.map(c=>categoryOf(c))).size} קטגוריות</span></div>`
@@ -1502,7 +1847,7 @@ $("#shelfRow").innerHTML=items.map(c=>tile(c,c.idx,true)).join("")
 const isM=view==="movies";
 $("#shelfRow").innerHTML=`<div class="empty-state"><span class="big">${isM?"🎬":"▦"}</span>
 <h4>עוד אין כאן ${isM?"סרטים":"סדרות"}${activeProvider?" של "+esc(activeProvider):""}</h4>
-<p>${isDemo()?"עוד לא טענתם רשימה. Sparrow TV נקייה בלי תוכן מובנה — טענו קובץ M3U משלכם והסיווג ייעשה אוטומטית."
+<p>${noList()?"עוד לא טענתם רשימה. Sparrow TV נקייה בלי תוכן מובנה — טענו קובץ M3U משלכם והסיווג ייעשה אוטומטית."
 :"ברשימה שנטענה לא זוהו "+(isM?"סרטים":"סדרות")+"."}
 <br>הזיהוי נעשה מהקבוצה, מהשם ומהקישור: ${isM?"קבוצת סרטים / VOD, קישור movie, או קובץ סרט עם שנה":"קבוצת סדרות, S01E01, עונה/פרק בעברית, או קישור series"}.
 ערוצי סרטים חיים נשארים בערוצים חיים, לא כאן.
@@ -1548,14 +1893,25 @@ bindTiles()});
 let reminders=new Set(store.get("sparrow-reminders",[]));
 const fmtHM=t=>new Date(t).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});
 function renderGuide(){
-const v=[];list().forEach((c,idx)=>{if(ageOk(c)&&kindOf(c)==="live")v.push({c,idx,progs:epgFor(c)||[]})});
+const sel=$("#guideCat");
+if(sel){const cur=sel.value||"הכל";
+const buckets=[...new Set(liveVisible().map(c=>bucketOf(c)))].sort((a,b)=>bucketRank(a)-bucketRank(b));
+sel.innerHTML=["הכל","⭐ מועדפים",...buckets].map(n=>`<option ${n===cur?"selected":""}>${esc(n)}</option>`).join("");
+sel.onchange=()=>renderGuide();
+renderGuideInto($("#guideList"),$("#epgDetail"),$("#epgRange"),$("#epgNowBtn"),sel.value||"הכל",false)}
+else renderGuideInto($("#guideList"),$("#epgDetail"),$("#epgRange"),$("#epgNowBtn"),"הכל",false)}
+function renderGuideInto(box,detail,rangeEl,nowBtn,catFilter,inBrowse){
+const v=[];list().forEach((c,idx)=>{if(!ageOk(c)||kindOf(c)!=="live")return;
+if(catFilter==="⭐ מועדפים"&&!favs.has(c.name))return;
+if(catFilter&&catFilter!=="הכל"&&catFilter!=="⭐ מועדפים"&&catFilter!=="↩ אחרונים"&&bucketOf(c)!==catFilter)return;
+if(catFilter==="↩ אחרונים"&&!recentChans.includes(c.name))return;
+v.push({c,idx,progs:epgFor(c)||[]})});
 v.sort((a,b)=>(b.progs.length?1:0)-(a.progs.length?1:0));
 const rows=v.slice(0,TV_PERF?80:140);
-const box=$("#guideList"),detail=$("#epgDetail");
-if(!rows.length){box.innerHTML="<p>אין ערוצים חיים ברשימה — טענו M3U במקורות שלי.</p>";return}
+if(!rows.length){box.innerHTML="<p>אין ערוצים חיים בקטגוריה הזו — טענו M3U במקורות שלי או בחרו קטגוריה אחרת.</p>";return}
 const now=Date.now(),H=3600e3;
 const start=Math.floor((now-H)/H)*H,end=start+26*H,pxMin=3,W=(end-start)/60000*pxMin,chanW=innerWidth<=700?104:170;
-$("#epgRange").textContent=fmtHM(start)+" – "+fmtHM(end)+" · "+rows.filter(r=>r.progs.length).length+" ערוצים עם EPG";
+rangeEl.textContent=fmtHM(start)+" – "+fmtHM(end)+" · "+rows.filter(r=>r.progs.length).length+" ערוצים עם EPG";
 let axis="";for(let t=start;t<=end;t+=H){const x=(t-start)/60000*pxMin;
 axis+=`<span style="left:${chanW+x}px">${fmtHM(t)}</span><i style="left:${chanW+x}px"></i>`}
 const nowX=chanW+(now-start)/60000*pxMin;
@@ -1568,24 +1924,29 @@ const cls=pr.start<=now&&pr.stop>now?"now":pr.stop<=now?"past":"";
 return `<button class="epg-prog ${cls}" style="left:${x}px;width:${w}px" data-epg-idx="${idx}" data-epg-start="${pr.start}" title="${esc(pr.title)}"><b>${esc(pr.title)}</b><span>${fmtHM(pr.start)}–${fmtHM(pr.stop)}</span></button>`}).join("");
 return `<div class="epg-row"><div class="epg-chan">${c.logo?`<img src="${esc(c.logo)}" alt="" loading="lazy" onerror="this.remove()">`:""}<b>${esc(c.name)}</b></div><div class="epg-track" style="width:${W}px">${blocks||'<span style="position:absolute;top:18px;right:12px;color:var(--ink3)">אין EPG</span>'}</div></div>`}).join("")+
 "</div></div>";
-const wrap=$("#epgWrap"),toNow=()=>{wrap.scrollLeft=Math.max(0,nowX-chanW-180)};
-toNow();$("#epgNowBtn").onclick=toNow;
-$$("[data-epg-idx]").forEach(b=>b.onclick=()=>{
+const wrap=box.querySelector(".epg-wrap"),toNow=()=>{wrap.scrollLeft=Math.max(0,nowX-chanW-180)};
+toNow();if(nowBtn)nowBtn.onclick=toNow;
+box.querySelectorAll("[data-epg-idx]").forEach(b=>b.onclick=()=>{
 const c=list()[+b.dataset.epgIdx],pr=(epgFor(c)||[]).find(x=>x.start===+b.dataset.epgStart);
 if(!c||!pr)return;
 const key=c.name+"|"+pr.title,isNow=pr.start<=Date.now()&&pr.stop>Date.now();
 const sched=scheduledRecs.some(r=>r.channel===c.name&&r.title===pr.title&&r.start===pr.start);
 detail.innerHTML=`<div class="epg-detail"><b>${esc(pr.title)}</b> · ${esc(c.name)}<div>${fmtHM(pr.start)}–${fmtHM(pr.stop)}${pr.desc?" · "+esc(pr.desc):""}</div>
-<div class="guide-actions">${isNow&&c.url?`<button class="remind" id="epgWatch">▶ צפה עכשיו</button>`:""}
-<button class="remind ${reminders.has(key)?"on":""}" id="epgRemind">🔔 תזכורת</button>
-${c.url?`<button class="remind ${sched?"on":""}" id="epgRec">${sched?"⏺ מתוזמן":"⏺ הקלט"}</button>`:""}</div></div>`;
-const w=$("#epgWatch");if(w)w.onclick=()=>play(c.name,c.url,c.name);
-$("#epgRemind").onclick=e=>{reminders.has(key)?reminders.delete(key):reminders.add(key);
+<div class="guide-actions">${isNow&&c.url?`<button class="remind" data-epg-act="watch">▶ צפה עכשיו</button>`:""}
+<button class="remind ${favs.has(c.name)?"on":""}" data-epg-act="fav">${favs.has(c.name)?"⭐ במועדפים":"☆ מועדף"}</button>
+<button class="remind ${reminders.has(key)?"on":""}" data-epg-act="remind">🔔 תזכורת</button>
+${c.url?`<button class="remind ${sched?"on":""}" data-epg-act="rec">${sched?"⏺ מתוזמן":"⏺ הקלט"}</button>`:""}</div></div>`;
+const w=detail.querySelector("[data-epg-act=watch]");if(w)w.onclick=()=>{if(inBrowse)switchToChannel(c);else play(c.name,c.url,c.name)};
+const fb=detail.querySelector("[data-epg-act=fav]");if(fb)fb.onclick=()=>{toggleFav(c.name);
+fb.textContent=favs.has(c.name)?"⭐ במועדפים":"☆ מועדף";fb.classList.toggle("on",favs.has(c.name))};
+detail.querySelector("[data-epg-act=remind]").onclick=e=>{reminders.has(key)?reminders.delete(key):reminders.add(key);
 store.set("sparrow-reminders",[...reminders]);e.target.classList.toggle("on");
 if(window.Notification&&Notification.permission==="default")Notification.requestPermission();
 toast(reminders.has(key)?"תזכורת נקבעה 🔔":"התזכורת בוטלה")};
-const r=$("#epgRec");if(r)r.onclick=()=>{if(isNow)startRecording(pr.title,c.url,c.name,pr.stop);
-else scheduleRecording(c,pr);renderGuide()};})}
+const r=detail.querySelector("[data-epg-act=rec]");if(r)r.onclick=()=>{if(pr.stop<=Date.now()){toast("אין שידור חוזר (catch-up) במקור הזה — אי אפשר להקליט תוכנית שכבר שודרה");return}
+if(isNow)startRecording(pr.title,c.url,c.name,pr.stop);
+else scheduleRecording(c,pr);
+if(inBrowse)renderBrowseGuide();else renderGuide()};})}
 setInterval(()=>{
 const now=Date.now();
 Object.entries(epg).forEach(([ch,ps])=>{
@@ -1667,7 +2028,7 @@ startRecording(nn&&nn.cur?nn.cur.title:playing.title,playing.url,playing.chan,nn
 $("#heroRec").onclick=()=>{
 if(recorder&&recorder.state==="recording"){stopRecording();return}
 const c=heroPool()[heroIdx];
-if(!c||c.demo||!c.url||kindOf(c)!=="live"){toast("הקלטה היא מערוץ חי — טענו רשימה משלכם ובחרו ערוץ");return}
+if(!c||!c.url||kindOf(c)!=="live"){toast("הקלטה היא מערוץ חי — טענו רשימה משלכם ובחרו ערוץ");return}
 const nn=nowNext(c);
 startRecording(nn&&nn.cur?nn.cur.title:c.name,c.url,c.name,nn&&nn.cur?nn.cur.stop:0)};
 setInterval(async()=>{
@@ -1679,6 +2040,204 @@ r.status="מקליט עכשיו";changed=true;saveRecs();
 const ok=await startRecording(r.title,r.url,r.channel,r.stop);
 r.status=ok?"הוקלט":"נחסם (DRM/CORS)";changed=true}}
 if(changed){saveRecs();renderRecordings()}},15000);
+
+/* v0.17.0 browse-while-watching: mini-player + categories + focused timeline +
+   full guide overlay. Playback element is only resized, never restarted.
+   Only one stream: focused channels are NOT previewed (TV perf / bandwidth);
+   hero preview is stopped when main playback starts. */
+let browseOpen=false,browseCat="הכל",browseFocusIdx=-1,browseSelProg=null,browseTlOffset=0;
+let lastChanName="",recentChans=store.get("sparrow-recent",[]),digitBuf="",digitTimer=null,browseFocusTimer=null;
+const browseLive=()=>liveVisible().filter(c=>c.url);
+function browseCatNames(){const buckets=[...new Set(browseLive().map(c=>bucketOf(c)))]
+.sort((a,b)=>bucketRank(a)-bucketRank(b));
+return ["הכל","⭐ מועדפים","↩ אחרונים",...buckets]}
+function browseItems(){const q=normName($("#browseSearch").value);
+let items=browseLive().map(c=>({c,idx:list().indexOf(c)}));
+if(browseCat==="⭐ מועדפים")items=items.filter(({c})=>favs.has(c.name));
+else if(browseCat==="↩ אחרונים"){const order=new Map(recentChans.map((n,i)=>[n,i]));
+items=items.filter(({c})=>order.has(c.name)).sort((a,b)=>order.get(a.c.name)-order.get(b.c.name))}
+else if(browseCat!=="הכל")items=items.filter(({c})=>bucketOf(c)===browseCat);
+if(q)items=items.filter(({c})=>normName(c.name+" "+(c.group||"")+" "+categoryOf(c)+" "+providerOf(c)).includes(q));
+return items}
+function progPct(pr){if(!pr)return 0;return Math.min(100,Math.max(0,(Date.now()-pr.start)/(pr.stop-pr.start)*100))}
+function logoOrIni(c,cls,iniCls){return c.logo
+?`<img class="${cls}" src="${esc(c.logo)}" alt="" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=${iniCls}>${initialsOf(c.name)}</span>'">`
+:`<span class="${iniCls}">${initialsOf(c.name)}</span>`}
+function renderBrowseCats(){$("#browseCats").innerHTML=browseCatNames().map(n=>
+`<button type="button" data-bcat="${esc(n)}" class="${n===browseCat?"on":""}">${esc(n)}</button>`).join("");
+$$("#browseCats [data-bcat]").forEach(b=>b.onclick=()=>{browseCat=b.dataset.bcat;renderBrowseCats();
+if($("#browse").classList.contains("guide-mode"))renderBrowseGuide();else renderBrowseList(true)})}
+function renderBrowseList(focusFirst){
+const items=browseItems(),cap=TV_PERF?90:180,shown=items.slice(0,cap);
+$("#browseNote").textContent=items.length+" ערוצים חיים"+(browseCat!=="הכל"?" · "+browseCat:"")
++(items.length>cap?" · מוצגים "+cap+" ראשונים, חפשו או בחרו קטגוריה לצמצום":"")
++" · OK עובר לערוץ במסך מלא · חזרה חוזרת לערוץ שמתנגן בלי לעצור אותו";
+$("#browseGrid").innerHTML=shown.length?shown.map(({c,idx})=>{
+const nn=nowNext(c),isPlaying=playing&&playing.url===c.url;
+return `<button type="button" class="browse-row${isPlaying?" playing":""}" data-bidx="${idx}" aria-label="${esc(c.name)}">
+<span class="br-num">${idx+1}</span>${logoOrIni(c,"br-logo","br-ini")}
+<span class="br-main"><b>${esc(c.name)}</b>
+<span class="br-now">${nn&&nn.cur?esc(nn.cur.title)+" · "+fmtHM(nn.cur.start)+"–"+fmtHM(nn.cur.stop):"אין מידע EPG"}</span>
+<span class="br-next">${nn&&nn.next?"הבא: "+esc(nn.next.title)+" · "+fmtHM(nn.next.start):esc(bucketOf(c))}</span>
+${nn&&nn.cur?`<span class="br-prog"><i style="width:${progPct(nn.cur)}%"></i></span>`:""}</span>
+${isPlaying?'<span class="br-live">▶ מתנגן</span>':""}
+<span class="br-fav" data-bfav="${esc(c.name)}" title="מועדף">${favs.has(c.name)?"⭐":"☆"}</span></button>`}).join("")
+:'<p>אין ערוצים בקטגוריה או בחיפוש הזה.</p>';
+$$("#browseGrid .browse-row").forEach(row=>{
+const idx=+row.dataset.bidx;
+row.onclick=()=>{const c=list()[idx];if(!c)return;
+if(playing&&playing.url===c.url)closeBrowse(true);else switchToChannel(c)};
+const focusIt=()=>{clearTimeout(browseFocusTimer);
+browseFocusTimer=setTimeout(()=>setBrowseFocus(idx),TV_PERF?130:0)};
+row.onfocus=focusIt;row.onmouseenter=focusIt});
+$$("#browseGrid [data-bfav]").forEach(el=>el.onclick=e=>{e.stopPropagation();
+toggleFav(el.dataset.bfav);el.textContent=favs.has(el.dataset.bfav)?"⭐":"☆";renderFocusCard()});
+if(focusFirst){const first=$("#browseGrid .browse-row");if(first)first.focus()}}
+function setBrowseFocus(idx){if(idx===browseFocusIdx&&$("#focusCard").innerHTML)return;
+browseFocusIdx=idx;browseSelProg=null;browseTlOffset=0;renderFocusCard();renderFocusTimeline()}
+function focusedChan(){return list()[browseFocusIdx]||null}
+function renderFocusCard(){const c=focusedChan(),box=$("#focusCard");if(!c){box.innerHTML="";return}
+const nn=nowNext(c),sel=browseSelProg,isPlaying=playing&&playing.url===c.url;
+const remindProg=sel||(nn&&(nn.next||nn.cur));
+const rKey=remindProg?c.name+"|"+remindProg.title:"";
+box.innerHTML=`<div class="fc-head">${logoOrIni(c,"fc-logo","fc-ini")}
+<div style="flex:1;min-width:0"><h4>${browseFocusIdx+1} · ${esc(c.name)}${isPlaying?' <span class="br-live">▶ מתנגן עכשיו</span>':""}</h4>
+<div class="fc-now">${nn&&nn.cur?"עכשיו: "+esc(nn.cur.title)+" · "+fmtHM(nn.cur.start)+"–"+fmtHM(nn.cur.stop):"אין מידע EPG לערוץ הזה"}</div>
+<div class="fc-next">${nn&&nn.next?"הבא: "+esc(nn.next.title)+" · "+fmtHM(nn.next.start)+"–"+fmtHM(nn.next.stop):esc(bucketOf(c))+(providerOf(c)?" · "+esc(providerOf(c)):"")}</div>
+${sel?`<div class="fc-next">נבחרה: <b style="color:#fff">${esc(sel.title)}</b> · ${fmtHM(sel.start)}–${fmtHM(sel.stop)}${sel.desc?" · "+esc(sel.desc):""}</div>`:""}
+</div></div>
+${nn&&nn.cur?`<div class="fc-prog"><i style="width:${progPct(nn.cur)}%"></i></div>`:""}
+<div class="fc-actions">
+<button type="button" class="primary" id="fcWatch">${isPlaying?"⛶ חזרה למסך מלא":"▶ צפה בערוץ"}</button>
+<button type="button" id="fcFav" class="${favs.has(c.name)?"on":""}">${favs.has(c.name)?"⭐ במועדפים":"☆ מועדף"}</button>
+${remindProg?`<button type="button" id="fcRemind" class="${reminders.has(rKey)?"on":""}">🔔 תזכורת</button>`:""}
+<button type="button" id="fcRec">⏺ ${sel&&sel.start>Date.now()?"תזמן הקלטה":"הקלט עכשיו"}</button>
+<button type="button" id="fcSearch">⌕ חיפוש</button></div>`;
+$("#fcWatch").onclick=()=>{if(isPlaying)closeBrowse(true);else switchToChannel(c)};
+$("#fcFav").onclick=()=>{toggleFav(c.name);renderFocusCard();
+const row=$(`#browseGrid [data-bidx="${browseFocusIdx}"] [data-bfav]`);
+if(row)row.textContent=favs.has(c.name)?"⭐":"☆"};
+const rb=$("#fcRemind");if(rb)rb.onclick=()=>{reminders.has(rKey)?reminders.delete(rKey):reminders.add(rKey);
+store.set("sparrow-reminders",[...reminders]);rb.classList.toggle("on",reminders.has(rKey));
+if(window.Notification&&Notification.permission==="default")Notification.requestPermission();
+toast(reminders.has(rKey)?"תזכורת נקבעה 🔔":"התזכורת בוטלה")};
+$("#fcRec").onclick=()=>{if(sel&&sel.stop<=Date.now()){toast("אין שידור חוזר (catch-up) במקור הזה — אי אפשר להקליט תוכנית שכבר שודרה");return}
+if(sel&&sel.start>Date.now()){scheduleRecording(c,sel);renderFocusCard()}
+else{const pr=sel||(nn&&nn.cur);
+if(!isPlaying)toast("ההקלטה עוברת לערוץ הזה — שידור אחד בכל פעם");
+startRecording(pr?pr.title:c.name,c.url,c.name,pr?pr.stop:0)}};
+$("#fcSearch").onclick=()=>$("#browseSearch").focus()}
+function renderFocusTimeline(){const c=focusedChan(),box=$("#focusTimeline");if(!c){box.innerHTML="";return}
+const progs=(epgFor(c)||[]).slice().sort((a,b)=>a.start-b.start),now=Date.now(),H=3600e3;
+const start=Math.floor((now-H/2)/H)*H+browseTlOffset*H,end=start+6.5*H,pxMin=TV_PERF?2.2:3;
+const W=(end-start)/60000*pxMin,nowX=(now-start)/60000*pxMin;
+let axis="";for(let t=Math.ceil(start/H)*H;t<=end;t+=H)
+axis+=`<span style="left:${(t-start)/60000*pxMin}px">${fmtHM(t)}</span>`;
+const blocks=progs.filter(pr=>pr.stop>start&&pr.start<end).map(pr=>{
+const x=Math.max(0,(pr.start-start)/60000*pxMin),
+w=Math.max(56,(Math.min(pr.stop,end)-Math.max(pr.start,start))/60000*pxMin-4);
+const cls=(pr.start<=now&&pr.stop>now?"now":pr.stop<=now?"past":"")
++(browseSelProg&&browseSelProg.start===pr.start?" sel":"");
+return `<button type="button" class="ft-prog ${cls}" style="left:${x}px;width:${w}px" data-ft-start="${pr.start}" title="${esc(pr.title)}"><b>${esc(pr.title)}</b><span>${fmtHM(pr.start)}–${fmtHM(pr.stop)}</span></button>`}).join("");
+box.innerHTML=`<div class="ft-head"><b>🗓 ציר זמן · ${esc(c.name)}</b><span class="sp"></span>
+<button type="button" class="remind" id="ftPrev">◀ שעתיים אחורה</button>
+<button type="button" class="remind" id="ftNow">⌖ עכשיו</button>
+<button type="button" class="remind" id="ftNext">שעתיים קדימה ▶</button></div>
+<div class="ft-wrap" id="ftWrap"><div class="ft-track" style="width:${W}px">
+<div class="ft-axis">${axis}</div>
+${nowX>=0&&nowX<=W?`<div class="ft-nowline" style="left:${nowX}px"></div>`:""}
+${blocks||'<span style="position:absolute;top:34px;right:14px;color:#9a9aa8">אין EPG לערוץ הזה — טענו לוח שידורים במקורות שלי</span>'}
+</div></div>`;
+const wrap=$("#ftWrap");
+if(!browseTlOffset)wrap.scrollLeft=Math.max(0,nowX-140);
+$("#ftPrev").onclick=()=>{browseTlOffset-=2;renderFocusTimeline()};
+$("#ftNext").onclick=()=>{browseTlOffset+=2;renderFocusTimeline()};
+$("#ftNow").onclick=()=>{browseTlOffset=0;renderFocusTimeline()};
+$$("#focusTimeline [data-ft-start]").forEach(b=>b.onclick=()=>{
+browseSelProg=progs.find(pr=>pr.start===+b.dataset.ftStart)||null;
+renderFocusCard();renderFocusTimeline();
+const sel=$("#focusTimeline .ft-prog.sel");if(sel)sel.focus()})}
+function updateMini(){const bar=$("#miniBar");if(!bar||!playing)return;
+const item=playing.item||{name:playing.chan},nn=kindOf(item)==="live"?nowNext(item):null;
+const img=$("#miniLogo");
+if(item.logo){img.src=item.logo;img.style.display=""}else img.style.display="none";
+$("#miniName").textContent=(list().indexOf(item)>=0?(list().indexOf(item)+1)+" · ":"")+(item.name||playing.title);
+$("#miniNow").textContent=nn&&nn.cur?nn.cur.title+" · "+fmtHM(nn.cur.start)+"–"+fmtHM(nn.cur.stop):(playing.title||"");
+const v=$("#playerVideo");$("#miniMute").textContent=v.muted||v.volume===0?"🔇":"🔊"}
+function openBrowse(mode,focusSearch){if(!playing){toast("פתחו ערוץ קודם, ואז אפשר לדפדף תוך כדי צפייה");return}
+browseOpen=true;document.body.classList.add("browsing");
+$("#player").classList.add("mini");$("#browse").classList.add("on");
+if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+const guide=mode==="guide";
+$("#browse").classList.toggle("guide-mode",guide);
+$("#browseTitle").textContent=guide?"🗓 מדריך שידורים מלא":"🗓 דפדוף ומדריך";
+$("#browseGuideBtn").textContent=guide?"📺 רשימת ערוצים":"🗓 מדריך מלא";
+renderBrowseCats();renderBrowseList(false);
+const curIdx=playing.item?list().indexOf(playing.item):-1;
+browseFocusIdx=-1;
+setBrowseFocus(curIdx>=0&&kindOf(list()[curIdx])==="live"?curIdx:(browseItems()[0]||{}).idx??-1);
+updateMini();
+if(guide)renderBrowseGuide();
+setTimeout(()=>{if(focusSearch){$("#browseSearch").focus();return}
+const row=$(`#browseGrid [data-bidx="${browseFocusIdx}"]`)||$("#browseGrid .browse-row");
+if(row){row.focus();row.scrollIntoView({block:"center"})}},60)}
+function closeBrowse(full){if(!browseOpen)return;browseOpen=false;
+document.body.classList.remove("browsing");
+$("#browse").classList.remove("on","guide-mode");$("#player").classList.remove("mini");
+if(full&&playing){const box=$("#player");
+if(box.requestFullscreen)box.requestFullscreen().catch(()=>{});
+setTimeout(()=>{const b=$("#playerBrowse");if(b)b.focus()},60)}}
+function toggleBrowseGuide(){const guide=!$("#browse").classList.contains("guide-mode");
+$("#browse").classList.toggle("guide-mode",guide);
+$("#browseTitle").textContent=guide?"🗓 מדריך שידורים מלא":"🗓 דפדוף ומדריך";
+$("#browseGuideBtn").textContent=guide?"📺 רשימת ערוצים":"🗓 מדריך מלא";
+if(guide){renderBrowseGuide();
+setTimeout(()=>{const b=$("#browseGuide .epg-prog.now")||$("#browseGuide .epg-prog");if(b)b.focus()},60)}
+else renderBrowseList(true)}
+function renderBrowseGuide(){renderGuideInto($("#browseGuide"),$("#browseEpgDetail"),
+$("#browseEpgRange"),$("#browseEpgNow"),browseCat,true)}
+function switchToChannel(c){if(!c||!c.url)return;
+if(typeof recorder!=="undefined"&&recorder&&recorder.state==="recording"){
+toast("מקליטים עכשיו — עצרו את ההקלטה לפני מעבר ערוץ");return}
+const pool=browseLive();
+closeBrowse(false);
+play(c.name,c.url,c.name,null,{item:c,pool,index:Math.max(0,pool.indexOf(c))})}
+function recallLast(){if(!lastChanName){toast("אין ערוץ קודם");return}
+const c=browseLive().find(x=>x.name===lastChanName);
+if(!c){toast("הערוץ הקודם לא ברשימה");return}
+if(playing&&playing.url===c.url){toast("זה הערוץ שמתנגן עכשיו");return}
+if(typeof recorder!=="undefined"&&recorder&&recorder.state==="recording"){
+toast("מקליטים עכשיו — עצרו את ההקלטה לפני מעבר ערוץ");return}
+const pool=browseLive();
+play(c.name,c.url,c.name,null,{item:c,pool,index:Math.max(0,pool.indexOf(c))});
+toast("↩ חזרה לערוץ הקודם: "+c.name)}
+function handleDigit(d){digitBuf=(digitBuf+d).slice(0,4);
+const o=$("#zapOverlay");$("#zapTitle").textContent="ערוץ "+digitBuf+"…";
+$("#zapSub").textContent="ממתין למספר נוסף או למעבר";
+const zl=$("#zapLogo");if(zl)zl.style.display="none";
+const zp=$("#zapProgFill");if(zp)zp.style.width="0%";
+o.classList.add("on");clearTimeout(digitTimer);
+const go=()=>{const n=+digitBuf;digitBuf="";o.classList.remove("on");
+const c=list()[n-1];
+if(!c||kindOf(c)!=="live"||!c.url){toast("אין ערוץ חי מספר "+n+" ברשימה");return}
+if(browseOpen)switchToChannel(c);
+else{const pool=browseLive();
+play(c.name,c.url,c.name,null,{item:c,pool,index:Math.max(0,pool.indexOf(c))})}};
+if(digitBuf.length>=4)go();else digitTimer=setTimeout(go,1100)}
+$("#browseSearch").addEventListener("input",()=>{if(!browseOpen)return;
+if($("#browse").classList.contains("guide-mode"))toggleBrowseGuide();
+renderBrowseList(false)});
+$("#browseBack").onclick=()=>closeBrowse(true);
+$("#browseStop").onclick=()=>{closeBrowse(false);stopPlayer()};
+$("#browseLast").onclick=recallLast;
+$("#browseGuideBtn").onclick=toggleBrowseGuide;
+$("#miniMute").onclick=()=>{$("#playerMute").click();updateMini()};
+$("#miniFull").onclick=()=>closeBrowse(true);
+$("#playerBrowse").onclick=()=>openBrowse("browse");
+$("#playerGuide").onclick=()=>openBrowse("guide");
+$("#playerLast").onclick=recallLast;
+$("#playerSearchBrowse").onclick=()=>openBrowse("browse",true);
+
 /* radio */
 let radioAudio=new Audio(),radioCur=null;
 $("#wave").innerHTML=Array.from({length:42},(_,i)=>`<i style="height:${18+Math.abs(Math.sin(i*1.7))*70}%"></i>`).join("");
@@ -1687,7 +2246,7 @@ const r=radio;if(!r.length){$("#radioRow").innerHTML="<p>אין תחנות רד�
 $("#radioRow").innerHTML=r.map((c,i)=>tile({...c,sub:c.group||"רדיו"},50000+i)).join("");
 $$("#radioRow [data-play]").forEach(el=>el.onclick=()=>{
 const c=r[+el.dataset.play-50000];
-if(c.demo||!c.url){toast("טענו קובץ רדיו משלכם במקורות שלי");return}
+if(!c.url){toast("טענו קובץ רדיו משלכם במקורות שלי");return}
 radioCur=c;radioAudio.src=c.url;radioAudio.play().catch(()=>toast("התחנה לא נפתחה"));
 $("#radioName").textContent=c.name;$("#radioBar").classList.add("on","playing");$("#radioPlay").textContent="⏸"})}
 $("#radioPlay").onclick=()=>{if(radioAudio.paused){radioAudio.play();$("#radioPlay").textContent="⏸";$("#radioBar").classList.add("playing")}
@@ -1726,28 +2285,26 @@ const AVATARS=[
 {id:"rainbow",label:"קשת",bg:"linear-gradient(135deg,#312e81,#2563eb)",svg:'<svg viewBox="0 0 100 100" fill="none" stroke-width="9" stroke-linecap="round"><path d="M14 82a36 36 0 0 1 72 0" stroke="#ff2e88"/><path d="M26 82a24 24 0 0 1 48 0" stroke="#ffc93d"/><path d="M38 82a12 12 0 0 1 24 0" stroke="#19d3ff"/></svg>'},
 {id:"note",label:"מוזיקה",bg:"linear-gradient(135deg,#7b2ff7,#ff2e88)",svg:'<svg viewBox="0 0 100 100"><path d="M62 14v44" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M62 14c10 2 18 8 20 18-6-6-12-9-20-10Z" fill="#fff"/><ellipse cx="48" cy="66" rx="15" ry="11" fill="#fff" transform="rotate(-18 48 66)"/></svg>'}];
 const WALLS=[
-{id:"stadium",label:"אצטדיון",css:"url(assets/hero-stadium.webp) center/cover",img:"assets/hero-stadium.webp"},
-{id:"jerusalem",label:"ירושלים",css:"url(assets/poster-jerusalem.webp) center/cover",img:"assets/poster-jerusalem.webp"},
-{id:"neon",label:"ניאון",css:"linear-gradient(135deg,#ff2e88,#7b2ff7 55%,#19d3ff)"},
+{id:"aurora",label:"אורורה",css:"linear-gradient(135deg,#ff2e88,#7b2ff7 55%,#19d3ff)"},
+{id:"royal",label:"סגול מלכותי",css:"linear-gradient(135deg,#2a0a4a,#7b2ff7 60%,#ff2e88)"},
+{id:"ocean",label:"אוקיינוס",css:"linear-gradient(135deg,#04101e,#0ea5e9 60%,#2ee66b)"},
+{id:"gold",label:"זהב",css:"linear-gradient(135deg,#1a1206,#b45309 55%,#ffc93d)"},
 {id:"sunset",label:"שקיעה",css:"linear-gradient(135deg,#f59e0b,#ff2e88 60%,#7b2ff7)"},
 {id:"sea",label:"ים",css:"linear-gradient(135deg,#0ea5e9,#059669)"},
 {id:"night",label:"לילה",css:"linear-gradient(135deg,#0b1026,#312e81 60%,#7b2ff7)"},
-{id:"gold",label:"זהב",css:"linear-gradient(135deg,#1e3a8a,#b45309)"},
 {id:"forest",label:"יער",css:"linear-gradient(135deg,#064e3b,#059669 60%,#84cc16)"}];
 const avatarOf=p=>AVATARS.find(a=>a.id===p.avatar)||AVATARS[0];
 function avatarHTML(p){return p.avatarImg?`<img src="${esc(p.avatarImg)}" alt="">`:
 `<span style="display:grid;place-items:center;width:100%;height:100%;background:${avatarOf(p).bg}">${avatarOf(p).svg}</span>`}
 function wallCss(p){if(p.wallImg)return `url(${p.wallImg}) center/cover`;
 const w=WALLS.find(x=>x.id===p.wall);if(w)return w.css;
-return p.wall||WALLS[2].css}
+return (p.wall&&p.wall.startsWith("linear-gradient"))?p.wall:WALLS[0].css}
 function applyProfile(p){if(!p)return;
 $("#sideProfileName").textContent="שלום, "+p.name;
 $("#sideAvatar").innerHTML=avatarHTML(p);
 const m=$("#mAvatar");if(m)m.innerHTML=avatarHTML(p);
 $("#greet").textContent=greeting()+", "+p.name;
-const hero=$(".hero-photo");
-if(hero){const w=WALLS.find(x=>x.id===p.wall);
-hero.src=p.wallImg||(w&&w.img)||"assets/hero-stadium.webp"}}
+}
 function renderProfiles(){
 $("#profileGrid").innerHTML=PROFILES.map(p=>`<div class="profile ${p.id===profileId?"sel":""}">
 <button class="p-main" data-profile="${esc(p.id)}" aria-label="כניסה כ${esc(p.name)}">
@@ -1781,7 +2338,7 @@ $("#pfName").value=p?p.name:"";
 const ageSel=$("#pfAge");
 ageSel.value=p?([...ageSel.options].find(o=>o.value===p.max+"|"+p.age)||[...ageSel.options].find(o=>+o.value.split("|")[0]===p.max)||ageSel.options[3]).value:"99|18+";
 selAvatar=p&&p.avatar?p.avatar:"sparrow";
-selWall=p&&WALLS.some(w=>w.id===p.wall)?p.wall:"neon";
+selWall=p&&WALLS.some(w=>w.id===p.wall)?p.wall:"aurora";
 upAvatar=p?p.avatarImg||null:null;upWall=p?p.wallImg||null:null;
 $("#pfPin").value="";$("#pfPinClear").checked=false;
 const hasPin=p&&!!store.get("sparrow-pin-"+p.id,"");
@@ -2019,12 +2576,12 @@ const SERVICES=[
 $("#serviceGrid").innerHTML=SERVICES.map(([n,d,u])=>
 `<a class="card" href="${u}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>${n}</b><span>${d}</span></a>`).join("");
 /* install + update */
-const REL="https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/";
-const INSTALL=[["🤖 אנדרואיד / Android TV","SparrowTV-android.apk","גרסה 0.16.0 · פתחו את ה־APK ואשרו התקנה · בטלוויזיה: Downloader, USB או adb"],
-["🪟 Windows","SparrowTV-0.16.0-win-x64.exe","לחיצה כפולה · מידע נוסף ← הפעל בכל זאת"],
-["🍎 Mac (Apple Silicon)","SparrowTV-0.16.0-mac-arm64.dmg","גררו ל־Applications"],
-["🐧 Linux","SparrowTV-0.16.0-linux-x86_64.AppImage","הרשאת הפעלה ולחיצה"],
-["📺 LG webOS","tv.sparrow.app_0.16.0_all.ipk","דרך Developer Mode"],
+const REL="https://github.com/Technix-il/sparrow-tv/releases/download/v0.17.0/";
+const INSTALL=[["🤖 אנדרואיד / Android TV","SparrowTV-android.apk","גרסה 0.17.0 · פתחו את ה־APK ואשרו התקנה · בטלוויזיה: Downloader, USB או adb"],
+["🪟 Windows","SparrowTV-0.17.0-win-x64.exe","לחיצה כפולה · מידע נוסף ← הפעל בכל זאת"],
+["🍎 Mac (Apple Silicon)","SparrowTV-0.17.0-mac-arm64.dmg","גררו ל־Applications"],
+["🐧 Linux","SparrowTV-0.17.0-linux-x86_64.AppImage","הרשאת הפעלה ולחיצה"],
+["📺 LG webOS","tv.sparrow.app_0.17.0_all.ipk","דרך Developer Mode"],
 ["📺 סמסונג Tizen","SparrowTV-tizen-project.zip","חתימה ב־Tizen Studio"]];
 $("#installGrid").innerHTML=INSTALL.map(([n,f,d])=>
 `<a class="card" href="${REL+f}" style="text-decoration:none;color:inherit"><b>${n}</b><span>${d}</span></a>`).join("")
@@ -2062,10 +2619,32 @@ applyProfile(PROFILES.find(x=>x.id===profileId)||PROFILES[3]);
 const bell=()=>show("guide");$("#bellBtn").onclick=bell;$("#bellBtnM").onclick=bell;
 /* keyboard / remote */
 document.addEventListener("keydown",e=>{
-if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+const inInput=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+if(inInput){
+if(browseOpen&&document.activeElement.id==="browseSearch"){
+if(e.key==="Escape"){e.preventDefault();document.activeElement.blur();
+const row=$("#browseGrid .browse-row");if(row)row.focus();return}
+if(e.key==="Enter"){e.preventDefault();const row=$("#browseGrid .browse-row");if(row)row.focus();return}}
+return}
 const playerOn=$("#player").classList.contains("on");
 const chanUp=e.key==="ChannelUp"||e.key==="MediaChannelUp"||e.key==="PageUp"||e.keyCode===166;
 const chanDown=e.key==="ChannelDown"||e.key==="MediaChannelDown"||e.key==="PageDown"||e.keyCode===167;
+const guideKey=["Guide","MediaGuide","TVGuide","EPG","ProgramGuide"].includes(e.key)||[172,458].includes(e.keyCode);
+const backKey=["Escape","BrowserBack","GoBack","Backspace"].includes(e.key)||e.keyCode===4;
+const lastKey=["MediaLast","LastChannel","ChannelReturn"].includes(e.key)||e.key==="l"||e.key==="L";
+if(browseOpen){
+if(backKey){e.preventDefault();closeBrowse(true);return}
+if(guideKey||e.key==="g"||e.key==="G"){e.preventDefault();toggleBrowseGuide();return}
+if(chanUp||chanDown){e.preventDefault();zap(chanUp?1:-1);return}
+if(/^[0-9]$/.test(e.key)){e.preventDefault();handleDigit(e.key);return}
+if(lastKey){e.preventDefault();recallLast();return}
+if(e.key==="m"||e.key==="M"){$("#playerMute").click();updateMini();return}
+if(e.key==="f"||e.key==="F"){e.preventDefault();closeBrowse(true);return}
+if(e.key==="/"||e.key==="s"||e.key==="S"){e.preventDefault();
+if($("#browse").classList.contains("guide-mode"))toggleBrowseGuide();
+$("#browseSearch").focus();return}
+if(e.key.startsWith("Arrow")){e.preventDefault();spatialMove(e.key);return}
+return}
 if(playerOn&&(chanUp||chanDown||e.key==="ArrowUp"||e.key==="ArrowDown")){
 e.preventDefault();
 if(!$("#playerMenu").hidden){
@@ -2074,14 +2653,15 @@ const n=(e.key==="ArrowDown"||chanDown)?i+1:i-1;
 (btns[n]||btns[0]).focus();return}
 zap(chanUp||e.key==="ArrowUp"?1:-1);return}
 if(playerOn){
-if(e.key==="Escape"||e.key==="BrowserBack"||e.key==="GoBack"){
-e.preventDefault();
+if(guideKey||e.key==="g"||e.key==="G"){e.preventDefault();openBrowse("guide");return}
+if(backKey){e.preventDefault();
 if(!$("#playerMenu").hidden)hidePlayerMenu();
 else if(!$("#playerInfo").hidden)$("#playerInfo").hidden=true;
-else $("#playerClose").click();return}
-if(/^[1-9]$/.test(e.key)&&playing&&playing.pool&&playing.pool[+e.key-1]){
-e.preventDefault();const item=playing.pool[+e.key-1];
-play(item.name,item.url,item.chan||item.name,null,{item,pool:playing.pool,index:+e.key-1});return}
+else openBrowse("browse");return}
+if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();spatialMove(e.key);return}
+if(/^[0-9]$/.test(e.key)){e.preventDefault();handleDigit(e.key);return}
+if(lastKey){e.preventDefault();recallLast();return}
+if(e.key==="/"||e.key==="s"||e.key==="S"){e.preventDefault();openBrowse("browse",true);return}
 if(e.key==="m"||e.key==="M"){$("#playerMute").click();return}
 if(e.key==="f"||e.key==="F"){$("#playerFull").click();return}
 if(e.key==="i"||e.key==="I"){$("#playerEpg").click();return}
@@ -2094,6 +2674,8 @@ e.preventDefault();spatialMove(e.key)}});
    Sidebar is on the right (RTL): ArrowLeft leaves it into content,
    ArrowRight from content returns to the sidebar. */
 function focusables(){return $$("button,a,input,select,[tabindex]").filter(el=>{
+if(browseOpen&&!el.closest("#browse,#player.mini"))return false;
+if(!browseOpen&&$("#player").classList.contains("on")&&!el.closest("#player"))return false;
 if(el.disabled||el.closest("#intro.hide,#bottomNav,#chips,.view:not(.on)"))return false;
 const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=="hidden"})}
 function spatialMove(key){
@@ -2118,59 +2700,127 @@ if(score<bestScore){bestScore=score;best=el}}
 if(best){best.focus({preventScroll:false});best.scrollIntoView({block:"nearest",inline:"nearest"})}
 else if(key==="ArrowRight"&&!inSide){const b=$("#sideMenu button.on")||$("#sideMenu button");if(b)b.focus()}
 else if(key==="ArrowLeft"&&inSide){const b=focusables().find(el=>!el.closest("#side"));if(b)b.focus()}}
-/* intro + house sound 122 BPM, synthesized, original */
-let audioCtx=null,soundTimer=null,step=0;
-function houseStep(){
-const t=audioCtx.currentTime,bpm=122,spb=60/bpm/2;
-const kick=()=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();
-o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);
-g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);
-o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+.18)};
-const hat=()=>{const b=audioCtx.createBuffer(1,audioCtx.sampleRate*.05,audioCtx.sampleRate);
-const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
-const s=audioCtx.createBufferSource();s.buffer=b;
-const f=audioCtx.createBiquadFilter();f.type="highpass";f.frequency.value=7000;
-const g=audioCtx.createGain();g.gain.value=.18;s.connect(f).connect(g).connect(audioCtx.destination);s.start(t)};
-const notes=[220,261.63,329.63,392,329.63,261.63,196,261.63];
-const bass=()=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sawtooth";
-o.frequency.value=notes[step%notes.length]/2;
-const f=audioCtx.createBiquadFilter();f.type="lowpass";f.frequency.value=700;
-g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+spb*.9);
-o.connect(f).connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+spb)};
-if(step%2===0)kick();else hat();bass();step++}
-function startSound(){if(soundTimer)return Promise.resolve(true);
+/* v0.17.0 short logo intro: original synthesized sound variants, rotating by
+   default (no copied network jingle, no external audio, no house loop). */
+const INTRO_SOUNDS=[
+{id:"cinematic",label:"🎬 עלייה קולנועית"},
+{id:"chime",label:"🔔 פעמון בהיר"},
+{id:"strings",label:"🎻 מיתרים חמים"},
+{id:"pulse",label:"🥁 פעימה קצבית"}];
+(function introParticles(){const box=$("#introParticles");if(!box)return;
+const n=TV_PERF?10:26;let html="";
+for(let i=0;i<n;i++){const size=4+Math.random()*9;
+html+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${size.toFixed(0)}px;height:${size.toFixed(0)}px;animation-delay:${(Math.random()*1.5).toFixed(2)}s"></i>`}
+box.innerHTML=html})();
+let audioCtx=null,introMaster=null,introNodes=[],introPlaying=false,introChosen=null;
+let introSoundMode=store.get("sparrow-intro-sound","random");
+if(!["random","off",...INTRO_SOUNDS.map(x=>x.id)].includes(introSoundMode))introSoundMode="random";
+let introVolume=Math.min(100,Math.max(0,+store.get("sparrow-intro-volume",80)||0));
+function pickIntroSound(){if(introSoundMode==="off")return null;
+if(introSoundMode!=="random")return introSoundMode;
+const last=store.get("sparrow-intro-last","");
+const pool=INTRO_SOUNDS.map(x=>x.id).filter(id=>id!==last);
+const id=pool[Math.floor(Math.random()*pool.length)]||INTRO_SOUNDS[0].id;
+store.set("sparrow-intro-last",id);return id}
+function introTone(o){const t0=audioCtx.currentTime+(o.at||0),osc=audioCtx.createOscillator(),g=audioCtx.createGain();
+osc.type=o.type||"sine";osc.frequency.setValueAtTime(o.freq,t0);
+if(o.slideTo)osc.frequency.exponentialRampToValueAtTime(o.slideTo,t0+(o.dur||1));
+let node=osc;
+if(o.filter){const f=audioCtx.createBiquadFilter();f.type="lowpass";f.frequency.value=o.filter;osc.connect(f);node=f}
+const peak=o.gain||.12,atk=o.attack||.02;
+g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(peak,t0+atk);
+g.gain.exponentialRampToValueAtTime(.0001,t0+(o.dur||1));
+node.connect(g);g.connect(introMaster);osc.start(t0);osc.stop(t0+(o.dur||1)+.05);
+introNodes.push(osc)}
+function introNoise(at,dur,gain,freq){const t0=audioCtx.currentTime+at;
+const len=Math.max(1,Math.floor(audioCtx.sampleRate*dur)),buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),d=buf.getChannelData(0);
+for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+const src=audioCtx.createBufferSource();src.buffer=buf;
+const f=audioCtx.createBiquadFilter();f.type="bandpass";f.frequency.value=freq||5000;f.Q.value=.8;
+const g=audioCtx.createGain();g.gain.setValueAtTime(gain,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+src.connect(f);f.connect(g);g.connect(introMaster);src.start(t0);introNodes.push(src)}
+function introKick(at,gain){const t0=audioCtx.currentTime+at,osc=audioCtx.createOscillator(),g=audioCtx.createGain();
+osc.frequency.setValueAtTime(140,t0);osc.frequency.exponentialRampToValueAtTime(48,t0+.13);
+g.gain.setValueAtTime(gain||.32,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.18);
+osc.connect(g);g.connect(introMaster);osc.start(t0);osc.stop(t0+.2);introNodes.push(osc)}
+function composeIntro(id){
+if(id==="cinematic"){ /* low swell, rising sweep, open chord sparkle */
+introTone({freq:65.41,type:"sine",dur:2.5,gain:.20,attack:.45});
+introTone({freq:98,type:"triangle",dur:2.4,gain:.12,attack:.5});
+introTone({freq:196,type:"sawtooth",slideTo:783.99,at:.25,dur:1.35,gain:.045,attack:.25,filter:1800});
+[261.63,329.63,392,587.33].forEach((f,i)=>introTone({freq:f,type:"triangle",at:1.15+i*.16,dur:1.25,gain:.10,attack:.03}));
+introNoise(1.15,.7,.035,6500)}
+else if(id==="chime"){ /* bright marimba-like pop, original four-note figure */
+introNoise(0,.08,.10,2400);
+[659.25,783.99,987.77,1318.51].forEach((f,i)=>{introTone({freq:f,type:"sine",at:.08+i*.22,dur:.85,gain:.16,attack:.008});
+introTone({freq:f*2,type:"sine",at:.08+i*.22,dur:.35,gain:.035,attack:.005})});
+introTone({freq:329.63,type:"triangle",at:.08,dur:1.5,gain:.07,attack:.02});
+introTone({freq:1318.51,type:"sine",at:1.18,dur:1.15,gain:.07,attack:.01})}
+else if(id==="strings"){ /* warm detuned pad, two slow original chords */
+[[146.83,220,293.66,349.23],[196,293.66,392,493.88]].forEach((chord,ci)=>{
+chord.forEach(f=>[-4,3].forEach(det=>introTone({freq:f*Math.pow(2,det/1200),type:"sawtooth",at:ci*1.05,dur:1.65,gain:.028,attack:.42,filter:1250})))});
+[587.33,739.99,880].forEach((f,i)=>introTone({freq:f,type:"triangle",at:.55+i*.42,dur:.9,gain:.055,attack:.04}))}
+else{ /* pulse: short original rhythm, ends by itself */
+[0,.42,.84,1.26,1.68].forEach((at,i)=>introKick(at,i===4?.38:.28));
+[.21,.63,1.05,1.47].forEach(at=>introNoise(at,.05,.055,8000));
+[220,261.63,329.63,392,523.25].forEach((f,i)=>introTone({freq:f,type:"triangle",at:i*.42,dur:.38,gain:.11,attack:.01,filter:2200}));
+introTone({freq:110,type:"sine",dur:2.2,gain:.10,attack:.08})}}
+function stopIntroSound(){introNodes.forEach(n=>{try{n.stop()}catch(e){}try{n.disconnect()}catch(e){}});
+introNodes=[];introPlaying=false;
+const b=$("#soundBtn");if(b)b.textContent=introSoundMode==="off"?"🔇 צליל אינטרו כבוי":"🔊 צליל אינטרו"}
+function playIntroSound(id){if(!id)return Promise.resolve(false);
 try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
 return audioCtx.resume().then(()=>{if(audioCtx.state!=="running")return false;
-houseStep();soundTimer=setInterval(houseStep,60/122/2*1000);
-$("#soundBtn").textContent="🔇 עצור סאונד";return true}).catch(()=>false)}catch(e){return Promise.resolve(false)}}
-function stopSound(){if(soundTimer){clearInterval(soundTimer);soundTimer=null}
-$("#soundBtn").textContent="🔊 הפעל סאונד"}
-$("#soundBtn").onclick=()=>{if(soundTimer)stopSound();else startSound()};
+stopIntroSound();
+introMaster=audioCtx.createGain();introMaster.gain.value=(introVolume/100)*.9;
+const comp=audioCtx.createDynamicsCompressor();
+introMaster.connect(comp);comp.connect(audioCtx.destination);
+composeIntro(id);introPlaying=true;introChosen=id;
+const b=$("#soundBtn");if(b)b.textContent="🔇 עצור צליל";
+setTimeout(()=>{if(introChosen===id)stopIntroSound()},3000);
+return true}).catch(()=>false)}catch(e){return Promise.resolve(false)}}
+function startIntroSound(){introChosen=pickIntroSound();return playIntroSound(introChosen)}
+/* intro sound settings: mode + per-variant preview + volume, persisted */
+(function bindIntroSoundSettings(){const sel=$("#introSoundMode"),vol=$("#introSoundVol"),out=$("#introSoundVolVal"),box=$("#introSoundPreviews");
+if(sel){sel.value=introSoundMode;sel.onchange=()=>{introSoundMode=sel.value;store.set("sparrow-intro-sound",introSoundMode);
+stopIntroSound();toast(introSoundMode==="off"?"צליל אינטרו כבוי":introSoundMode==="random"?"צליל אינטרו אחר בכל הפעלה":"צליל אינטרו קבוע: "+sel.options[sel.selectedIndex].textContent)}}
+if(vol){vol.value=introVolume;if(out)out.textContent=introVolume+"%";
+vol.oninput=()=>{introVolume=+vol.value;if(out)out.textContent=introVolume+"%";
+store.set("sparrow-intro-volume",introVolume);
+if(introMaster)introMaster.gain.value=(introVolume/100)*.9}}
+stopIntroSound();
+if(box){box.innerHTML=INTRO_SOUNDS.map(x=>`<button type="button" data-intro-preview="${x.id}">▶ ${x.label}</button>`).join("");
+$$("[data-intro-preview]").forEach(b=>b.onclick=()=>playIntroSound(b.dataset.introPreview).then(ok=>{
+if(!ok)toast("הדפדפן חסם צליל — לחצו שוב")}))}})();
 let introDone=false,introTimer=null;
 function enterApp(){if(introDone)return;introDone=true;clearTimeout(introTimer);
-$("#intro").classList.add("hide");stopSound();renderHome();
+$("#intro").classList.add("hide");stopIntroSound();renderHome();
 const first=$("#sideMenu button.on")||$("#sideMenu button");if(first)first.focus()}
-/* TV intro: focus enter, remote skips instantly, auto-skip 4s.
-   Music: autoplay attempted; browsers/WebView may block audio until a
-   user gesture, so first keypress/click starts it if still on intro. */
+/* Short intro (~3.2s) then straight into the app. Sound is attempted at once
+   (Android TV/WebView usually allows it); browsers may block audio until a
+   gesture, in which case the first press simply skips into the app. */
 (function initIntro(){
-const btn=$("#enterBtn");setTimeout(()=>btn.focus(),50);btn.focus();
-startSound();
-if(typeof TV_PERF!=="undefined"&&TV_PERF)introTimer=setTimeout(enterApp,4000);
+const btn=$("#enterBtn");btn.focus();setTimeout(()=>btn.focus(),50);
+startIntroSound();
+introTimer=setTimeout(enterApp,3200);
 document.addEventListener("keydown",e=>{
 if(introDone||$("#intro").classList.contains("hide"))return;
-const skip=e.key.startsWith("Arrow")||["Enter"," ","Escape","BrowserBack","GoBack","Backspace"].includes(e.key)||[13,23,66,4,27,37,38,39,40].includes(e.keyCode);
-startSound();
-if(skip){e.preventDefault();e.stopPropagation();enterApp()}},true);
-document.addEventListener("pointerdown",()=>{if(!introDone)startSound()},{once:false});
+e.preventDefault();e.stopPropagation();enterApp()},true);
+document.addEventListener("pointerdown",e=>{
+if(introDone||$("#intro").classList.contains("hide"))return;
+if(e.target.closest&&e.target.closest("#soundBtn"))return;
+enterApp()},true);
 })();
 $("#enterBtn").onclick=enterApp;
+$("#soundBtn").onclick=e=>{e.stopPropagation();
+if(introPlaying)stopIntroSound();
+else playIntroSound(introSoundMode==="off"?"chime":(introChosen||pickIntroSound()))};
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
 let swReloaded=false;
 navigator.serviceWorker.addEventListener("controllerchange",()=>{
-if(swReloaded||sessionStorage.getItem("sparrow-sw-reloaded-0160"))return;
-swReloaded=true;sessionStorage.setItem("sparrow-sw-reloaded-0160","1");location.reload()});
-navigator.serviceWorker.register("sw.js?v=0.16.0",{updateViaCache:"none"})
+if(swReloaded||sessionStorage.getItem("sparrow-sw-reloaded-0170"))return;
+swReloaded=true;sessionStorage.setItem("sparrow-sw-reloaded-0170","1");location.reload()});
+navigator.serviceWorker.register("sw.js?v=0.17.0",{updateViaCache:"none"})
 .then(r=>r.update()).catch(()=>{});}
 
 /* split screen 2-4, voice search, screensaver, health + failover */
@@ -2239,34 +2889,47 @@ $("#setSaver").value=String(saverMin);
 function ssTick(){const d=new Date();
 $("#ssClock").textContent=d.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});
 $("#ssDate").textContent=d.toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long"})}
-/* themes + backgrounds (original gradients / own images only) */
+/* premium color themes only: accents/gradients, no photo backgrounds in UI.
+   Israel landscape images live ONLY in the screensaver pool below. */
 const THEMES=[
-{id:"cinema",label:"🎬 קולנוע",img:"",css:"linear-gradient(135deg,#2a0a10,#e50914 60%,#ffc93d)"},
-{id:"jerusalem",label:"🕌 ירושלים",img:"assets/poster-jerusalem.webp",css:"url(assets/poster-jerusalem.webp) center/cover"},
-{id:"nature",label:"🌿 טבע",img:"",css:"linear-gradient(135deg,#04120c,#0e7a5f 55%,#2ee66b)"},
-{id:"neon",label:"✨ ניאון",img:"assets/hero-stadium.webp",css:"linear-gradient(135deg,#ff2e88,#7b2ff7 55%,#19d3ff)"},
-{id:"minimal",label:"◐ מינימלי",img:"",css:"linear-gradient(135deg,#3a3a3c,#0a0a0c)"}];
-let themeId=store.get("sparrow-theme","neon"),themeTimer=null;
-function applyTheme(id,save=true){const t=THEMES.find(x=>x.id===id)||THEMES[3];themeId=t.id;
+{id:"aurora",label:"✨ אורורה",css:"linear-gradient(135deg,#ff2e88,#7b2ff7 55%,#19d3ff)"},
+{id:"cinema",label:"🎬 קולנוע",css:"linear-gradient(135deg,#e50914,#7a0c14 55%,#ffc93d)"},
+{id:"royal",label:"👑 סגול מלכותי",css:"linear-gradient(135deg,#2a0a4a,#7b2ff7 60%,#ff2e88)"},
+{id:"ocean",label:"🌊 אוקיינוס",css:"linear-gradient(135deg,#04101e,#0ea5e9 60%,#2ee66b)"},
+{id:"gold",label:"🏆 זהב",css:"linear-gradient(135deg,#1a1206,#b45309 55%,#ffc93d)"},
+{id:"minimal",label:"◐ מינימלי",css:"linear-gradient(135deg,#3a3a3c,#1c1c1e)"}];
+let themeId=store.get("sparrow-theme","");
+/* migrate old landscape/photo theme ids to premium color themes */
+const THEME_MIGRATE={"israel-jerusalem":"gold","israel-galilee":"ocean","israel-dead-sea":"cinema","israel-carmel-coast":"ocean",jerusalem:"gold",nature:"ocean",neon:"aurora"};
+if(THEME_MIGRATE[themeId])themeId=THEME_MIGRATE[themeId];
+if(!THEMES.some(t=>t.id===themeId))themeId="aurora";
+let themeTimer=null;
+function applyTheme(id,save=true){const t=THEMES.find(x=>x.id===id)||THEMES[0];themeId=t.id;
 document.body.dataset.theme=t.id;
-const hero=$(".hero-photo");if(hero&&t.img)hero.src=t.img;
 $$("#themePicks .theme-pick").forEach(b=>b.classList.toggle("on",b.dataset.theme===t.id));
 if(save)store.set("sparrow-theme",t.id)}
-$("#themePicks").innerHTML=THEMES.map(t=>`<button type="button" class="theme-pick" data-theme="${t.id}" style="background:${t.css}">${t.label}</button>`).join("");
-$$("#themePicks .theme-pick").forEach(b=>b.onclick=()=>{applyTheme(b.dataset.theme);toast("ערכת נושא: "+b.textContent)});
+$("#themePicks").innerHTML=THEMES.map(t=>`<button type="button" class="theme-pick" data-theme="${t.id}" style="background:${t.css}" aria-label="ערכת נושא ${t.label}"><span>${t.label}</span></button>`).join("");
+$$("#themePicks .theme-pick").forEach(b=>b.onclick=()=>{applyTheme(b.dataset.theme);toast("ערכת נושא: "+b.textContent.trim())});
 const rotBox=$("#setThemeRotate");rotBox.checked=!!store.get("sparrow-theme-rotate",false);
 function armThemeRotate(){clearInterval(themeTimer);if(!rotBox.checked)return;
 themeTimer=setInterval(()=>{const i=THEMES.findIndex(t=>t.id===themeId);
 applyTheme(THEMES[(i+1)%THEMES.length].id)},60000)}
 rotBox.onchange=()=>{store.set("sparrow-theme-rotate",rotBox.checked);armThemeRotate();
-toast(rotBox.checked?"ערכות יתחלפו אוטומטית כל דקה":"סיבוב ערכות כבוי")};
+toast(rotBox.checked?"ערכות הצבע יתחלפו אוטומטית כל דקה":"סיבוב ערכות כבוי")};
 applyTheme(themeId,false);armThemeRotate();
 /* screensaver slideshow: posters/logos from user's loaded list + theme images, with clock */
-function ssPool(){const pool=[];
-(vod||[]).forEach(s=>{const img=s.poster||s.image;if(img)pool.push({img,cap:s.name||s.title||""})});
-(channels||[]).forEach(c=>{const img=c.poster||c.logo;if(img)pool.push({img,cap:c.name||""})});
-THEMES.forEach(t=>{if(t.img)pool.push({img:t.img,cap:"Sparrow TV · "+t.label})});
-return pool.length?pool:[{img:"assets/hero-stadium.webp",cap:"Sparrow TV"},{img:"assets/poster-jerusalem.webp",cap:"Sparrow TV"}]}
+/* Israel landscapes: screensaver ONLY, never intro/home/themes/profiles */
+const SS_LANDSCAPES=[
+{label:"ירושלים",img:"assets/themes/israel-jerusalem.webp"},
+{label:"גליל וכנרת",img:"assets/themes/israel-galilee.webp"},
+{label:"ים המלח והנגב",img:"assets/themes/israel-dead-sea.webp"},
+{label:"כרמל וחוף הים",img:"assets/themes/israel-carmel-coast.webp"}];
+function ssPool(){const pool=[],seen=new Set();
+const add=(img,cap)=>{if(img&&!seen.has(img)){seen.add(img);pool.push({img,cap:cap||""})}};
+SS_LANDSCAPES.forEach(l=>add(l.img,"Sparrow TV · "+l.label));
+(vod||[]).forEach(s=>add(s.poster||s.image,s.name||s.title||""));
+(channels||[]).forEach(c=>add(c.poster||c.logo,c.name||""));
+return pool}
 let ssIdx=0;
 function ssShow(pool){const a=$("#ssImgA"),b=$("#ssImgB"),front=a.classList.contains("on")?b:a,back=front===a?b:a;
 const item=pool[ssIdx%pool.length];ssIdx++;
