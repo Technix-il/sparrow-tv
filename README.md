@@ -1,26 +1,26 @@
 # Sparrow TV 🐦📺
 
-**גרסה נוכחית: 0.15.0** — ניווט דו־כיווני (two-way navigation), הסרת מצב ההדגמה (demo removed), דילוג אוטומטי על האינטרו בשלט, ניווט נקי בסגנון Netflix ואריחי לוגו ברורים · גרסה חדשה פעם בחודש עם תיקוני באגים ושדרוגים.
+**גרסה נוכחית: 0.16.0** — עיצוב מנצח וערכות נושא (winning design themes), VOD מאוחד (unified VOD), ניווט דו־כיווני והסרת הדגמה, דילוג אוטומטי על האינטרו בשלט, ניווט נקי בסגנון Netflix ואריחי לוגו ברורים · גרסה חדשה פעם בחודש עם תיקוני באגים ושדרוגים.
 
 ## ⬇️ הורדת קבצי התקנה
 
-**לחצו על הקישור של המכשיר שלכם — הקובץ יורד מיד. כל הקישורים כאן הם מגרסה 0.15.0 (האחרונה):**
+**לחצו על הקישור של המכשיר שלכם — הקובץ יורד מיד. כל הקישורים כאן הם מגרסה 0.16.0 (האחרונה):**
 
 | מכשיר | הורדה | איך מתקינים |
 |---|---|---|
-| 🤖 **אנדרואיד / Android TV / MiBox** | **[⬇️ SparrowTV-android.apk](https://github.com/Technix-il/sparrow-tv/releases/download/v0.15.0/SparrowTV-android.apk)** | מורידים את ה־APK ופותחים אותו במכשיר, מאשרים התקנה. בטלוויזיה: דרך אפליקציית Downloader או דיסק און קי |
-| 🪟 **Windows** | **[⬇️ SparrowTV-0.1.0-win-x64.exe](https://github.com/Technix-il/sparrow-tv/releases/download/v0.15.0/SparrowTV-0.1.0-win-x64.exe)** | לוחצים פעמיים על הקובץ. אם מופיעה אזהרה: "מידע נוסף" ← "הפעל בכל זאת" |
-| 🍏 **Mac** | **[⬇️ SparrowTV-0.1.0-mac-arm64.dmg](https://github.com/Technix-il/sparrow-tv/releases/download/v0.15.0/SparrowTV-0.1.0-mac-arm64.dmg)** | פותחים את ה־DMG, גוררים את האפליקציה לתיקיית **Applications** (לא לפתוח מתוך ה־DMG). בפעם הראשונה: לחיצה ימנית על האפליקציה ב־Applications ← **פתח** ← **פתח**. אם מופיע "is damaged": פותחים Terminal ומריצים בדיוק: `xattr -cr "/Applications/Sparrow TV.app"` ואז פותחים שוב |
-| 🐧 **Linux** | **[⬇️ AppImage](https://github.com/Technix-il/sparrow-tv/releases/download/v0.15.0/SparrowTV-0.1.0-linux-x86_64.AppImage)** · **[⬇️ deb](https://github.com/Technix-il/sparrow-tv/releases/download/v0.15.0/SparrowTV-0.1.0-linux-amd64.deb)** | AppImage: נותנים הרשאת הפעלה ולוחצים. deb: מתקינים כמו כל חבילה |
-| 📺 **LG webOS** | **[⬇️ tv.sparrow.app_0.1.0_all.ipk](https://github.com/Technix-il/sparrow-tv/releases/download/v0.15.0/tv.sparrow.app_0.1.0_all.ipk)** | מתקינים דרך Developer Mode בטלוויזיה (הסבר מלא למטה) |
-| 🔷 **Samsung Tizen** | **[⬇️ SparrowTV-tizen-project.zip](https://github.com/Technix-il/sparrow-tv/releases/download/v0.15.0/SparrowTV-tizen-project.zip)** | סמסונג דורשת חתימה אישית ב־Tizen Studio במחשב (הסבר ב־`tizen/README.md`) |
+| 🤖 **אנדרואיד / Android TV / MiBox** | **[⬇️ SparrowTV-android.apk](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/SparrowTV-android.apk)** | מורידים את ה־APK ופותחים אותו במכשיר, מאשרים התקנה. בטלוויזיה: דרך אפליקציית Downloader או דיסק און קי |
+| 🪟 **Windows** | **[⬇️ SparrowTV-0.1.0-win-x64.exe](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/SparrowTV-0.1.0-win-x64.exe)** | לוחצים פעמיים על הקובץ. אם מופיעה אזהרה: "מידע נוסף" ← "הפעל בכל זאת" |
+| 🍏 **Mac** | **[⬇️ SparrowTV-0.1.0-mac-arm64.dmg](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/SparrowTV-0.1.0-mac-arm64.dmg)** | פותחים את ה־DMG, גוררים את האפליקציה לתיקיית **Applications** (לא לפתוח מתוך ה־DMG). בפעם הראשונה: לחיצה ימנית על האפליקציה ב־Applications ← **פתח** ← **פתח**. אם מופיע "is damaged": פותחים Terminal ומריצים בדיוק: `xattr -cr "/Applications/Sparrow TV.app"` ואז פותחים שוב |
+| 🐧 **Linux** | **[⬇️ AppImage](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/SparrowTV-0.1.0-linux-x86_64.AppImage)** · **[⬇️ deb](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/SparrowTV-0.1.0-linux-amd64.deb)** | AppImage: נותנים הרשאת הפעלה ולוחצים. deb: מתקינים כמו כל חבילה |
+| 📺 **LG webOS** | **[⬇️ tv.sparrow.app_0.1.0_all.ipk](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/tv.sparrow.app_0.1.0_all.ipk)** | מתקינים דרך Developer Mode בטלוויזיה (הסבר מלא למטה) |
+| 🔷 **Samsung Tizen** | **[⬇️ SparrowTV-tizen-project.zip](https://github.com/Technix-il/sparrow-tv/releases/download/v0.16.0/SparrowTV-tizen-project.zip)** | סמסונג דורשת חתימה אישית ב־Tizen Studio במחשב (הסבר ב־`tizen/README.md`) |
 | 🍎 **iPhone / iPad** | **[🌐 פתיחה בדפדפן](https://technix-il.github.io/sparrow-tv/)** | פותחים בספארי ← שיתוף ← **הוספה למסך הבית**. זה מתקין את האפליקציה ועובד גם בלי רשת |
 
 > 🔄 **עדכונים:** מתקינים פעם אחת בלבד. אחר כך לא צריך להתקין שוב — מתוך האפליקציה, בתפריט **עדכון**, היא מתחברת לריפו הזה ומתעדכנת לבד לגרסה החדשה. גרסה חדשה יוצאת פעם בחודש.
 >
-> כל הגרסאות: [Releases](https://github.com/Technix-il/sparrow-tv/releases) — נשמרות הראשונה (0.1.0), אחת באמצע (0.5.0) והאחרונה (0.15.0).
+> כל הגרסאות: [Releases](https://github.com/Technix-il/sparrow-tv/releases) — נשמרות הראשונה (0.1.0), אחת באמצע (0.5.0) והאחרונה (0.16.0).
 >
-> שימו לב: בחלק משמות קבצי ההתקנה עדיין מופיע `0.1.0` (למשל `SparrowTV-0.1.0-win-x64.exe`) — זה מספר פנימי ישן של שם הקובץ בלבד; הקבצים עצמם הם של גרסה 0.15.0, כפי שרואים בכתובת ההורדה.
+> שימו לב: בחלק משמות קבצי ההתקנה עדיין מופיע `0.1.0` (למשל `SparrowTV-0.1.0-win-x64.exe`) — זה מספר פנימי ישן של שם הקובץ בלבד; הקבצים עצמם הם של גרסה 0.16.0, כפי שרואים בכתובת ההורדה.
 
 ![Sparrow TV](docs/banner.webp)
 
@@ -59,13 +59,13 @@
 | 🎬 **מרכז שירותים אחד** | Netflix, Disney+, Amazon Prime Video, Apple TV+, אפליקציות מוזיקה ו-YouTube באותה תוכנה — נפתחים באפליקציה הרשמית, כי התוכן שלהם נעול ב-DRM ורק האפליקציה הרשמית מנגנת אותו |
 | ⭐ **אישי ופרופילים** | מועדפים, המשך צפייה, חיפוש (כולל ספק/קטגוריה/סוג), פרופילים עם שם, תמונה, רקע, קבוצת גיל וקוד PIN, סינון לפי גיל ומצב ילדים |
 | 🎮 **שלט רחוק** | ניווט חצים מהיר, מספרי ערוצים (זפינג), OK ארוך לתפריט אפשרויות, חיפוש קולי |
-| 🎨 **עיצוב** | נייבי כהה, ניאון ורוד־סגול־סיאן, לוגו ציפור דרור, תמונות צילומיות, עברית RTL מלאה, אנימציות, מצב OLED |
+| 🎨 **עיצוב** | עיצוב מנצח עם ערכות נושא (winning design themes), VOD מאוחד (unified VOD), נייבי כהה, ניאון ורוד־סגול־סיאן, לוגו ציפור דרור, תמונות צילומיות, עברית RTL מלאה, אנימציות, מצב OLED |
 | ⬇️ **התקנה ועדכון מתוך האפליקציה** | תפריט התקנה עם הורדה ישירה לכל מכשיר, ותפריט עדכון שבודק את הגרסה האחרונה בריפו — בלי להתקין מחדש בכל פעם |
 | 🔊 **סאונד** | אינטרו עם האוס מלודי מקורי, בלחיצת כפתור |
 
 ## 📲 התקנה — קבצים להורדה, לא רק אונליין
 
-כל קבצי ההתקנה נמצאים ב-[Releases](https://github.com/Technix-il/sparrow-tv/releases/latest) — כרגע **גרסה 0.15.0**. גרסה חדשה פעם בחודש. אותם קישורים נמצאים גם בתוך האפליקציה, בתפריט **התקנה**, ובדיקת גרסה חדשה בתפריט **עדכון**.
+כל קבצי ההתקנה נמצאים ב-[Releases](https://github.com/Technix-il/sparrow-tv/releases/latest) — כרגע **גרסה 0.16.0**. גרסה חדשה פעם בחודש. אותם קישורים נמצאים גם בתוך האפליקציה, בתפריט **התקנה**, ובדיקת גרסה חדשה בתפריט **עדכון**.
 
 | מכשיר | קובץ להורדה | סטטוס |
 |---|---|---|
@@ -95,7 +95,7 @@
 8. **קטלוג VOD אישי:** במסך המקורות טוענים קובץ JSON משלכם (פורמט למטה) — המדף "הקטלוג שלי" מופיע במסך ה־VOD
 9. **תזכורת:** במדריך השידורים לוחצים 🔔 על תוכנית עתידית
 10. **סיווג אוטומטי:** אחרי טעינת הרשימה תראו כמה ערוצים חיים, סרטים וסדרות זוהו, ואילו ספקים — סרטים במסך סרטים, סדרות במסך סדרות, לייב לפי קטגוריות, וספקים במסך ספקים
-11. **עדכון:** בתפריט עדכון רואים את הגרסה הנוכחית (0.15.0) ובודקים אם יצאה חדשה בריפו
+11. **עדכון:** בתפריט עדכון רואים את הגרסה הנוכחית (0.16.0) ובודקים אם יצאה חדשה בריפו
 
 ### פורמט קטלוג VOD אישי (JSON)
 
@@ -137,7 +137,8 @@
 
 ב־Releases נשמרות שלוש גרסאות: הראשונה, אחת באמצע והאחרונה.
 
-- **0.15.0 (האחרונה)** — ניווט דו־כיווני (two-way navigation) והסרת מצב ההדגמה (demo removed).
+- **0.16.0 (האחרונה)** — עיצוב מנצח וערכות נושא (winning design themes) ו־VOD מאוחד (unified VOD).
+- **0.15.0** — ניווט דו־כיווני (two-way navigation) והסרת מצב ההדגמה (demo removed).
 - **0.14.1** — דילוג אוטומטי על האינטרו בשלט (intro remote focus auto skip): מיקוד שלט באינטרו ודילוג אוטומטי.
 - **0.14.0** — ניווט נקי בסגנון Netflix ואריחי לוגו ברורים (logo tiles).
 - **0.13.0** — לוח שידורים בציר זמן (EPG timeline) ומקורות קבועים (persistent sources).
