@@ -32,6 +32,17 @@ document.documentElement.style.fontSize=(16*v/100)+"px"}catch(e){}})();
 --grad:linear-gradient(90deg,#ff2e88,#e91e9c 35%,#7b2ff7 70%,#19d3ff);
 --grad2:linear-gradient(135deg,#ff2e88,#7b2ff7 55%,#19d3ff);
 --glow:0 0 0 2px #ff2e88,0 0 22px rgba(255,46,136,.75),0 0 44px rgba(25,211,255,.35);--side:252px;--fs:16px}
+/* rotating themes: original gradients + own images only, no copyrighted posters */
+body[data-theme="cinema"]{--bg:#12060a;--panel:#1d0a10;--panel2:#2a1018;--pink:#e50914;--purple:#7a0c14;--cyan:#ffc93d;--grad:linear-gradient(90deg,#e50914,#ff7a45,#ffc93d);--grad2:linear-gradient(135deg,#e50914,#7a0c14 55%,#ffc93d)}
+body[data-theme="jerusalem"]{--bg:#14100a;--panel:#211a10;--panel2:#2e2415;--pink:#e8a33d;--purple:#8a5a2b;--cyan:#7dd7ff;--grad:linear-gradient(90deg,#e8a33d,#ffd27a,#7dd7ff);--grad2:linear-gradient(135deg,#e8a33d,#8a5a2b 55%,#3d5a80)}
+body[data-theme="nature"]{--bg:#04120c;--panel:#0a2117;--panel2:#10301f;--pink:#2ee66b;--purple:#0e7a5f;--cyan:#19d3ff;--grad:linear-gradient(90deg,#2ee66b,#19d3ff,#7b2ff7);--grad2:linear-gradient(135deg,#2ee66b,#0e7a5f 55%,#19d3ff)}
+body[data-theme="neon"]{--bg:#050816;--panel:#0b1026;--panel2:#101736}
+body[data-theme="minimal"]{--bg:#0a0a0c;--panel:#141416;--panel2:#1c1c20;--pink:#fff;--purple:#8e8e93;--cyan:#d1d1d6;--grad:linear-gradient(90deg,#fff,#d1d1d6);--grad2:linear-gradient(135deg,#3a3a3c,#1c1c1e)}
+.hero-photo{transition:opacity 1.2s}
+.ss-cap{position:absolute;inset-inline:0;bottom:24vh;text-align:center;color:#fff;font-size:clamp(20px,3.4vw,36px);font-weight:800;text-shadow:0 4px 30px #000;z-index:2}
+.theme-picks{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 18px}
+.theme-pick{width:118px;height:72px;border-radius:14px;border:2px solid transparent;color:#fff;font-weight:800;text-shadow:0 2px 12px #000;cursor:pointer}
+.theme-pick.on{border-color:#fff;box-shadow:var(--glow)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;min-height:100dvh;color:var(--ink);font-size:var(--fs);font-family:"Rubik",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:hidden;
 background:radial-gradient(900px 520px at 88% -10%,rgba(255,46,136,.20),transparent 60%),radial-gradient(900px 600px at 0% 110%,rgba(25,211,255,.14),transparent 60%),radial-gradient(700px 500px at 45% 40%,rgba(123,47,247,.12),transparent 65%),linear-gradient(180deg,#050816,#040612 60%,#050816)}
@@ -521,6 +532,28 @@ body{background:#0b0b0f!important}
 .btn-watch{background:#fff!important;color:#111!important;box-shadow:none!important;border-radius:6px}
 .panel{background:#14141a!important;border:1px solid #26262f!important;backdrop-filter:none!important}
 @media(max-width:700px){.menu-label{display:none}#side .menu button{font-size:10.5px}.top-search{display:none}}
+
+/* WINNING DESIGN: colorful sparrow identity + Netflix-clear navigation */
+body{background:#0b0b0f!important}
+#side{background:linear-gradient(180deg,#101018,#0b0b0f 60%)!important;border-inline-end:1px solid #23232e}
+#side .logo svg{filter:drop-shadow(0 0 14px rgba(255,46,136,.55)) drop-shadow(0 0 22px rgba(25,211,255,.3))}
+#side .logo .name .tv{background:linear-gradient(90deg,#19d3ff,#7b2ff7,#ff2e88,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+#side .menu button.on{background:linear-gradient(90deg,rgba(255,46,136,.28),rgba(123,47,247,.18),transparent)!important;box-shadow:inset 3px 0 0 #ff2e88!important;color:#fff!important}
+#side .menu button:focus-visible,.tile:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.top-search{min-width:min(520px,48vw);padding:16px 22px;font-size:17px;border-radius:999px;background:rgba(16,16,24,.88);border:1.5px solid #343442}
+.top-search:focus-visible{border-color:#ff2e88;box-shadow:0 0 0 3px rgba(255,46,136,.45),0 0 24px rgba(25,211,255,.25)}
+.shelf-head h3{font-size:23px}
+.shelf-head h3::before{background:linear-gradient(180deg,#19d3ff,#7b2ff7,#ff2e88)!important;box-shadow:0 0 12px rgba(255,46,136,.6);width:5px;border-radius:4px}
+.tile{background:#15151d!important}
+.tile:hover,.tile:focus-visible{transform:scale(1.06) translateY(-4px);box-shadow:0 0 0 2.5px #fff,0 0 28px rgba(255,46,136,.55),0 18px 40px rgba(0,0,0,.65)!important;border-color:#ff2e88!important;z-index:6}
+.tile .meta b{font-size:16px}
+.tile .meta span{color:#b9b9c6}
+.tile .now-line{color:#fff;font-weight:800}
+.tile .prog i{background:linear-gradient(90deg,#19d3ff,#ff2e88)}
+.hero-shade{background:linear-gradient(270deg,rgba(11,11,15,.92),rgba(11,11,15,.35) 55%,transparent),linear-gradient(0deg,#0b0b0f 2%,transparent 50%)!important}
+.btn-watch{background:#fff!important;color:#111!important}
+.btn-watch:hover{box-shadow:0 0 26px rgba(255,46,136,.5)}
+@media(max-width:700px){.tile{flex-basis:58vw}.row.wide .tile{flex-basis:72vw}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="birdGrad" x1="0" y1="1" x2="1" y2="0">
@@ -565,7 +598,7 @@ body{background:#0b0b0f!important}
    <div class="menu-label">צפייה</div>
    <button data-view="movies"><span class="ic">🎬</span>סרטים</button>
    <button data-view="series"><span class="ic">▦</span>סדרות</button>
-   <button data-view="vod"><span class="ic">▶</span>VOD חינם</button>
+   <button data-view="vod"><span class="ic">▶</span>VOD ישראלי</button>
    <button data-view="radio"><span class="ic">📻</span>רדיו</button>
    <button data-view="providers"><span class="ic">🏢</span>ספקים</button>
    <div class="menu-label">עוד</div>
@@ -709,8 +742,9 @@ body{background:#0b0b0f!important}
 
   <section class="view" id="view-search">
    <div class="panel"><h3>⌕ חיפוש</h3>
-    <div class="voice-row"><input type="search" id="searchBox" placeholder="חפשו ערוץ, סדרה או תחנה…"><button class="btn-pink" id="voiceBtn" aria-label="חיפוש קולי בעברית">🎙 דברו</button></div><p id="voiceStatus"></p>
-    <div class="row" id="searchRow" style="grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))"></div>
+    <div class="voice-row"><input type="search" id="searchBox" placeholder="חיפוש אחד: ערוץ חי, סרט, סדרה, VOD או רדיו…"><button class="btn-pink" id="voiceBtn" aria-label="חיפוש קולי בעברית">🎙 דברו</button></div><p id="voiceStatus"></p>
+    <p style="color:var(--ink3)">מחפש יחד בערוצים החיים, בסרטים ובסדרות מהרשימה שלכם, בקטלוג האישי, ב־VOD הישראלי הרשמי וברדיו.</p>
+    <div id="searchRow" style="grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))"></div>
    </div>
   </section>
 
@@ -773,13 +807,21 @@ body{background:#0b0b0f!important}
     <input type="url" id="vodUrl" placeholder="https://…/catalog.json">
     <div class="form-row"><button class="btn-ghost" id="vodBtn">טען קטלוג</button>
     <button class="btn-ghost" id="clearBtn">נקה הכול מהמכשיר</button></div>
+    <h4 style="margin-top:30px">🪼 Jellyfin / Plex / Emby — השרת שלכם</h4>
+    <p>חברו את שרת המדיה הביתי שלכם: סרטים וסדרות מהספרייה יופיעו בקטלוג, וערוצי Live TV מהשרת — כולל ערוצים ישראליים אם מותקן אצלכם תוסף כמו כאן ב־Jellyfin — יופיעו בערוצים החיים. הסיסמה נשלחת רק לשרת שלכם ולא נשמרת.</p>
+    <input type="url" id="jfServer" placeholder="שרת, למשל http://192.168.1.10:8096">
+    <input type="text" id="jfUser" placeholder="שם משתמש">
+    <input type="password" id="jfPass" placeholder="סיסמה">
+    <div class="form-row"><button class="btn-pink" id="jfBtn">התחבר וטען מהשרת</button></div>
+    <p id="jfStatus"></p>
     <p id="srcStatus"></p>
    </div>
   </section>
 
   <section class="view" id="view-vod">
-   <div class="panel"><h3>▶ VOD חינם בישראל</h3>
-    <p>כל המקורות החינמיים הרשמיים במקום אחד. לחיצה פותחת את האתר הרשמי, שם בוחרים עונה ופרק וצופים. אנחנו לא מעתיקים קטלוגים של הערוצים.</p>
+   <div class="panel"><h3>▶ VOD ישראלי — הכול במקום אחד</h3>
+    <p>כאן 11 וחינוכית, mako / קשת 12, רשת 13 וערוץ 14 — שידור חי ו־VOD רשמי במסך אחד. לחיצה פותחת את האתר הרשמי, שם בוחרים עונה ופרק וצופים. אנחנו לא מעתיקים קטלוגים של הערוצים.</p>
+    <input type="search" id="vodHubSearch" placeholder="סינון: כאן, mako, רשת, 14, ילדים…">
     <div class="vod-official" id="vodOfficial"></div>
     <h3 style="margin-top:34px">הקטלוג האישי שלי</h3>
     <p id="vodMineNote">טענו קובץ JSON משלכם במקורות שלי, וכאן יופיעו סדרות עם עונות ופרקים.</p>
@@ -829,6 +871,10 @@ body{background:#0b0b0f!important}
      <output id="uiScaleVal" for="setUiScale">85%</output>
      <button type="button" class="chip-btn" id="uiScaleReset">איפוס ל־85%</button>
      <span style="color:var(--ink3);font-weight:600">קטן יותר = יותר ערוצים בשורה. נשמר במכשיר, לטלפון ולטלוויזיה.</span></div>
+    <h4 style="margin-top:28px">🎨 ערכת נושא ורקע</h4>
+    <p>בחרו מראה: קולנוע, ירושלים, טבע, ניאון או מינימלי. הרקע בהירו מתחלף, ואפשר גם סיבוב אוטומטי בין הערכות.</p>
+    <div class="theme-picks" id="themePicks"></div>
+    <div class="switch">סיבוב ערכות אוטומטי<input type="checkbox" id="setThemeRotate"></div>
     <label>שומר מסך אחרי חוסר פעילות</label>
     <select id="setSaver"><option value="0">כבוי</option><option value="1">דקה</option><option value="3">3 דקות</option><option value="5">5 דקות</option><option value="10">10 דקות</option></select>
     <div class="form-row"><button class="btn-ghost" id="saverNow">הפעל שומר מסך עכשיו</button></div>
@@ -836,6 +882,17 @@ body{background:#0b0b0f!important}
     <p>בודק את הערוצים מהרשימה שלכם ומסמן 🟢 עובד / 🔴 לא נפתח. אם ערוץ נופל בצפייה, האפליקציה תנסה אוטומטית מקור גיבוי עם אותו שם מהרשימה.</p>
     <div class="form-row"><button class="btn-pink" id="healthBtn">בדוק תקינות</button><button class="btn-ghost" id="healthStop" hidden>עצור בדיקה</button></div>
     <p id="healthStatus"></p>
+    <h4 style="margin-top:28px">🎙 דיבוב AI לעברית</h4>
+    <p>בקרוב: תרגום ודיבוב חי לעברית בזמן צפייה. כדי להפעיל צריך מפתח API אישי שלכם (Gemini / OpenAI) — המפתח נשמר רק במכשיר הזה ולא נשלח לשום מקום אחר. בלי מפתח הדיבוב כבוי.</p>
+    <div class="switch">דיבוב AI<input type="checkbox" id="setDub"></div>
+    <label>ספק</label>
+    <select id="dubProvider"><option value="gemini">Gemini</option><option value="openai">OpenAI</option></select>
+    <label>מפתח API אישי</label>
+    <input type="password" id="dubKey" placeholder="הדביקו מפתח API…" autocomplete="off">
+    <label>שפת דיבוב</label>
+    <select id="dubLang"><option value="he">עברית</option><option value="en">English</option></select>
+    <div class="form-row"><button class="btn-ghost" id="dubSave">שמירת הגדרות דיבוב</button></div>
+    <p id="dubStatus"></p>
     <p>Sparrow TV גרסה 0.11.0 · גרסה חודשית עם תיקוני באגים ושדרוגים. הזכויות שלכם, התוכן שלכם.</p>
    </div>
   </section>
@@ -883,6 +940,7 @@ body{background:#0b0b0f!important}
 <div id="screensaver" aria-hidden="true">
  <img id="ssImgA" src="assets/hero-stadium.webp" alt=""><img id="ssImgB" src="assets/poster-jerusalem.webp" alt="">
  <div class="ss-logo"><svg><use href="#sparrow"/></svg>Sparrow TV</div>
+ <div class="ss-cap" id="ssCap"></div>
  <div class="ss-clock"><b id="ssClock">--:--</b><span id="ssDate"></span></div>
 </div>
 <div id="toast"></div>
@@ -914,7 +972,7 @@ renderHome();if(channels.length||Object.keys(epg).length){const st=$("#srcStatus
 }catch(e){}}
 
 const TV_PERF=(()=>{try{const ua=navigator.userAgent||"";const tv=/Android TV|MiBox|MIBOX|AFT|BRAVIA|SmartTV|Tizen|webOS/i.test(ua);const low=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4&&screen.width>=1280);const on=tv||low||new URLSearchParams(location.search).has("tv")||store.get("sparrow-tv-perf",false);if(on)document.body.classList.add("tv-perf");return on}catch(e){return false}})();
-const LIM=TV_PERF?{live:12,groups:9,per:10,fav:12}:{live:18,groups:12,per:14,fav:18};
+const LIM=TV_PERF?{live:12,groups:12,per:10,fav:12}:{live:18,groups:14,per:14,fav:18};
 function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",3400)}
 const GRADS=["linear-gradient(135deg,#7b2ff7,#ff2e88)","linear-gradient(135deg,#0ea5e9,#2563eb)","linear-gradient(135deg,#059669,#19d3ff)",
 "linear-gradient(135deg,#dc2626,#ff8a3d)","linear-gradient(135deg,#312e81,#7b2ff7)","linear-gradient(135deg,#be185d,#7b2ff7)",
@@ -1098,9 +1156,9 @@ ${healthDot(c)}
 <span class="fav" data-fav="${esc(c.name)}" title="מועדף">${favs.has(c.name)?"⭐":"☆"}</span>
 ${grpLabel?`<span class="grp">${esc(grpLabel)}</span>`:""}
 <span class="meta"><b>${esc(nn&&nn.cur?nn.cur.title:c.name)}</b>
-<span>${esc(nn&&nn.cur?c.name+" · הבא: "+(nn.next?nn.next.title:"—"):(c.sub||grpLabel||KIND_LABEL[kind]))}</span></span>
+<span class="${nn&&nn.cur?'now-line':''}">${esc(nn&&nn.cur?c.name+" · הבא: "+(nn.next?nn.next.title:"—"):(c.sub||grpLabel||KIND_LABEL[kind]))}</span></span>
 ${p?`<span class="prog"><i style="width:${p}%"></i></span>`:""}</button>`}
-function renderHome(){
+function renderHome(){const _cr=$("#continueRow").closest(".shelf"),_lr=$("#liveRow").closest(".shelf");if(_cr&&_lr&&_cr.previousElementSibling!==_lr)_lr.parentNode.insertBefore(_cr,_lr);
 const v=liveVisible();
 const idx=new Map(list().map((c,i)=>[c,i]));window._idx=idx;$("#liveRow").innerHTML=v.length?v.slice(0,LIM.live).map(c=>tile(c,idx.get(c))).join("")
 :"<p>אין ערוצים חיים ברשימה שלכם — הסרטים והסדרות נמצאים במסכים שלהם, בלי ערבוב.</p>";
@@ -1115,7 +1173,7 @@ if(!channels.length)$("#liveRow").innerHTML=`<div class="empty-state"><span clas
 const f=list().filter(c=>favs.has(c.name));
 $("#favShelf").hidden=!f.length;
 $("#favRow").innerHTML=f.slice(0,LIM.fav).map(c=>tile(c,idx.get(c))).join("");
-renderGroups(v);
+renderGroups(visible());
 bindTiles();$$("#liveRow [data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));const hp=heroPool();if(hp.length)setHero(Math.min(heroIdx,hp.length-1));else{$("#heroChan").textContent="Sparrow TV";$("#heroTitle").textContent="טענו את הרשימה שלכם";$("#heroSub").textContent="ערוצים ו־EPG נשמרים במכשיר אחרי טעינה אחת"}}
 function renderGroups(v){
 const box=$("#groupShelves");if(!box)return;
@@ -1124,7 +1182,7 @@ const groups={};
 v.forEach(c=>{const g=shelfKey(c);(groups[g]=groups[g]||[]).push(c)});
 const names=Object.keys(groups).sort((a,b)=>bucketRank(a)-bucketRank(b)||groups[b].length-groups[a].length).slice(0,LIM.groups);
 box.innerHTML=names.map(g=>`<div class="shelf group-shelf">
-<div class="shelf-head"><h3>${esc(g)}</h3><span style="color:var(--ink3)">${groups[g].length} ערוצים חיים</span></div>
+<div class="shelf-head"><h3>${esc(g)}</h3><span style="color:var(--ink3)">${groups[g].length} פריטים</span></div>
 <div class="row">${groups[g].slice(0,LIM.per).map(c=>tile(c,(window._idx&&window._idx.get(c))??list().indexOf(c))).join("")}</div></div>`).join("")}
 function setHero(i){
 const v=heroPool();if(!v.length)return;heroIdx=i;const c=v[i],kind=kindOf(c),nn=kind==="live"?nowNext(c):null;
@@ -1633,14 +1691,28 @@ $("#radioName").textContent=c.name;$("#radioBar").classList.add("on","playing");
 $("#radioPlay").onclick=()=>{if(radioAudio.paused){radioAudio.play();$("#radioPlay").textContent="⏸";$("#radioBar").classList.add("playing")}
 else{radioAudio.pause();$("#radioPlay").textContent="▶";$("#radioBar").classList.remove("playing")}};
 $("#radioClose").onclick=()=>{radioAudio.pause();$("#radioBar").classList.remove("on","playing")};
-/* search */
+/* unified search: live + movies/series + personal VOD + Israeli VOD hub + radio */
+function searchSection(title,html){return html?`<h4 style="margin:24px 0 12px">${title}</h4><div class="row" style="grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">${html}</div>`:""}
 $("#searchBox").addEventListener("input",e=>{
-const q=e.target.value.trim().toLowerCase();
-const hits=[];
-if(q)list().forEach((c,idx)=>{
-const hay=(c.name+" "+(c.group||"")+" "+categoryOf(c)+" "+providerOf(c)+" "+KIND_LABEL[kindOf(c)]).toLowerCase();
+const q=e.target.value.trim().toLowerCase(),box=$("#searchRow");
+if(!q){box.innerHTML="";return}
+const lim=TV_PERF?40:150,hits=[],rHits=[],vHits=[],oHits=[];
+list().forEach((c,idx)=>{const hay=(c.name+" "+(c.group||"")+" "+categoryOf(c)+" "+providerOf(c)+" "+bucketOf(c)+" "+KIND_LABEL[kindOf(c)]).toLowerCase();
 if(hay.includes(q))hits.push({...c,idx})});
-$("#searchRow").innerHTML=q?hits.slice(0,TV_PERF?60:300).map(c=>tile(c,c.idx)).join(""):"";bindTiles()});
+(radio||[]).forEach((c,i)=>{if(((c.name||"")+" "+(c.group||"")+" רדיו").toLowerCase().includes(q))rHits.push({c,i})});
+(vod||[]).forEach((s,i)=>{if(((s.name||s.title||"")+" "+(s.desc||s.description||"")+" "+(s.group||"")).toLowerCase().includes(q))vHits.push({s,i})});
+try{(typeof VOD_OFFICIAL!=="undefined"?VOD_OFFICIAL:[]).forEach(([n,d,u])=>{
+if((n+" "+d+" vod ישראלי").toLowerCase().includes(q))oHits.push([n,d,u])})}catch(err){}
+box.innerHTML=
+searchSection("📡 ערוצים חיים · 🎬 סרטים · ▦ סדרות",hits.slice(0,lim).map(c=>tile(c,c.idx)).join(""))
++searchSection("▶ הקטלוג האישי שלי",vHits.slice(0,lim).map(({s,i})=>tile({name:s.name||s.title,sub:s.desc||"הקטלוג שלי",poster:s.poster||s.image,_kind:vodKind(s),_provider:providerOf(s),_cat:categoryOf(s)},10000+i)).join(""))
++searchSection("🇮🇱 VOD ישראלי רשמי",oHits.map(([n,d,u])=>`<a class="card" href="${u}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>▶ ${n}</b><span>${d}</span><span style="color:#7dd7ff;margin-top:8px">פתיחה באתר הרשמי ‹</span></a>`).join(""))
++searchSection("📻 רדיו",rHits.slice(0,lim).map(({c,i})=>`<button class="card" data-sradio="${i}" style="text-align:start"><b>📻 ${esc(c.name)}</b><span>${esc(c.group||"רדיו")}</span></button>`).join(""))
+||"<p>לא נמצא כלום — נסו שם ערוץ, סרט, סדרה או תחנה אחרת.</p>";
+bindTiles();
+$$("#searchRow [data-sradio]").forEach(b=>b.onclick=()=>{const c=radio[+b.dataset.sradio];if(!c||!c.url)return;
+radioCur=c;radioAudio.src=c.url;radioAudio.play().catch(()=>toast("התחנה לא נפתחה"));
+$("#radioName").textContent=c.name;$("#radioBar").classList.add("on","playing");$("#radioPlay").textContent="⏸"})});
 /* profiles: name, age group, avatar picker, wallpaper, optional PIN — saved on device */
 const AVATARS=[
 {id:"sparrow",label:"דרור",bg:"linear-gradient(135deg,#19d3ff,#7b2ff7 55%,#ff2e88)",svg:'<svg viewBox="0 0 120 120"><use href="#sparrow"/></svg>'},
@@ -1898,8 +1970,15 @@ const VOD_OFFICIAL=[
 ["ערוץ הכנסת","דיונים ותוכניות רשמיות","https://www.knesset.tv/"],
 ["Plex חינם","סרטים וסדרות חינם עם פרסומות","https://watch.plex.tv/"]];
 function renderVod(){
-$("#vodOfficial").innerHTML=VOD_OFFICIAL.map(([n,d,u])=>
-`<a class="card" href="${u}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>▶ ${n}</b><span>${d}</span><span style="color:#7dd7ff;margin-top:8px">פתיחה באתר הרשמי ‹</span></a>`).join("");
+const q=($("#vodHubSearch")?.value||"").trim().toLowerCase();
+const groups=[["🇮🇱 כאן — שידור ציבורי חינם",/כאן/],["📺 ערוצים מסחריים — mako · רשת · 14",/mako|רשת|ערוץ 14|קשת/],["✦ עוד מקורות רשמיים חינם",null]];
+const card=([n,d,u])=>`<a class="card" href="${u}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>▶ ${n}</b><span>${d}</span><span style="color:#7dd7ff;margin-top:8px">פתיחה באתר הרשמי ‹</span></a>`;
+const pool=VOD_OFFICIAL.filter(([n,d])=>!q||(n+" "+d).toLowerCase().includes(q));
+let used=new Set(),html="";
+groups.forEach(([title,rx])=>{const items=pool.filter(x=>!used.has(x[0])&&(!rx||rx.test(x[0]+" "+x[1])));
+items.forEach(x=>used.add(x[0]));
+if(items.length)html+=`<h4 style="margin:22px 0 12px">${title}</h4><div class="vod-official">${items.map(card).join("")}</div>`});
+$("#vodOfficial").innerHTML=html||"<p>אין מקור רשמי שמתאים לסינון.</p>";
 $("#vodMineNote").textContent=vod.length?`${vod.length} כותרים בקטלוג שלכם. לחצו על כותר לעונות ופרקים.`:
 "טענו קובץ JSON משלכם במקורות שלי, וכאן יופיעו סדרות עם עונות ופרקים.";
 $("#vodMine").innerHTML=vod.map((s,i)=>`<button class="card" data-vod="${i}">
@@ -2158,10 +2237,45 @@ $("#setSaver").value=String(saverMin);
 function ssTick(){const d=new Date();
 $("#ssClock").textContent=d.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});
 $("#ssDate").textContent=d.toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long"})}
+/* themes + backgrounds (original gradients / own images only) */
+const THEMES=[
+{id:"cinema",label:"🎬 קולנוע",img:"",css:"linear-gradient(135deg,#2a0a10,#e50914 60%,#ffc93d)"},
+{id:"jerusalem",label:"🕌 ירושלים",img:"assets/poster-jerusalem.webp",css:"url(assets/poster-jerusalem.webp) center/cover"},
+{id:"nature",label:"🌿 טבע",img:"",css:"linear-gradient(135deg,#04120c,#0e7a5f 55%,#2ee66b)"},
+{id:"neon",label:"✨ ניאון",img:"assets/hero-stadium.webp",css:"linear-gradient(135deg,#ff2e88,#7b2ff7 55%,#19d3ff)"},
+{id:"minimal",label:"◐ מינימלי",img:"",css:"linear-gradient(135deg,#3a3a3c,#0a0a0c)"}];
+let themeId=store.get("sparrow-theme","neon"),themeTimer=null;
+function applyTheme(id,save=true){const t=THEMES.find(x=>x.id===id)||THEMES[3];themeId=t.id;
+document.body.dataset.theme=t.id;
+const hero=$(".hero-photo");if(hero&&t.img)hero.src=t.img;
+$$("#themePicks .theme-pick").forEach(b=>b.classList.toggle("on",b.dataset.theme===t.id));
+if(save)store.set("sparrow-theme",t.id)}
+$("#themePicks").innerHTML=THEMES.map(t=>`<button type="button" class="theme-pick" data-theme="${t.id}" style="background:${t.css}">${t.label}</button>`).join("");
+$$("#themePicks .theme-pick").forEach(b=>b.onclick=()=>{applyTheme(b.dataset.theme);toast("ערכת נושא: "+b.textContent)});
+const rotBox=$("#setThemeRotate");rotBox.checked=!!store.get("sparrow-theme-rotate",false);
+function armThemeRotate(){clearInterval(themeTimer);if(!rotBox.checked)return;
+themeTimer=setInterval(()=>{const i=THEMES.findIndex(t=>t.id===themeId);
+applyTheme(THEMES[(i+1)%THEMES.length].id)},60000)}
+rotBox.onchange=()=>{store.set("sparrow-theme-rotate",rotBox.checked);armThemeRotate();
+toast(rotBox.checked?"ערכות יתחלפו אוטומטית כל דקה":"סיבוב ערכות כבוי")};
+applyTheme(themeId,false);armThemeRotate();
+/* screensaver slideshow: posters/logos from user's loaded list + theme images, with clock */
+function ssPool(){const pool=[];
+(vod||[]).forEach(s=>{const img=s.poster||s.image;if(img)pool.push({img,cap:s.name||s.title||""})});
+(channels||[]).forEach(c=>{const img=c.poster||c.logo;if(img)pool.push({img,cap:c.name||""})});
+THEMES.forEach(t=>{if(t.img)pool.push({img:t.img,cap:"Sparrow TV · "+t.label})});
+return pool.length?pool:[{img:"assets/hero-stadium.webp",cap:"Sparrow TV"},{img:"assets/poster-jerusalem.webp",cap:"Sparrow TV"}]}
+let ssIdx=0;
+function ssShow(pool){const a=$("#ssImgA"),b=$("#ssImgB"),front=a.classList.contains("on")?b:a,back=front===a?b:a;
+const item=pool[ssIdx%pool.length];ssIdx++;
+front.onerror=()=>{front.onerror=null;ssShow(pool)};
+front.src=item.img;front.classList.add("on");back.classList.remove("on");
+$("#ssCap").textContent=item.cap||"";ssTick()}
 function startSaver(){if(ssOn)return;ssOn=true;ssTick();
-const a=$("#ssImgA"),b=$("#ssImgB");a.classList.add("on");b.classList.remove("on");
-$("#screensaver").classList.add("on");
-ssFlip=setInterval(()=>{a.classList.toggle("on");b.classList.toggle("on");ssTick()},12000)}
+const pool=ssPool();ssIdx=Math.floor(Math.random()*pool.length);
+$("#ssImgA").classList.remove("on");$("#ssImgB").classList.remove("on");
+$("#screensaver").classList.add("on");ssShow(pool);
+ssFlip=setInterval(()=>ssShow(pool),9000)}
 function stopSaver(){if(!ssOn)return;ssOn=false;clearInterval(ssFlip);
 $("#screensaver").classList.remove("on");armSaver()}
 function armSaver(){clearTimeout(saverTimer);if(!saverMin)return;
@@ -2206,6 +2320,40 @@ store.set("sparrow-health",health);
 $("#healthStop").hidden=true;$("#healthBtn").disabled=false;
 $("#healthStatus").textContent=`סיום${healthStopFlag?" (נעצר)":""}: 🟢 ${ok} עובדים · 🔴 ${bad} לא נפתחו מתוך ${pool.length}. ערוץ שנופל יעבור אוטומטית לגיבוי באותו שם אם יש.`;
 renderHome()};
+const _vhs=$("#vodHubSearch");if(_vhs)_vhs.addEventListener("input",renderVod);
+/* Jellyfin/Emby connection (user's own server; password never stored) */
+const jfBtn=$("#jfBtn");if(jfBtn)jfBtn.onclick=async()=>{
+const base=($("#jfServer").value||"").trim().replace(/\/+$/,""),u=$("#jfUser").value.trim(),pw=$("#jfPass").value,st=$("#jfStatus");
+if(!base||!u){st.textContent="מלאו כתובת שרת ושם משתמש.";return}
+st.textContent="מתחבר לשרת שלכם…";
+try{
+const auth=await fetch(base+"/Users/AuthenticateByName",{method:"POST",
+headers:{"Content-Type":"application/json","X-Emby-Authorization":'MediaBrowser Client="Sparrow TV", Device="Web", DeviceId="sparrow-tv", Version="1.0"'},
+body:JSON.stringify({Username:u,Pw:pw})});
+if(!auth.ok)throw new Error("auth "+auth.status);
+const a=await auth.json(),tok=a.AccessToken,uid=a.User&&a.User.Id;
+const H={"X-Emby-Token":tok};
+let added=0;
+try{const lr=await fetch(base+"/LiveTv/Channels?UserId="+uid,{headers:H});const ld=await lr.json();
+(ld.Items||[]).forEach(ch=>{channels.push({name:ch.Name,group:"Jellyfin · ערוצים חיים",
+logo:ch.ImageTags&&ch.ImageTags.Primary?base+"/Items/"+ch.Id+"/Images/Primary":"",kind:"live",
+url:base+"/LiveTv/Channels/"+ch.Id+"/stream?api_key="+tok});added++})}catch(e){}
+const ir=await fetch(base+"/Users/"+uid+"/Items?Recursive=true&IncludeItemTypes=Movie,Series&Fields=Overview,Genres&Limit=500",{headers:H});
+const idata=await ir.json();
+(idata.Items||[]).forEach(it=>{vod.push({name:it.Name,desc:it.Overview||"",group:"Jellyfin",
+poster:it.ImageTags&&it.ImageTags.Primary?base+"/Items/"+it.Id+"/Images/Primary":"",
+type:it.Type==="Series"?"series":"movie",
+url:base+"/Videos/"+it.Id+"/stream?static=true&api_key="+tok});added++});
+$("#jfPass").value="";persistSources();renderHome();
+st.textContent="נטענו "+added+" פריטים מהשרת שלכם ✓ ערוצים ישראליים מהשרת (אם יש תוסף כאן וכו') מופיעים בערוצים החיים.";
+toast("Jellyfin חובר ✓")}catch(e){st.textContent="החיבור נכשל — בדקו כתובת, שם משתמש וסיסמה, ושהשרת נגיש מהמכשיר הזה (אותה רשת / CORS)."}};
+/* AI dub placeholder settings (needs user's own API key; stored on device only) */
+(function(){const en=$("#setDub"),pr=$("#dubProvider"),key=$("#dubKey"),lang=$("#dubLang"),st=$("#dubStatus");if(!en)return;
+const saved=store.get("sparrow-dub",{});en.checked=!!saved.on;pr.value=saved.provider||"gemini";lang.value=saved.lang||"he";key.value=saved.key||"";
+const note=()=>{st.textContent=!key.value.trim()?"הדיבוב כבוי: צריך מפתח API אישי כדי להפעיל.":
+en.checked?"ההגדרות נשמרו במכשיר. הדיבוב החי יופעל בגרסה קרובה עם המפתח שלכם.":"יש מפתח שמור במכשיר, הדיבוב כבוי כרגע."};
+note();
+$("#dubSave").onclick=()=>{store.set("sparrow-dub",{on:en.checked,provider:pr.value,lang:lang.value,key:key.value.trim()});note();toast("הגדרות דיבוב נשמרו במכשיר")}})();
 renderHome();restoreSources();
 </script>
 </body></html>
