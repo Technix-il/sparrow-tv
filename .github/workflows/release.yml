@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. v0.1.0)'
+        description: 'Release tag (e.g. v0.16.0)'
         required: true
-        default: 'v0.1.0'
+        default: 'v0.16.0'
 
 permissions:
   contents: write
@@ -19,8 +19,8 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            args: --win nsis portable
-          - os: macos-latest
+            args: --win nsis
+          - os: macos-14
             args: --mac dmg zip
           - os: ubuntu-latest
             args: --linux AppImage deb
@@ -96,6 +96,7 @@ jobs:
         with: { name: tizen, path: out/*.zip, if-no-files-found: error }
 
   release:
+    if: ${{ !cancelled() }}
     needs: [desktop, android, webos, tizen]
     runs-on: ubuntu-latest
     steps:
