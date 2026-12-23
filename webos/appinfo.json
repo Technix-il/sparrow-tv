@@ -11,5 +11,5 @@
   "iconColor": "#07111f",
   "resolution": "1920x1080",
   "transparent": false,
-  "disableBackHistoryAPI": false
+  "disableBackHistoryAPI": true
 }

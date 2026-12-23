@@ -16,3 +16,26 @@ tizen/icon.png
 *.apk
 *.aab
 .DS_Store
+
+# Personal channel / EPG files - never commit
+*.m3u
+*.m3u8
+*.xml
+*.gz
+*.xmltv
+*channels*.json
+*playlist*.json
+*epg*.json
+*channels*.txt
+*playlist*.txt
+*epg*.txt
+*channels*.zip
+*playlist*.zip
+*epg*.zip
+# project XML files stay allowed
+!android/app/src/main/AndroidManifest.xml
+!android/app/src/main/res/**/*.xml
+!tizen/config.xml
+
+# local Claude Code settings and skills
+.claude/

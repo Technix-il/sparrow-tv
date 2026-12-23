@@ -208,6 +208,8 @@ label{font-weight:700;color:var(--ink2);font-size:15px}
 .bottom-nav button .ic{font-size:22px}.bottom-nav button.on{color:#fff}
 .bottom-nav button.on .ic{color:var(--pink);filter:drop-shadow(0 0 10px rgba(255,46,136,.9))}
 #radioBar{bottom:86px}.guide-row{grid-template-columns:1fr}}
+#ask{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:rgba(2,2,10,.78)}
+#ask>div{display:flex;flex-direction:column;gap:12px;min-width:260px;max-width:90vw;padding:24px;border-radius:18px;background:#15131f;text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ===== premium anti-boxy layer ===== */
@@ -469,7 +471,7 @@ body{font-size:var(--fs)}
 #side .menu button{min-height:calc(54px*var(--ui-scale));font-size:max(10px,calc(12px*var(--ui-scale)))}
 #side .menu button .ic{font-size:calc(20px*var(--ui-scale))}
 .hero{min-height:62svh;margin-top:calc(-92px*var(--ui-scale))}
-.hero-body{padding:0 18px calc(76px*var(--ui-scale))}
+.hero-body{padding:0 18px calc(76px*var(--ui-scale));padding-inline-start:calc(var(--side) + 12px)}
 .hero h2{font-size:calc(36px*var(--ui-scale))}
 .shelf{padding:0 14px;padding-inline-start:calc(var(--side) + 12px)}
 #view-home .shelf:first-of-type{margin-top:calc(-56px*var(--ui-scale))}
@@ -1605,7 +1607,9 @@ $("#playerSubs").textContent=subs?"כתוביות ("+subs+")":"כתוביות: �
 const aud=hls&&hls.audioTracks?hls.audioTracks.length:($("#playerVideo").audioTracks?$("#playerVideo").audioTracks.length:0);
 $("#playerAudio").textContent=aud>1?"שמע ("+aud+")":"שמע"}
 function hidePlayerMenu(){$("#playerMenu").hidden=true}
+let menuFrom=null;
 function showPlayerMenu(title,options){
+if($("#playerMenu").hidden)menuFrom=document.activeElement;
 const m=$("#playerMenu");
 m.innerHTML="<h3>"+esc(title)+"</h3>"+options.map((o,i)=>
 `<button type="button" data-menu="${i}" class="${o.active?"on":""}"><span>${esc(o.label)}</span>${o.active?"<span>✓</span>":""}</button>`).join("");
@@ -1627,6 +1631,7 @@ vid.muted=!!store.get("sparrow-muted",false);
 vid.style.objectFit=ASPECTS[aspectIdx][0]}
 function play(title,url,chan,tried,ctx){
 tried=tried||new Set();tried.add(url);
+if(!$("#player").classList.contains("on")){returnFocus=document.activeElement;if(returnFocus)returnFocus.blur()}
 ctx=ctx||deriveCtx(url,chan||title);
 if(playing&&playing.url!==url&&(playing.chan||playing.title)!==(chan||title))
 lastChanName=playing.chan||playing.title;
@@ -1741,7 +1746,12 @@ if(typeof recorder!=="undefined"&&recorder&&recorder.state!=="inactive")stopReco
 clearTimeout(sleepTimer);sleepMins=0;hidePlayerMenu();$("#playerInfo").hidden=true;
 $("#zapOverlay").classList.remove("on");
 const v=$("#playerVideo");v.pause();v.removeAttribute("src");v.load();
+const was=$("#player").classList.contains("on");
 if(hls){hls.destroy();hls=null}$("#player").classList.remove("on","mini");playing=null;
+if(was){let f=returnFocus;returnFocus=null;
+if(f&&!f.isConnected&&f.dataset&&f.dataset.play)f=$('.view.on [data-play="'+f.dataset.play+'"]');
+if(!f||!f.isConnected||f===document.body||!f.getBoundingClientRect().width)f=$("#sideMenu button.on")||$("#sideMenu button");
+if(f)f.focus()}
 document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}
 $("#playerClose").onclick=stopPlayer;
 $("#playerFav").onclick=()=>{if(playing){toggleFav(playing.chan||playing.title);refreshPlayerUI()}};
@@ -1793,9 +1803,11 @@ return `<div class="provider-section"><div class="shelf-head"><h3>${esc(p)}</h3>
 bindTiles();
 $$("[data-provider-go]").forEach(b=>b.onclick=()=>{activeProvider=b.dataset.provider;show(b.dataset.providerGo)});
 $$("#providerList [data-go]").forEach(b=>b.onclick=()=>{activeProvider="";show(b.dataset.go)})}
-function show(view){
+function show(view,isBack){
+const from=($(".view.on")||{}).id;
 $$(".view").forEach(v=>v.classList.remove("on"));
 $$("#sideMenu button,#bottomNav button").forEach(b=>b.classList.toggle("on",b.dataset.view===view));
+if(!isBack&&from&&from!=="view-"+view){viewStack.push(from.replace("view-",""));if(viewStack.length>20)viewStack.shift()}
 if(SHELVES[view]){
 $("#shelfTitle").textContent=SHELVES[view][0];
 $("#shelfNote").textContent=SHELVES[view][1]+(activeProvider?" · ספק: "+activeProvider:"");
@@ -2186,7 +2198,7 @@ document.body.classList.remove("browsing");
 $("#browse").classList.remove("on","guide-mode");$("#player").classList.remove("mini");
 if(full&&playing){const box=$("#player");
 if(box.requestFullscreen)box.requestFullscreen().catch(()=>{});
-setTimeout(()=>{const b=$("#playerBrowse");if(b)b.focus()},60)}}
+document.activeElement.blur()}}
 function toggleBrowseGuide(){const guide=!$("#browse").classList.contains("guide-mode");
 $("#browse").classList.toggle("guide-mode",guide);
 $("#browseTitle").textContent=guide?"🗓 מדריך שידורים מלא":"🗓 דפדוף ומדריך";
@@ -2217,8 +2229,10 @@ $("#zapSub").textContent="ממתין למספר נוסף או למעבר";
 const zl=$("#zapLogo");if(zl)zl.style.display="none";
 const zp=$("#zapProgFill");if(zp)zp.style.width="0%";
 o.classList.add("on");clearTimeout(digitTimer);
+const home=!$("#player").classList.contains("on");if(home)toast("ערוץ "+digitBuf+"…");
 const go=()=>{const n=+digitBuf;digitBuf="";o.classList.remove("on");
 const c=list()[n-1];
+if(c&&!$("#player").classList.contains("on")&&(kindOf(c)!=="live"||!c.url)){openItem(n-1);return}
 if(!c||kindOf(c)!=="live"||!c.url){toast("אין ערוץ חי מספר "+n+" ברשימה");return}
 if(browseOpen)switchToChannel(c);
 else{const pool=browseLive();
@@ -2618,22 +2632,98 @@ if(!PROFILES.some(x=>x.id===profileId))profileId="adults";
 applyProfile(PROFILES.find(x=>x.id===profileId)||PROFILES[3]);
 const bell=()=>show("guide");$("#bellBtn").onclick=bell;$("#bellBtnM").onclick=bell;
 /* keyboard / remote */
+let returnFocus=null,okTimer=null,okEl=null;const viewStack=[];
+const askOpen=()=>!!$("#ask");
+function closeAsk(){const d=$("#ask");if(!d)return;d.remove();const f=d._from;if(f&&f.isConnected)f.focus()}
+function ask(title,options){closeAsk();const from=document.activeElement,d=document.createElement("div");
+d.id="ask";d._from=from;d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+const box=document.createElement("div"),h=document.createElement("h3");h.textContent=title;box.append(h);
+options.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="btn-ghost";b.textContent=o.label;
+b.onclick=()=>{closeAsk();if(o.action)o.action()};box.append(b)});
+d.append(box);document.body.append(d);box.querySelector("button").focus()}
+function exitApp(){
+if(window.tizen&&tizen.application){tizen.application.getCurrentApplication().exit();return}
+if(location.href.startsWith("file:///android_asset/")){location.href="sparrow://exit";return}
+window.close()}
+const inPlayer=()=>$("#player").classList.contains("on")&&!browseOpen;
+/* "controls mode": focus is on a player button, so arrows move instead of zapping */
+function inControls(){const a=document.activeElement;return a.tagName!=="VIDEO"&&$("#player").contains(a)}
+/* One Back for every screen. Order: overlay, player menu, guide, browse,
+   player controls, player, previous view, home, exit confirmation. */
+function sparrowBack(){
+if(ssOn){stopSaver();return true}
+if(!introDone){enterApp();return true}
+if(askOpen()){closeAsk();return true}
+if(browseOpen){
+if($("#browse").classList.contains("guide-mode"))toggleBrowseGuide();else closeBrowse(true);
+return true}
+if($("#player").classList.contains("on")){
+if(!$("#playerMenu").hidden){hidePlayerMenu();if(menuFrom&&$("#player").contains(menuFrom))menuFrom.focus()}
+else if(!$("#playerInfo").hidden)$("#playerInfo").hidden=true;
+else if(inControls())document.activeElement.blur();
+else stopPlayer();
+return true}
+const cur=$(".view.on").id.replace("view-","");
+if(cur!=="home"){show(viewStack.pop()||"home",true);
+const b=$("#sideMenu button.on")||$("#sideMenu button");if(b)b.focus();return true}
+ask("לצאת מ־Sparrow TV?",[{label:"להישאר"},{label:"יציאה",action:exitApp}]);
+return true}
+window.sparrowBack=sparrowBack;
+/* Samsung only delivers these keys to apps that register them */
+if(window.tizen&&tizen.tvinputdevice)["ChannelUp","ChannelDown","Guide","PreviousChannel","MediaPlayPause","MediaPlay","MediaPause","MediaStop","0","1","2","3","4","5","6","7","8","9"]
+.forEach(k=>{try{tizen.tvinputdevice.registerKey(k)}catch(e){}});
+/* the key that wakes the screensaver does nothing else */
+document.addEventListener("keydown",e=>{if(!ssOn)return;
+e.preventDefault();e.stopImmediatePropagation();stopSaver()},true);
+/* long OK on a tile opens its options; short OK plays */
+document.addEventListener("keyup",e=>{if(e.key!=="Enter"||!okEl)return;
+const el=okEl,short=!!okTimer;clearTimeout(okTimer);okTimer=okEl=null;
+if(short&&el.isConnected)el.click()});
+function tileMenu(el){
+const fav=el.querySelector("[data-fav]"),name=fav&&fav.dataset.fav;if(!name)return;
+ask(name,[{label:"▶ צפייה",action:()=>el.click()},
+{label:favs.has(name)?"הסרה מהמועדפים":"⭐ הוספה למועדפים",action:()=>{const i=el.dataset.play;toggleFav(name);
+const t=$$('.view.on [data-play="'+i+'"]')[0];if(t){const f=t.querySelector("[data-fav]");if(f)f.textContent=favs.has(name)?"⭐":"☆";t.focus()}}},
+{label:"ביטול"}])}
+/* May this arrow move focus out of the field, or does the field still need it? */
+function arrowLeavesField(el,key){
+const vertical=key==="ArrowUp"||key==="ArrowDown";
+if(el.type==="range")return vertical;
+const isArea=el.tagName==="TEXTAREA";
+if(!isArea&&!["text","search","url","password","tel","email","number"].includes(el.type))return true;
+if(vertical&&!isArea)return true;
+const start=el.selectionStart,end=el.selectionEnd,len=el.value.length;
+if(start==null||!len)return true;
+if(start!==end)return false;
+const back=vertical?key==="ArrowUp":key===(getComputedStyle(el).direction==="rtl"?"ArrowRight":"ArrowLeft");
+return back?start===0:start===len}
 document.addEventListener("keydown",e=>{
 const inInput=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+const backKey=["Escape","BrowserBack","GoBack","XF86Back","Backspace"].includes(e.key)||[4,461,10009].includes(e.keyCode);
+if(e.key==="Enter"&&e.repeat&&(askOpen()||okEl)){e.preventDefault();return}
+if(backKey&&!(inInput&&(e.key==="Backspace"||document.activeElement.id==="browseSearch"))){
+e.preventDefault();if(!e.repeat)sparrowBack();return}
+if(askOpen()){if(e.key.startsWith("Arrow")){e.preventDefault();spatialMove(e.key)}return}
 if(inInput){
 if(browseOpen&&document.activeElement.id==="browseSearch"){
-if(e.key==="Escape"){e.preventDefault();document.activeElement.blur();
+if(backKey&&e.key!=="Backspace"){e.preventDefault();document.activeElement.blur();
 const row=$("#browseGrid .browse-row");if(row)row.focus();return}
 if(e.key==="Enter"){e.preventDefault();const row=$("#browseGrid .browse-row");if(row)row.focus();return}}
+if(e.key.startsWith("Arrow")&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&arrowLeavesField(document.activeElement,e.key)){
+e.preventDefault();spatialMove(e.key)}
 return}
 const playerOn=$("#player").classList.contains("on");
-const chanUp=e.key==="ChannelUp"||e.key==="MediaChannelUp"||e.key==="PageUp"||e.keyCode===166;
-const chanDown=e.key==="ChannelDown"||e.key==="MediaChannelDown"||e.key==="PageDown"||e.keyCode===167;
+const chanUp=e.key==="ChannelUp"||e.key==="MediaChannelUp"||e.key==="PageUp"||[166,427].includes(e.keyCode);
+const chanDown=e.key==="ChannelDown"||e.key==="MediaChannelDown"||e.key==="PageDown"||[167,428].includes(e.keyCode);
 const guideKey=["Guide","MediaGuide","TVGuide","EPG","ProgramGuide"].includes(e.key)||[172,458].includes(e.keyCode);
-const backKey=["Escape","BrowserBack","GoBack","Backspace"].includes(e.key)||e.keyCode===4;
-const lastKey=["MediaLast","LastChannel","ChannelReturn"].includes(e.key)||e.key==="l"||e.key==="L";
+const lastKey=["MediaLast","LastChannel","ChannelReturn","PreviousChannel"].includes(e.key)||e.keyCode===10190||e.key==="l"||e.key==="L";
+const playKey=["MediaPlayPause","MediaPlay","MediaPause","MediaStop","Play","Pause"].includes(e.key)||[179,415,19,413,10252].includes(e.keyCode);
+if(playKey&&playerOn){e.preventDefault();const v=$("#playerVideo");
+if(e.key==="MediaStop"||e.keyCode===413){closeBrowse(false);stopPlayer();return}
+const want=e.key==="MediaPlay"||e.key==="Play"||e.keyCode===415?true:
+e.key==="MediaPause"||e.key==="Pause"||e.keyCode===19?false:v.paused;
+if(want)v.play().catch(()=>{});else v.pause();return}
 if(browseOpen){
-if(backKey){e.preventDefault();closeBrowse(true);return}
 if(guideKey||e.key==="g"||e.key==="G"){e.preventDefault();toggleBrowseGuide();return}
 if(chanUp||chanDown){e.preventDefault();zap(chanUp?1:-1);return}
 if(/^[0-9]$/.test(e.key)){e.preventDefault();handleDigit(e.key);return}
@@ -2645,7 +2735,7 @@ if($("#browse").classList.contains("guide-mode"))toggleBrowseGuide();
 $("#browseSearch").focus();return}
 if(e.key.startsWith("Arrow")){e.preventDefault();spatialMove(e.key);return}
 return}
-if(playerOn&&(chanUp||chanDown||e.key==="ArrowUp"||e.key==="ArrowDown")){
+if(playerOn&&(chanUp||chanDown||((e.key==="ArrowUp"||e.key==="ArrowDown")&&(!$("#playerMenu").hidden||!inControls())))){
 e.preventDefault();
 if(!$("#playerMenu").hidden){
 const btns=$$("#playerMenu button"),i=btns.indexOf(document.activeElement);
@@ -2654,11 +2744,9 @@ const n=(e.key==="ArrowDown"||chanDown)?i+1:i-1;
 zap(chanUp||e.key==="ArrowUp"?1:-1);return}
 if(playerOn){
 if(guideKey||e.key==="g"||e.key==="G"){e.preventDefault();openBrowse("guide");return}
-if(backKey){e.preventDefault();
-if(!$("#playerMenu").hidden)hidePlayerMenu();
-else if(!$("#playerInfo").hidden)$("#playerInfo").hidden=true;
-else openBrowse("browse");return}
-if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();spatialMove(e.key);return}
+if(e.key.startsWith("Arrow")||(e.key==="Enter"&&!inControls())){
+if(!inControls()){e.preventDefault();$("#playerBrowse").focus();return}
+if(e.key.startsWith("Arrow")){e.preventDefault();spatialMove(e.key);return}}
 if(/^[0-9]$/.test(e.key)){e.preventDefault();handleDigit(e.key);return}
 if(lastKey){e.preventDefault();recallLast();return}
 if(e.key==="/"||e.key==="s"||e.key==="S"){e.preventDefault();openBrowse("browse",true);return}
@@ -2667,13 +2755,19 @@ if(e.key==="f"||e.key==="F"){$("#playerFull").click();return}
 if(e.key==="i"||e.key==="I"){$("#playerEpg").click();return}
 if(e.key==="+"||e.key==="="){setVolume(.1);return}
 if(e.key==="-"||e.key==="_"){setVolume(-.1);return}}
-if(/^[0-9]$/.test(e.key)){const i=+e.key-1;if(list()[i])openItem(i)}
+if(/^[0-9]$/.test(e.key)){e.preventDefault();handleDigit(e.key);return}
+if(guideKey){e.preventDefault();show("guide");const b=$("#sideMenu button.on");if(b)b.focus();return}
+if(lastKey){e.preventDefault();recallLast();return}
+if(e.key==="Enter"&&document.activeElement.matches("[data-play]")){e.preventDefault();
+okEl=document.activeElement;okTimer=setTimeout(()=>{okTimer=null;tileMenu(okEl)},600);return}
 if(e.key.startsWith("Arrow")){
 e.preventDefault();spatialMove(e.key)}});
 /* Spatial remote navigation: right sidebar <-> left content, both ways.
    Sidebar is on the right (RTL): ArrowLeft leaves it into content,
    ArrowRight from content returns to the sidebar. */
 function focusables(){return $$("button,a,input,select,[tabindex]").filter(el=>{
+if(askOpen()&&!el.closest("#ask"))return false;
+if(el.closest("#radioBar:not(.on)"))return false;
 if(browseOpen&&!el.closest("#browse,#player.mini"))return false;
 if(!browseOpen&&$("#player").classList.contains("on")&&!el.closest("#player"))return false;
 if(el.disabled||el.closest("#intro.hide,#bottomNav,#chips,.view:not(.on)"))return false;
@@ -2685,7 +2779,17 @@ if(!els.includes(cur)){(els.find(el=>el.closest("#side"))||els[0]).focus();retur
 const a=cur.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;
 const inSide=!!cur.closest("#side");
 let best=null,bestScore=1e18;
+/* Down from the search box stays in the search view, never the sidebar:
+   nearest control below, or the next one (voice button) when there are no results. */
+if(key==="ArrowDown"&&cur.id==="searchBox"){
+const own=els.filter(el=>el!==cur&&el.closest(".view")===cur.closest(".view"));
+const top=el=>el.getBoundingClientRect().top;
+const next=own.filter(el=>top(el)>=a.bottom-4).sort((p,q)=>top(p)-top(q))[0]||own[0];
+if(next){next.focus();next.scrollIntoView({block:"nearest",inline:"nearest"});return}}
+const isField=/INPUT|TEXTAREA|SELECT/.test(cur.tagName),vert=key==="ArrowUp"||key==="ArrowDown";
 for(const el of els){if(el===cur)continue;
+/* up/down never jump between content and sidebar; a field also keeps right in content */
+if(!inSide&&(vert||isField)&&el.closest("#side"))continue;
 const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,dx=x-ax,dy=y-ay;
 let primary,secondary;
 if(key==="ArrowLeft"){if(dx>=-4)continue;primary=-dx;secondary=Math.abs(dy)}
@@ -2698,6 +2802,9 @@ let score=primary+secondary*2.2;
 if((key==="ArrowLeft"||key==="ArrowRight")&&cross)score-=400;
 if(score<bestScore){bestScore=score;best=el}}
 if(best){best.focus({preventScroll:false});best.scrollIntoView({block:"nearest",inline:"nearest"})}
+else if(isField&&key==="ArrowDown"){const own=els.filter(el=>el.closest(".view")===cur.closest(".view"));
+const n=own[own.indexOf(cur)+1]||own.find(el=>el!==cur);if(n)n.focus()}
+else if(askOpen()||browseOpen||inPlayer())return;
 else if(key==="ArrowRight"&&!inSide){const b=$("#sideMenu button.on")||$("#sideMenu button");if(b)b.focus()}
 else if(key==="ArrowLeft"&&inSide){const b=focusables().find(el=>!el.closest("#side"));if(b)b.focus()}}
 /* v0.17.0 short logo intro: original synthesized sound variants, rotating by
